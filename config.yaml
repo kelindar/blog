@@ -1,6 +1,6 @@
-baseURL: "https://rpc.io/"
+baseURL: "https://kelindar.dev/"
 languageCode: "en-us"
-title: "rpc.io"
+title: "kelindar.dev"
 theme: "hugo-PaperMod"
 enableRobotsTXT: true
 googleAnalytics: G-HDDJMLXQSC
