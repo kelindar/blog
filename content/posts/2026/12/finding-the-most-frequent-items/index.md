@@ -58,7 +58,7 @@ The sketch uses four arrays of 1,024 16-bit approximate counters. That's 8,192 b
 
 For 102 URLs an ordinary map might well be preferable. Where this starts to get interesting is when the number of distinct URLs grows to millions, and we only want to keep a small number of candidates.
 
-The [complete example](example.go) prints exact counts alongside estimates. The estimates can vary slightly between runs: this implementation uses probabilistic counters as well as hashing, and there's no guarantee that the actual top two will always be returned. Collisions and approximate counts can make the ranking wrong, especially when several frequencies are close together.
+The [complete example](example.go) prints exact counts alongside estimates. In one run, it estimated 20 requests for /search and 39 for /home, compared to the actual 20 and 40. The estimates can vary slightly between runs: this implementation uses probabilistic counters as well as hashing, and there's no guarantee that the actual top two will always be returned. Collisions and approximate counts can make the ranking wrong, especially when several frequencies are close together.
 
 ## What about the last hour?
 
