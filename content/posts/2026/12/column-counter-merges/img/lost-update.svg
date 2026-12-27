@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 344" role="img" aria-labelledby="title desc">
+<title id="title">Set versus merge when two requests overlap</title><desc id="desc">Both requests read an initial count of 100. If they each stage set 101, two serial writes leave 101. If they each stage add 1, serial commits leave 102.</desc>
+<defs><marker id="end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#8394a9"/></marker></defs>
+<rect width="780" height="344" rx="12" fill="#f7f8fa"/>
+<g font-family="system-ui,sans-serif" fill="#263444">
+<text x="390" y="27" font-size="19" font-weight="700" text-anchor="middle">The same two requests, two different outcomes</text>
+<rect x="18" y="46" width="364" height="279" rx="8" fill="white" stroke="#aab7c4"/>
+<rect x="398" y="46" width="364" height="279" rx="8" fill="white" stroke="#aab7c4"/>
+<text x="200" y="72" text-anchor="middle" font-size="16" font-weight="700">Read and set</text>
+<text x="580" y="72" text-anchor="middle" font-size="16" font-weight="700">Merge a delta</text>
+<text x="44" y="100" font-size="12" font-weight="600" fill="#526170">Initial counter: 100</text>
+<text x="424" y="100" font-size="12" font-weight="600" fill="#526170">Initial counter: 100</text>
+<rect x="36" y="113" width="158" height="62" rx="5" fill="#e8eef7" stroke="#9db0c7"/>
+<rect x="207" y="113" width="158" height="62" rx="5" fill="#e8eef7" stroke="#9db0c7"/>
+<text x="115" y="133" text-anchor="middle" font-size="13" font-weight="600">Request A</text>
+<text x="115" y="154" text-anchor="middle" font-size="12">Read 100 → set 101</text>
+<text x="286" y="133" text-anchor="middle" font-size="13" font-weight="600">Request B</text>
+<text x="286" y="154" text-anchor="middle" font-size="12">Read 100 → set 101</text>
+<rect x="416" y="113" width="158" height="62" rx="5" fill="#e3f3f1" stroke="#87bdb9"/>
+<rect x="587" y="113" width="158" height="62" rx="5" fill="#e3f3f1" stroke="#87bdb9"/>
+<text x="495" y="133" text-anchor="middle" font-size="13" font-weight="600">Request A</text>
+<text x="495" y="154" text-anchor="middle" font-size="12">Queue +1</text>
+<text x="666" y="133" text-anchor="middle" font-size="13" font-weight="600">Request B</text>
+<text x="666" y="154" text-anchor="middle" font-size="12">Queue +1</text>
+<path d="M115 175V202 M286 175V202 M495 175V202 M666 175V202" stroke="#8394a9" fill="none" stroke-width="1.8" marker-end="url(#end)"/>
+<rect x="36" y="205" width="158" height="53" rx="5" fill="#f1f3f6" stroke="#aab7c4"/><rect x="207" y="205" width="158" height="53" rx="5" fill="#f9e3db" stroke="#c67a5c"/>
+<rect x="416" y="205" width="158" height="53" rx="5" fill="#e3f3f1" stroke="#87bdb9"/><rect x="587" y="205" width="158" height="53" rx="5" fill="#e3f3f1" stroke="#87bdb9"/>
+<g font-size="13" text-anchor="middle"><text x="115" y="224">First commit</text><text x="115" y="243" font-weight="700">100 → 101</text><text x="286" y="224">Second commit</text><text x="286" y="243" font-weight="700" fill="#a94c2f">101 → 101</text><text x="495" y="224">First commit</text><text x="495" y="243" font-weight="700">100 → 101</text><text x="666" y="224">Second commit</text><text x="666" y="243" fill="#075f63" font-weight="700">101 → 102</text>
+<text x="200" y="290" fill="#a94c2f" font-weight="700">Final value: 101</text><text x="200" y="309" font-size="12" fill="#526170">One increment lost</text><text x="580" y="290" fill="#075f63" font-weight="700">Final value: 102</text><text x="580" y="309" font-size="12" fill="#526170">Both increments applied</text></g>
+</g></svg>

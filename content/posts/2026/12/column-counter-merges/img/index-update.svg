@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 291" role="img" aria-labelledby="title desc">
+<title id="title">The index sees the resulting value</title><desc id="desc">Pending Merge +1 and original column value 107 are combined under a chunk write lock. The column stores 108, the buffered operation becomes Put 108, and the index rule evaluates 108 greater than or equal to 108 and sets the corresponding row bit.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#8394a9"/></marker></defs>
+<rect width="780" height="291" rx="12" fill="#f7f8fa"/><g font-family="system-ui,sans-serif" fill="#263444">
+<text x="390" y="27" font-size="19" font-weight="700" text-anchor="middle">The index sees 108, not +1</text>
+<rect x="20" y="58" width="175" height="72" fill="#e8eef7" stroke="#9db0c7" rx="6"/><text x="107" y="79" text-anchor="middle" font-size="12" fill="#526170">Stored value</text><text x="107" y="105" text-anchor="middle" font-size="20" font-weight="700">107</text>
+<rect x="20" y="159" width="175" height="72" fill="#e8eef7" stroke="#9db0c7" rx="6"/><text x="107" y="180" text-anchor="middle" font-size="12" fill="#526170">Pending operation</text><text x="107" y="206" text-anchor="middle" font-size="20" font-weight="700">Merge +1</text>
+<rect x="259" y="58" width="237" height="173" rx="8" stroke="#87bdb9" fill="#e3f3f1"/><text x="377" y="80" text-anchor="middle" font-size="14" font-weight="700">Apply to column</text>
+<text x="377" y="109" text-anchor="middle" font-size="19" font-weight="700" fill="#075f63">107 + 1 = 108</text>
+<line x1="282" y1="122" x2="473" y2="122" stroke="#a5c8c6"/>
+<text x="377" y="146" text-anchor="middle" font-size="12" fill="#526170">Write result into column</text><text x="377" y="166" text-anchor="middle" font-size="15" font-weight="600">views = 108</text><text x="377" y="194" text-anchor="middle" font-size="12" fill="#526170">Replace buffered operation</text><text x="377" y="214" text-anchor="middle" font-size="15" font-weight="600">Put 108</text>
+<path d="M195 94H254 M195 195H254" stroke="#8394a9" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M496 196H560" stroke="#8394a9" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="565" y="58" width="195" height="173" rx="8" stroke="#87bdb9" fill="#fff"/><text x="662" y="83" font-size="14" text-anchor="middle" font-weight="700">Apply to index</text>
+<text x="662" y="114" text-anchor="middle" font-size="13" fill="#526170">Rule: views ≥ 108</text><text x="662" y="146" text-anchor="middle" font-size="17" font-weight="700" fill="#075f63">108 ≥ 108 ✓</text>
+<rect x="617" y="174" width="90" height="35" fill="#e3f3f1" stroke="#87bdb9" rx="5"/><text x="662" y="196" font-size="12" text-anchor="middle" fill="#075f63" font-weight="600">Row bit = 1</text>
+<path d="M245 250H766" stroke="#8394a9" stroke-width="1.5"/><text x="506" y="269" text-anchor="middle" font-size="12" fill="#526170">Column and computed index are updated under the same chunk write lock.</text>
+</g></svg>
