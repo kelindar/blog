@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" role="img" aria-labelledby="title desc">
+<title id="title">Projecting selected JSON fields</title><desc id="desc">Input order contains id, nested customer name, state, items and an internal field. Projection reads id and customer name, trims spaces and adds a literal source. Output contains id, name and source only.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#334155"/></marker></defs><rect width="720" height="320" rx="12" fill="#f8fafc"/>
+<g font-family="system-ui,sans-serif" fill="#172554"><text x="24" y="35" font-size="22" font-weight="600">Copy only the fields we need</text>
+<rect x="24" y="60" width="302" height="225" rx="8" fill="#fff" stroke="#94a3b8"/><text x="41" y="88" font-size="17" font-weight="600">Input JSON</text>
+<g font-size="16" font-family="monospace">
+<rect x="42" y="105" width="266" height="26" rx="4" fill="#dbeafe"/><text x="52" y="123" fill="#1e40af">"id": 17</text>
+<rect x="42" y="142" width="266" height="52" rx="4" fill="#dbeafe"/><text x="52" y="163" fill="#1e40af">"customer": {</text><text x="62" y="183" fill="#1e40af">"name": " Ada " }</text>
+<g fill="#64748b"><text x="52" y="217">"state": "draft"</text><text x="52" y="239">"items": […]</text><text x="52" y="261">"internal": …</text></g></g>
+<path d="M326 173H388" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<rect x="392" y="60" width="304" height="225" rx="8" fill="#fff" stroke="#94a3b8"/><text x="409" y="88" font-size="17" font-weight="600">Output JSON</text>
+<g font-family="monospace" font-size="16"><rect x="410" y="105" width="268" height="32" rx="5" fill="#dbeafe"/><text x="420" y="126" fill="#1e40af">"id": 17</text>
+<rect x="410" y="147" width="268" height="32" rx="5" fill="#dcfce7"/><text x="420" y="168" fill="#065f46">"name": "Ada"</text>
+<rect x="410" y="189" width="268" height="32" rx="5" fill="#fef3c7"/><text x="420" y="210" fill="#92400e">"source": "catalog"</text></g>
+<text x="425" y="250" font-size="15" fill="#334155">Copy, trim and add a literal</text><text x="425" y="271" font-size="15" fill="#334155">without returning other fields.</text>
+</g></svg>
