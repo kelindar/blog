@@ -1,0 +1,53 @@
+Source and reproduction notes
+
+Storage v0.15.0 is the latest published non-prerelease core release.
+Its matching SQLite driver v0.15.0 resolves to commit
+c58b81f46e5196522ab8278a38c17dec8f476a24. The PostgreSQL driver uses the
+matching v0.15.0 version. The article discusses the actual driver contracts;
+the experiment runs locally on SQLite only.
+
+Sources:
+https://github.com/kelindar/storage/blob/v0.15.0/README.md
+https://github.com/kelindar/storage/blob/v0.15.0/types.go
+https://github.com/kelindar/storage/blob/v0.15.0/registry.go
+https://github.com/kelindar/storage/blob/v0.15.0/storage.go
+https://github.com/kelindar/storage/blob/v0.15.0/object.go
+https://github.com/kelindar/storage/blob/driver/sqlite/v0.15.0/driver/sqlite/storage.go
+https://github.com/kelindar/storage/blob/driver/sqlite/v0.15.0/driver/sqlite/storage_table.go
+https://github.com/kelindar/storage/blob/driver/sqlite/v0.15.0/driver/sqlite/storage_queries.go
+https://github.com/kelindar/storage/blob/driver/pgsql/v0.15.0/driver/pgsql/storage.go
+
+The diagram is a conceptual view of a resource row, not the full physical
+table schema or the precise serialized JSON payload. The drivers persist a
+JSON document plus SQL metadata columns (including id/kind via table selection,
+tenant, namespace, state, timestamps and actors, optional indexed_by and expiry).
+The JSON document can also contain the embedded metadata; when reading a row,
+the stored SQL columns supply the returned object's authoritative metadata.
+
+SQLite creates indexes on common scopes such as tenant/namespace, namespace,
+and expiry. Arbitrary JSON filters do not automatically receive their own
+indexes. The driver can create an FTS5 index for enabled kinds if SQLite
+supports FTS5; PostgreSQL's Query.Match is substring based. Search result
+iteration is not a promise of unbounded streaming; the SQLite driver reads
+its results into a slice first. The application must enforce authorization.
+
+To reproduce, save example.go in a fresh directory:
+  go mod init typed-documents-example
+  go get github.com/kelindar/storage@v0.15.0 github.com/kelindar/storage/driver/sqlite@v0.15.0
+  go run .
+
+The release modules specify Go 1.27.0. The sample was source-reviewed against
+the driver APIs but has not yet been executed.
+
+Expected output:
+  All: 6
+  Acme: 4
+  Acme/default: 3
+  Acme/default/high: 2
+  Matches: A, C
+  Stale update rejected; saved: First edit
+
+The sample asserts each count, the ordered result titles, conflict error and
+persisted title. All counts refer to deterministic sample data, not timings
+or how many database pages were read. No live PostgreSQL instance is used.
+
