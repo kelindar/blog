@@ -1,0 +1,41 @@
+Source pin: github.com/kelindar/roaring revision 27f3cfd6612a22f37017efd2c119df73e520c60f.
+Go 1.27.0 or later.
+
+In a fresh directory containing example.go:
+  go mod init example/roaring-intersect
+  go get github.com/kelindar/roaring@27f3cfd6612a22f37017efd2c119df73e520c60f
+  go run .
+
+Expected output (program asserts cardinality, all values, stream size and kind):
+runs: input=20000 intersection=10000 IDs, size=19/19 bytes
+alternating: input=20000 intersection=10000 IDs, size=8203/8203 bytes
+
+The example's data fits entirely in container key 0. The first fixture uses
+two inclusive intervals in each set. The intersection contains 5,000 plus
+5,000 IDs in two runs. The runAndRun loop examines three pairs; the check
+sequence is [0,9999]×[5000,14999], [20000,29999]×[5000,14999],
+[20000,29999]×[25000,34999]. The second fixture has isolated even values,
+so a dense container is chosen. The bitwise intersection spans 20,000
+possible positions, exactly half of which are in both sets.
+
+The serialized sizes follow codec.go: four-byte container count, plus a
+seven-byte header for one container. A run stores two uint16 endpoints
+(4 bytes per interval), while a bitmap stores 4096 uint16 words
+(8192 bytes). Type byte 2 is run, 1 is bitmap at this exact revision.
+These are this repository's own stream format, not a promise of standard
+Roaring binary interoperability or total process/heap memory.
+
+runAndRun and bmpAndBmp have different algorithms; no timing numbers are
+inferred from their representation sizes. Construction and optimization have
+cost too, and source heuristics can change representation.
+
+Source:
+https://github.com/kelindar/roaring/blob/27f3cfd6612a22f37017efd2c119df73e520c60f/roaring.go
+https://github.com/kelindar/roaring/blob/27f3cfd6612a22f37017efd2c119df73e520c60f/container.go
+https://github.com/kelindar/roaring/blob/27f3cfd6612a22f37017efd2c119df73e520c60f/container_array.go
+https://github.com/kelindar/roaring/blob/27f3cfd6612a22f37017efd2c119df73e520c60f/container_bitmap.go
+https://github.com/kelindar/roaring/blob/27f3cfd6612a22f37017efd2c119df73e520c60f/container_run.go
+https://github.com/kelindar/roaring/blob/27f3cfd6612a22f37017efd2c119df73e520c60f/math_and.go
+https://github.com/kelindar/roaring/blob/27f3cfd6612a22f37017efd2c119df73e520c60f/codec.go
+
+The figures and transitions are source-checked, Go and rendering pending.
