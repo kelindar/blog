@@ -42,7 +42,7 @@ q := floats.NewQ4(v)
 fmt.Println(q.At(0), q.At(1), q.At(32))
 ```
 
-The result is `64 0 1`. The outlier only affected the 31 small values that happened to be stored alongside it. The second block is fine.
+The result is `64 -0 1`. The negative zero is just floating point's signed zero, numerically the same as zero; it comes from multiplying the zero code by the negative scale. The outlier only affected the 31 small values that happened to be stored alongside it. The second block is fine.
 
 ## The price of scales
 

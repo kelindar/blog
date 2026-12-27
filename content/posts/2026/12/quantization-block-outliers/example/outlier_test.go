@@ -19,7 +19,7 @@ func input() []float32 {
 func Example() {
 	q := floats.NewQ4(input())
 	fmt.Println(q.At(0), q.At(1), q.At(32))
-	// Output: 64 0 1
+	// Output: 64 -0 1
 }
 
 func TestOutlier(t *testing.T) {
