@@ -51,6 +51,21 @@ Maintaining a heap of size *k* takes logarithmic time in *k* per insertion or re
 
 Of course, these aren't CPU timings. We haven't removed the dot product calculations, and there's still an index of vectors behind all this. The main savings are in the work and memory required for selecting the results.
 
+## What does it look like in practice?
+
+I ran two searches against an index of 10,000 synthetic 384-dimensional vectors. One asked for five results and the other asked for all 10,000. Both used the same index and the same query.
+
+| Number of results | Time per search | Memory allocated per search |
+| ---: | ---: | ---: |
+| 5 | 1.21 ms | 520 bytes |
+| 10,000 | 3.65 ms | 160 KiB |
+
+In this benchmark, the first search took about a third of the time and allocated very little memory. There was some variation between runs, though. This is the median of three runs on an AMD EPYC 7763 with Go 1.27.5.
+
+The comparison isn't against a separate sorting algorithm. Both searches use the same heap-based implementation and score every vector. The second one simply asks for many more results, so it keeps a much larger heap and has to sort all those results before returning them. The memory figures are bytes allocated by each call, not the memory used to store the index.
+
+The [raw results and reproduction commands](benchmark-results.txt) are available separately.
+
 ## A small example
 
 I've tried to keep the search API fairly simple. We provide an embedding and some value associated with it. In this example, we'll use two-dimensional vectors so that it's easy to see why one result is preferred over another.
@@ -70,7 +85,7 @@ The two results are `aligned`, followed by `diagonal`. The other vectors are per
 
 There is a small nuance here. The index normalizes and quantizes its vectors to Q8 before scoring them. The search scans all the *stored* vectors, so we don't miss candidates due to traversal of an approximate-neighbor graph. This doesn't mean the scores are exact cosine similarities of the original float32 vectors. Quantization can still change their order, and scores that tie needn't be returned in a particular order.
 
-The [complete example](example/example_test.go) includes an additional test that compares the top five scores against the same index's full ranking, as well as a small synthetic benchmark to run if you'd like to see the effect on your machine.
+The [complete example](example/example_test.go) includes an additional test that compares the top five scores against the same index's full ranking, as well as the synthetic benchmark used above.
 
 ## When would I use it?
 
