@@ -29,7 +29,9 @@ Go module (Go 1.27 or newer):
 Compare the output:
   python3 -c 'import json; assert json.load(open("go-output.json")) == json.load(open("fields.json"))'
 
-Actual Go execution is pending separate validation.
+The Go example was executed with Go 1.27.5 on Linux amd64. The parsed
+JSON output matched fields.json exactly across all three 64x40 grids,
+including every height and all distance statistics.
 No fresh Go timing is claimed.
 
 Metric:
