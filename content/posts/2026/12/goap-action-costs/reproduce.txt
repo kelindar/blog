@@ -1,0 +1,44 @@
+Public source pin: kelindar/goap 5f6d4a92e1a9d7229a8fb7eec35990abcb4f2f47.
+Module declares Go 1.21. Copy example.go into a scratch directory:
+
+go mod init example
+go get github.com/kelindar/goap@5f6d4a92e1a9d7229a8fb7eec35990abcb4f2f47
+go run .
+
+Expected:
+sprinkler cost 5: water, refill, water (total 3, goal reached true)
+sprinkler cost 1: sprinkler (total 1, goal reached true)
+
+The program checks the exact action sequence and total cost, then replays
+every action against a clone of the initial state, checking requirements,
+effects and final goal. The costs are example inputs, not timings. Go/Hugo
+execution remains pending editorial validation.
+
+The goal only specifies soil=2, so (soil=2, can=0) and (soil=2, can=1)
+are separate acceptable states. The cheaper three-action path has costs
+1, 2, 3 and distances 1, 1, 0. The sprinkler from the initial state has
+cost 5 or 1 and distance 0. When cost=5, nodes from the three-action path
+have lower scores (2, 3, 3) than the direct path (5). When cost=1 the
+direct path has score 1. State hashing means these example predictions
+should be checked by execution. The example is bounded with nonnegative
+costs, no side effects in simulations, and no claim of general optimality.
+
+Source:
+https://github.com/kelindar/goap/blob/5f6d4a92e1a9d7229a8fb7eec35990abcb4f2f47/planner.go
+Plan clones start, checks requirements, applies outcomes on clones,
+accumulates costs, computes state distance, and uses a min-heap ordered by
+totalCost. reconstructPlan follows parent pointers. maxDepth=100 is
+checked before matching the goal and can return an incomplete plan.
+The implementation also uses a hash-based visited map. It does not reopen
+visited states; the current found-and-improved branch updates parent and
+cost but not action. Do not infer general correctness/optimality merely
+from A* terminology or extrapolate this deliberately simple graph.
+
+https://github.com/kelindar/goap/blob/5f6d4a92e1a9d7229a8fb7eec35990abcb4f2f47/state.go
+StateOf, Match, Apply, Distance: matches all goal rules only, arithmetic
+effects on clones, raw per-fact differences (not an action-cost bound).
+
+https://github.com/kelindar/goap/blob/5f6d4a92e1a9d7229a8fb7eec35990abcb4f2f47/rule.go
+parseRule and exprOf define equality, comparisons, increment/decrement,
+clamp values to range 0..100 and represent them as unsigned integers.
+The example uses integer inputs within this range.

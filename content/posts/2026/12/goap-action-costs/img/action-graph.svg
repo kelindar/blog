@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 340" role="img" aria-labelledby="t d">
+<title id="t">Two ways to water a plant</title><desc id="d">Start with soil moisture 0 and full can. Water costs 1, leaving soil 1 and empty can. Refill costs 1, leaving soil 1 and full can. Water costs 1, reaching soil 2 and empty can. Alternatively, a sprinkler costs 5 and reaches soil 2 and full can.</desc>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#8295aa"/></marker></defs>
+<rect width="780" height="340" rx="12" fill="#f7f8fa"/><g font-family="system-ui,sans-serif" fill="#263444">
+<text x="390" y="27" text-anchor="middle" font-size="19" font-weight="700">Two paths to moisture = 2</text>
+<rect x="19" y="99" width="145" height="84" rx="6" fill="#e8eef7" stroke="#9db0c7"/>
+<rect x="218" y="99" width="145" height="84" rx="6" fill="#fff" stroke="#aab7c4"/>
+<rect x="417" y="99" width="145" height="84" rx="6" fill="#fff" stroke="#aab7c4"/>
+<rect x="616" y="99" width="145" height="84" rx="6" fill="#e3f3f1" stroke="#87bdb9"/>
+<rect x="616" y="228" width="145" height="84" rx="6" fill="#e8eef7" stroke="#9db0c7"/>
+<g font-size="13" font-weight="600" text-anchor="middle"><text x="91" y="121">Start</text><text x="290" y="121">After watering</text><text x="489" y="121">After refilling</text><text x="688" y="121" fill="#075f63">Goal</text><text x="688" y="250">Goal</text></g>
+<g font-size="13" text-anchor="middle" fill="#526170"><text x="91" y="143">Soil 0 · can full</text><text x="91" y="163">Cost 0</text><text x="290" y="143">Soil 1 · can empty</text><text x="290" y="163">Cost 1</text><text x="489" y="143">Soil 1 · can full</text><text x="489" y="163">Cost 2</text><text x="688" y="143">Soil 2 · can empty</text><text x="688" y="163" font-weight="700" fill="#075f63">Cost 3</text><text x="688" y="272">Soil 2 · can full</text><text x="688" y="292" font-weight="700">Cost 5</text></g>
+<g stroke="#8295aa" stroke-width="2" fill="none" marker-end="url(#a)"><path d="M164 141H213"/><path d="M363 141H412"/><path d="M562 141H611"/><path d="M91 183V270H611"/></g>
+<g text-anchor="middle" font-size="12" font-weight="600"><text x="191" y="116">Water</text><text x="191" y="130">+1</text><text x="390" y="116">Refill</text><text x="390" y="130">+1</text><text x="589" y="116">Water</text><text x="589" y="130">+1</text><text x="333" y="255">Sprinkler +5</text></g>
+<text x="390" y="64" text-anchor="middle" font-size="14" fill="#075f63" font-weight="600">Water + refill + water = 3 total cost</text>
+</g></svg>
