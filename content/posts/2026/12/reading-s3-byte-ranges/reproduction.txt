@@ -1,0 +1,35 @@
+Source: github.com/kelindar/s3
+67e67dc89bd71e7d77c38b0c9666ca762f3675e5
+Relevant files: bucket.go (OpenRange, OpenRangeContext), reader.go
+(RangeReader, getContext, ReadAt), file.go (Read, Seek), mock/read.go
+(handleGetObject, parseRange), mock/server.go (request logging).
+
+Copy example.go into a fresh directory:
+go mod init example/s3-range
+go get github.com/kelindar/s3@67e67dc89bd71e7d77c38b0c9666ca762f3675e5
+go run .
+
+The mock server seeds the object directly (no upload request),
+with 256 blocks of 4096 bytes. Each block repeats its zero-based
+index as a byte. It measures complete response payloads and request
+counts for the full GET and the range GET, excluding a later stale
+ETag control. Both reads are verified byte-for-byte. Range and
+If-Match request headers are checked. Replacement changes one byte
+so the mock returns 412 for the stale tag. No paid account, real
+credentials, cloud latency, or live provider requests are involved.
+
+Expected output:
+full: 1048576 bytes
+range: 4096 bytes
+GET requests: full 1, range 1
+Range: bytes=172032-176127
+stale ETag rejected: true
+
+Offset = 42 * 4096 = 172032.
+Inclusive end = 172032 + 4096 - 1 = 176127.
+Payload ratio = 1048576 / 4096 = 256.
+Payload size excludes HTTP headers, TLS, redirects, retries, etc.
+A GET with one range is supported by the AWS API:
+https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html
+
+Source-path and arithmetic checked; runtime validation pending.
