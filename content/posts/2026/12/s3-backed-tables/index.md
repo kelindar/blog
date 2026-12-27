@@ -53,7 +53,7 @@ check(right.Refresh(ctx))
 
 The [complete example](example.go) includes the setup and error handling.
 
-Both copies should print `The Time Machine: 7.50`. The interesting bit is that neither process had to ask the other one for permission to change the book.
+Both copies now have the title `The Time Machine` and the price `7.50`. The interesting bit is that neither process had to ask the other one for permission to change the book.
 
 This isn't quite the same as a transaction, though. Suppose instead you're selling the last copy of the book. Both processes might see `stock = 1` and independently sell it. Merging their changes doesn't somehow make one of those sales disappear. For that sort of thing I'd rather use a database that gives me the right transactional guarantees.
 
