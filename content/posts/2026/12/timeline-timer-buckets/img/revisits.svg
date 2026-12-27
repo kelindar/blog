@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 285" role="img" aria-labelledby="t d">
+<title id="t">Three visits to the same bucket</title><desc id="d">At tick 5, bucket 5 has three tasks. Task A runs, others stay. At tick 105, B runs and C stays. At tick 205, C runs.</desc>
+<rect width="780" height="285" rx="12" fill="#f7f8fa"/>
+<g font-family="system-ui,sans-serif" fill="#263444">
+<text x="390" y="27" text-anchor="middle" font-size="19" font-weight="700">Revisiting bucket 5 every second</text>
+<g fill="#fff" stroke="#aab7c4"><rect x="18" y="46" width="238" height="218" rx="8"/><rect x="271" y="46" width="238" height="218" rx="8"/><rect x="524" y="46" width="238" height="218" rx="8"/></g>
+<g font-size="15" text-anchor="middle" font-weight="700"><text x="137" y="72">50 ms · tick 5</text><text x="390" y="72">1050 ms · tick 105</text><text x="643" y="72">2050 ms · tick 205</text></g>
+<g fill="#e3f3f1" stroke="#87bdb9"><rect x="35" y="91" width="204" height="36" rx="5"/><rect x="288" y="91" width="204" height="36" rx="5"/><rect x="541" y="91" width="204" height="36" rx="5"/></g>
+<g fill="#e8eef7" stroke="#9db0c7"><rect x="35" y="135" width="204" height="36" rx="5"/><rect x="35" y="179" width="204" height="36" rx="5"/><rect x="288" y="135" width="204" height="36" rx="5"/></g>
+<g font-size="13" text-anchor="middle"><text x="137" y="113" fill="#075f63" font-weight="600">A: 50 ms · run</text><text x="137" y="157">B: 1050 ms · keep</text><text x="137" y="201">C: 2050 ms · keep</text><text x="390" y="113" fill="#075f63" font-weight="600">B: 1050 ms · run</text><text x="390" y="157">C: 2050 ms · keep</text><text x="643" y="113" fill="#075f63" font-weight="600">C: 2050 ms · run</text></g>
+<g font-size="13" font-weight="600" text-anchor="middle" fill="#526170"><text x="137" y="242">3 inspections</text><text x="390" y="242">2 inspections</text><text x="643" y="242">1 inspection</text></g>
+</g></svg>
