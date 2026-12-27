@@ -1,0 +1,25 @@
+Source: github.com/kelindar/approx
+667224bf7a07b62af55e43be95d8b21bcc976e3c
+Relevant files: topk.go, topk_heap.go, topk_test.go, cms.go, count.go.
+TopK is inspired by github.com/tylertreat/BoomFilters (see topk.go).
+
+Copy example.go to a fresh directory and run:
+go mod init example/topk
+go get github.com/kelindar/approx@667224bf7a07b62af55e43be95d8b21bcc976e3c
+go run .
+
+Fixture: 100 document paths with one request each, plus 40 /home
+and 20 /search requests interleaved. Exact counts come from an ordinary
+map. Counter estimates may vary (runtime randomness in Count16x4).
+Compare returned candidates and exact counts, not estimated counts.
+Expected names and exact counts: /search 20, /home 40 (usual ascending
+estimated-count order). Exact key counts: 102 in map, 2 candidates in
+TopK. Reset clears the candidates. The top names are an empirical
+assertion for this fixture, not a general deterministic guarantee.
+
+Source-derived counter payload: 4 * 1024 * 2 bytes = 8192 bytes.
+Does not count allocations, metadata, HLL, heap, strings, static
+lookup tables or other runtime overhead. This isn't a heap profile
+or benchmark. Diagram uses illustrative estimates, not fixture values.
+
+Source and arithmetic checked; sample execution pending.
