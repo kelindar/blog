@@ -68,7 +68,7 @@ In the SQLite test, the first caller's lease lasts 60 seconds. The next caller g
 | Interrupted acquisition | Returns cancellation | Returns cancellation |
 | Next caller, one-second deadline | Times out | Acquires lease |
 
-The pull request reports that the deterministic regression failed against the old driver and passed with the fix, for both SQLite and PostgreSQL. It also reports that an earlier SQLite stress probe left 38 orphaned leases, while four runs with the fix left zero across 20,513 cancelled acquisitions. These are results from the original investigation, rather than a claim about the probability of this happening in a production system.
+The pull request reports that the deterministic regression failed against the old driver and passed with the fix, for both SQLite and PostgreSQL. It also reports that an earlier SQLite stress probe left 38 orphaned leases, while four runs with the fix left zero across 20,513 cancelled acquisitions. These are results from the original investigation, rather than a claim about the probability of this happening in a production system. The SQLite regression also passed when rerun with the v0.15.0 driver. The PostgreSQL result is from the original pull request.
 
 There's also a small [runnable example](example.go) to play with. It uses a test SQLite database and deliberately inserts a lease before cancelling the context. We try cleaning up the row with the cancelled context, then with a new context. After another caller obtains the lease through Storage's public API, we attempt the cleanup again using the old owner token.
 
