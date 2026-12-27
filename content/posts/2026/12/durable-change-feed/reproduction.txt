@@ -30,10 +30,10 @@ To reproduce, copy example.go to a fresh directory and run:
   go get github.com/kelindar/storage@v0.15.0 github.com/kelindar/storage/driver/sqlite@v0.15.0
   go run .
 
-The release modules specify Go 1.27.0. The sample was source-reviewed
-against the actual APIs but has not yet been executed.
+The release modules specify Go 1.27.0. The exact sample passed with
+Go 1.27.5 on Linux amd64. All three output lines and assertions matched.
 
-Expected output:
+Observed output:
   Initial callback: create, update, delete
   Retried callback: create, update, delete
   After reopening: create
