@@ -51,7 +51,7 @@ go mod init example/approx-cms
 go get github.com/kelindar/approx@667224bf7a07b62af55e43be95d8b21bcc976e3c
 go run .
 
-Expected output:
+Verified output (Go 1.27.5, Linux amd64):
 0 other items: 0
 1 other items: 0
 2 other items: 0
@@ -59,4 +59,5 @@ Expected output:
 4 other items: 1
 one /posts request: 1
 
-Source-path and arithmetic checks only; runtime validation pending.
+The Go example ran successfully on Go 1.27.5, Linux amd64, with
+output matching the above and all assertions passing.
