@@ -1,5 +1,5 @@
 ---
-title: SIMD Can't Make the Data Arrive Any Faster
+title: How Much Does SIMD Help When Summing an Array?
 date: 2026-12-28T00:00:00+04:00
 author: "Roman Atachiants"
 categories: [Engineering]
@@ -55,14 +55,21 @@ Here's a useful way of thinking about it. If we could read 20 GB/s from memory, 
 
 ## Measuring it
 
-I've included a small benchmark comparing the scalar sum and the library's SIMD sum for both array sizes. The arrays are filled before starting the timer, both paths return the same value and both read the same amount of input.
+I ran a small benchmark on an AMD EPYC 7763 with AVX2, using Go 1.27.5 and one Go processor. Both versions return the same sum. The arrays are filled before starting the timer, so the results measure repeated scans, not array creation.
 
-When running a benchmark like this, I look at the speedup for each size separately. I also look at the number of input bytes processed per second, which Go's benchmark output reports if we call `b.SetBytes` with the input size.
+| Input size | Go loop | SIMD |
+| --- | ---: | ---: |
+| 16 KiB | 939 ns | 120 ns |
+| 128 MiB | 12.1 ms | 8.7 ms |
 
-This isn't necessarily DRAM bandwidth. The small array can sit in cache and be read over and over, so the effective rate can be much higher than the rate at which RAM supplies new bytes. Repeated scans of the large array also aren't the same thing as an isolated cold scan.
+These are the medians of three runs. SIMD is about 8 times faster on the small array, but only 1.4 times faster on the large one. Neither version allocates memory during the benchmark.
+
+For the small array, SIMD processes about 137 GB of input per second. For the large one, it's about 15 GB/s. This doesn't mean the RAM can deliver 137 GB/s. The small array can sit in cache and be read over and over. These are rates calculated from the input size and elapsed time, not measured DRAM bandwidth. The benchmark does not tell us which cache levels the data came from.
+
+[Raw measurements and benchmark details](benchmark-results.txt).
 
 If you're trying to optimize a loop over an array, measure it at the size you actually use. Sometimes the most useful optimization is to do several operations in one pass, so we read the data once instead of twice. Another option is to reduce the amount of data we store, if the application can afford it.
 
 SIMD is useful, but the arithmetic is only part of the problem.
 
-[Complete benchmark and correctness test](example/sum_test.go) · [Reproduce](reproduce.txt) · [SIMD implementation](https://github.com/kelindar/simd/blob/main/codegen/simd_avx2_amd64.c)
+[Complete benchmark and correctness test](example/sum_test.go) · [Reproduce](reproduce.txt) · [SIMD implementation](https://github.com/kelindar/simd/blob/15bded05f2450aa595f2d3d8bb30424b6da3d7ad/codegen/simd_avx2_amd64.c)
