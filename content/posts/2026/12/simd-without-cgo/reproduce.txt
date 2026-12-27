@@ -47,3 +47,5 @@ The 128-element main loop claim in the article is directly visible in
 label LBB0_8 of the AVX2 assembly: four 32-byte loads from both inputs,
 four 32-byte stores and "SUBQ $-0x80, R10", advancing by 128.
 This is a work-per-block calculation, not a benchmark result.
+
+Validation: both CGO_ENABLED=0 go test -v . and CGO_ENABLED=0 go test -tags avx2 -v . passed on Go 1.27.5/Linux amd64, AMD EPYC 7763 with AVX2/FMA. The SSE and AVX2 tests verified all 13 lengths from 0 through 10,000, including vector tails. The C and four generated source/assembly files were byte-identical to the cited upstream revision. Clang regeneration was not attempted.
