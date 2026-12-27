@@ -1,0 +1,30 @@
+Source pin: github.com/kelindar/binary 75326bb60d91994adfd5cbb16d431e9a1d16c2bb.
+Go 1.25 or later.
+
+In a fresh directory containing example.go:
+  go mod init example/integer-wire
+  go get github.com/kelindar/binary@75326bb60d91994adfd5cbb16d431e9a1d16c2bb
+  go run .
+
+Expected output (program checks exact bytes, lengths and round trips):
+unsigned: 04 00 7f 80 01 ac 02
+signed: 08 00 01 02 03 7e 7f 80 01 81 01
+small counts: fixed=800003 varints=100003 bytes
+milliseconds: fixed=800003 varints=600003 bytes
+high-bit values: fixed=800003 varints=1000003 bytes
+
+Source-derived sizes: count 100,000 takes a 3-byte unsigned varint.
+Both formats include it. Fixed representation is 800,000+3 bytes. The
+three synthetic unsigned distributions fit in 1, 6, and 10 varint bytes
+per value, respectively. Milliseconds start at 1,700,000,000,000.
+The high-bit values are MaxUint64 minus the array index. No timing,
+heap usage, transport overhead or compression claims are made.
+
+Source: WriteVarint / WriteUvarint in encoder.go; scanSlice and varSliceCodec
+in scanner.go and codecs.go, respectively. Unsigned type []uint64 uses length
+followed by per-element unsigned varints; []int64 uses signed zigzag varints.
+https://github.com/kelindar/binary/blob/75326bb60d91994adfd5cbb16d431e9a1d16c2bb/encoder.go
+https://github.com/kelindar/binary/blob/75326bb60d91994adfd5cbb16d431e9a1d16c2bb/scanner.go
+https://github.com/kelindar/binary/blob/75326bb60d91994adfd5cbb16d431e9a1d16c2bb/codecs.go
+
+Arithmetic source-checked; local Go execution pending.
