@@ -47,11 +47,11 @@ Q4_0 does something similar with 4-bit codes, but has a much smaller range of in
 
 Here's something I think is worth measuring before choosing a quantization format. We don't necessarily care about getting each number back exactly. What we care about is finding the same nearest neighbors for our queries.
 
-For the [accuracy benchmark](https://github.com/kelindar/floats/blob/71a5090677c0431f4b3ff2bcf0449bc54ce4dc04/bench/accuracy/README.md) in the library, recall@10 measures the fraction of the original ten nearest neighbors we still find after compressing the stored vectors. The queries stay in float32. We use exhaustive cosine search as the reference, so there's no approximate search algorithm involved here.
+For example, suppose a search using the original float32 vectors returns ten documents. If we compress the vectors and search again, how many of those same ten documents do we get back? If we get back eight, that's 80% recall@10. The [accuracy benchmark](https://github.com/kelindar/floats/blob/71a5090677c0431f4b3ff2bcf0449bc54ce4dc04/bench/accuracy/README.md) averages this across a set of queries. The query itself remains in float32, and every document is searched both times.
 
 ![Bar chart comparing measured recall at 10 on the food review dataset: FP4 0.9%, Q4 97.0%, FP8 99.3%, Q8 99.8%, FP16 100%.](img/recall.svg)
 
-On 667 unique food-review embeddings and 100 held-out queries, every candidate became a zero vector when encoded as unscaled FP4. The 0.9% recall came entirely from how the benchmark breaks ties. Q8 recovered 99.8% of the original top ten.
+On the food-review dataset (667 stored embeddings and 100 queries), unscaled FP4 turned every document vector into zero. The search had no way of telling the documents apart. The 0.9% recall came entirely from the benchmark's tie-breaking rule. Q8, on the other hand, found almost exactly the same answers as float32: 99.8% recall.
 
 On the GloVe word embeddings the results are a bit different. FP4 managed 74.92%, Q4 got 91.17%, and Q8 got 99.38%. So even with the same format, recall depends quite a lot on the data. The [benchmark results](https://github.com/kelindar/floats/tree/71a5090677c0431f4b3ff2bcf0449bc54ce4dc04/bench/accuracy) include the source data preparation and a few other encodings.
 
@@ -88,7 +88,7 @@ The FP4 value is zero and cosine is NaN. With Q8 we get a value close to 0.02 an
 
 ## Is smaller also faster?
 
-Let's look at the food-review dataset again. I measured the time to find the ten closest documents by scanning all 667 embeddings.
+Let's look at the food-review dataset again. The benchmark measures how long it takes to find the ten closest documents by scanning all 667 embeddings.
 
 | Format | Storage per embedding | Recall@10 | Search time |
 | --- | ---: | ---: | ---: |
