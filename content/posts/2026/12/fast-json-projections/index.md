@@ -83,7 +83,7 @@ I ran a [small benchmark](bench_test.go) using the same already-compiled express
 | Projection | 3.4 µs | 184 |
 | VM + JSON encoding | 8.0 µs | 1,264 |
 
-For this little example, the projection took less than half the time and allocated about seven times less memory. Neither measurement includes compiling the expression. These are medians of three runs using Go 1.27.5 on an AMD EPYC 7763, Linux, with one logical Go processor. The [raw results and reproduction notes](reproduction.txt) include the exact benchmark and commands. Not every expression supports the projection path, and a larger or different input could change the result.
+For this little example, the projection took less than half the time and allocated about one-seventh as many bytes. Neither measurement includes compiling the expression. These are medians of three runs using Go 1.27.5 on an AMD EPYC 7763, Linux, with one logical Go processor. The [raw results and reproduction notes](reproduction.txt) include the exact benchmark and commands. Not every expression supports the projection path, and a larger or different input could change the result.
 
 ## How much of a language do we need?
 
