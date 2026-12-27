@@ -1,0 +1,45 @@
+Byte multiplication: upstream gocc benchmark
+============================================
+
+Source revision: github.com/kelindar/gocc at
+7a1c582a3535ec7c40e7471e1f60bdc214538ae3
+
+CPU: AMD EPYC 7763 64-Core Processor (AVX2 + FMA available)
+OS/architecture: linux/amd64
+Go: 1.27.5
+GOMAXPROCS=1
+CGO_ENABLED=0
+
+The actual checked-in assembly was executed, not regenerated. Its header
+records Clang 17.0.6 (23ubuntu7), flags -mavx2 -mfma.
+
+Command in the gocc repository:
+
+  CGO_ENABLED=0 GOMAXPROCS=1 go test ./example/simd -run '^TestUintMul$/^(1|15|44|100|10000)-avx2$' -bench '^BenchmarkUintMul$/^(go|avx2)-(100|10000)$' -benchtime=300ms -count=3 -benchmem
+
+Tests and benchmark completed successfully.
+
+Reported ns/op, 3 runs (each 0 B/op, 0 allocs/op):
+
+  go-100:       79.87   78.05   70.33
+  avx2-100:     60.52   64.07   137.3
+  go-10000:     7138    7635    8470
+  avx2-10000:   448.6   515.3   566.5
+
+Medians:
+  go-100:       78.05 ns
+  avx2-100:     64.07 ns (variable; no speedup claim)
+  go-10000:     7635 ns (7.635 us)
+  avx2-10000:   515.3 ns (0.5153 us)
+
+Ratio of larger-workload medians: 7635 / 515.3 = 14.82.
+Rounded in the article to about 15x for that benchmark only.
+
+Both kernels reuse synthetic byte input and output arrays; setup is
+outside the loop, and these are repeated hot-buffer calls. The Go
+reference uses Go multiplication, and the native implementation uses
+the generated assembly at the same repository revision. This is not
+a measurement of cgo, compiler time, cold-memory bandwidth, a real app,
+or AVX2 performance on every CPU. Benchmarks in the separately bundled
+example use a different fixture and are provided for further testing;
+these timings belong to the upstream repository benchmark above.
