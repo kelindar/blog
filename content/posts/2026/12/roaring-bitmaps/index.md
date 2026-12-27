@@ -87,8 +87,9 @@ func main() {
     saleR.And(stockR)
 
     fmt.Println(sale.Count(), saleR.Count()) // 2 2
-    saleR.Range(func(id uint32) {
+    saleR.Range(func(id uint32) bool {
         fmt.Println(id) // 9, then 130
+        return true
     })
 }
 ```
@@ -100,6 +101,8 @@ go mod init example
 go get github.com/kelindar/bitmap@v1.7.0 github.com/kelindar/roaring@v0.1.4
 go run .
 ```
+
+This example runs with Go 1.27 and `go get github.com/kelindar/bitmap@v1.7.0 github.com/kelindar/roaring@v0.1.4`.
 
 Both AND operations mutate the first set, so keep a separate copy if you need the original index afterwards.
 
