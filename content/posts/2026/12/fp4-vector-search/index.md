@@ -59,30 +59,22 @@ On the GloVe word embeddings the results are a bit different. FP4 managed 74.92%
 
 One of the nice things about the implementation is that we don't actually need to allocate a temporary float32 vector to calculate cosine similarity. We can calculate it against packed rows directly.
 
-Here's a little artificial example that demonstrates the difference between FP4 and Q8 on small numbers. You can try it with Go 1.27 and `go get github.com/kelindar/floats@71a5090677c0431f4b3ff2bcf0449bc54ce4dc04`.
+Let's take a vector with a couple of small numbers and see what happens to its cosine similarity when we compress it:
 
 ```go
-package main
+row := make([]float32, 32)
+row[0], row[1] = 0.02, 0.04
+query := make([]float32, 32)
+query[0] = 1
 
-import (
-    "fmt"
+fp4 := floats.NewFP4(row)
+q8 := floats.NewQ8(row)
 
-    "github.com/kelindar/floats"
-)
-
-func main() {
-    row := make([]float32, 32)
-    row[0], row[1] = 0.02, 0.04
-    query := make([]float32, 32)
-    query[0] = 1
-
-    fp4 := floats.NewFP4(row)
-    q8 := floats.NewQ8(row)
-
-    fmt.Println(fp4.At(0), fp4.Cosine(query))
-    fmt.Println(q8.At(0), q8.Cosine(query))
-}
+fmt.Println(fp4.At(0), fp4.Cosine(query))
+fmt.Println(q8.At(0), q8.Cosine(query))
 ```
+
+The [full example](example.go) is available if you want to run it yourself.
 
 The FP4 value is zero and cosine is NaN. With Q8 we get a value close to 0.02 and a cosine around 0.45. We can also use `floats.CosineBatch` to calculate scores against many compressed rows at once, reusing the output buffer for subsequent queries. Q4 and Q8 require dimensions divisible by 32, so if you need to pad an input, pad the query the same way.
 
