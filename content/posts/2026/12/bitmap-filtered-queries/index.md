@@ -61,7 +61,7 @@ Each of the four indexes takes 125,000 bytes. That's 500 KB for the four indexes
 
 The benefit is that an AND of two words combines 64 predicates in one operation. We need to combine 15,625 pairs of words per logical operation, rather than looking up a million separate Boolean values. The library has implementations of common operations that use SIMD where supported by the CPU.
 
-I ran a small benchmark counting the matching products on an AMD EPYC 7763 with Go 1.27.5, using one Go scheduler thread. Both methods return the same count of 300,000.
+I ran a small benchmark counting the matching products on an AMD EPYC 7763 with Go 1.27.5, with `GOMAXPROCS` set to 1. Both methods return the same count of 300,000.
 
 | Method | Median time per count |
 | --- | ---: |
