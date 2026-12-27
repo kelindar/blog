@@ -62,7 +62,7 @@ Also, Q4_0 uses fixed blocks of 32. The stored scale itself is rounded to 16 bit
 
 ## Why the order matters
 
-If the same 64 ended up in a block of entirely different values, it would be those values that suffered. For instance, take 62 ones and two 64s. If both 64s are in the first block, 30 ones are lost. If there's one 64 in each block, all 62 ones disappear. Exactly the same numbers, just a different order.
+If the same 64 ended up in a block of entirely different values, it would be those values that suffered. Two vectors can have exactly the same distribution of numbers, but produce different error after quantization if the numbers are arranged differently within blocks.
 
 For embeddings, I wouldn't rearrange the dimensions just to get nicer looking blocks. The query must use the same order, and learned weights have their own semantics. But it is worth inspecting the ranges within blocks and not just the range of the whole vector.
 
