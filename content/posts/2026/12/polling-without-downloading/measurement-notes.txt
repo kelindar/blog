@@ -21,10 +21,10 @@ Reproduction: copy example.go to a clean directory and run:
   go run .
 
 The loader module specifies Go 1.26.0 with Go 1.26.11 toolchain. Use an
-appropriate available Go toolchain. The example was inspected against the
-actual release API; it has not yet been run.
+appropriate available Go toolchain. The exact example was run successfully
+with Go 1.27.5 on Linux amd64. The cached-byte and request-count assertions passed.
 
-Expected output:
+Observed output:
   Download every time: HEAD=0 GET=12 body=3145728 bytes
   Check first: HEAD=12 GET=3 body=786432 bytes
 
