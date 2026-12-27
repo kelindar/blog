@@ -1,0 +1,62 @@
+These are deterministic collision calculations and counter payload
+sizes, not throughput measurements.
+
+Source: github.com/kelindar/approx
+Pinned revision: 667224bf7a07b62af55e43be95d8b21bcc976e3c
+Relevant implementation:
+https://github.com/kelindar/approx/blob/667224bf7a07b62af55e43be95d8b21bcc976e3c/cms.go
+https://github.com/kelindar/approx/blob/667224bf7a07b62af55e43be95d8b21bcc976e3c/count.go
+Tests: cms_test.go, notably TestCounter_Simple and TestCountMin_Size.
+The module requires Go 1.22 or later.
+
+For a supplied 64-bit hash, CountMin uses its two halves:
+column_i = (low32 + i*high32) % width
+for row i (zero-based). In the fixture all values are small enough
+that integer conversions do not affect the calculation.
+
+Width 8, depth 4. Target has high=1, low=0 -> columns 0, 1, 2, 3.
+The four distinct inserted hashes have high=2 and low values:
+0 -> columns 0,2,4,6
+7 -> columns 7,1,3,5
+6 -> columns 6,0,2,4
+5 -> columns 5,7,1,3
+These are distinct in every row, so no individual cell receives
+more than one observation. The first increment from zero is exact
+(d16[0] rounds to 1 as float32, roll32 is strictly less than 1, and
+n16[1] is explicitly 1). The test therefore does not depend on
+random choices made on later Morris counter increments.
+
+The target is absent, but every one of its cells is incremented
+once after inserting all four distractors. CountHash takes the
+minimum of the four estimates and returns 1. The same target
+would return 0 until the final distractor is inserted.
+
+NewCountMin defaults to 4 rows of 1024 counters. Each row holds
+width/4 atomic uint64 storage words, packing 4 Count16 counters.
+The payload size is depth * width * 2 bytes.
+4 * 1024 * 2 = 8192 bytes = 8 KiB
+4 * 4096 * 2 = 32768 bytes = 32 KiB
+8 * 1024 * 2 = 16384 bytes = 16 KiB
+Sizes exclude container headers, shared lookup tables and other
+runtime memory. No comparison to an exact map's total memory is
+made. The default size is independent of distinct keys observed.
+Classical count-min sketches with exact, unbounded counters
+have one-sided error from collisions; this approximate variant
+may also underestimate from Morris sampling and saturate.
+The fixture deliberately creates collisions and is not a measure
+of false-positive rate on arbitrary inputs.
+
+Copy example.go to a fresh directory and run:
+go mod init example/approx-cms
+go get github.com/kelindar/approx@667224bf7a07b62af55e43be95d8b21bcc976e3c
+go run .
+
+Expected output:
+0 other items: 0
+1 other items: 0
+2 other items: 0
+3 other items: 0
+4 other items: 1
+one /posts request: 1
+
+Source-path and arithmetic checks only; runtime validation pending.
