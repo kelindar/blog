@@ -9,7 +9,7 @@ In a fresh temporary directory containing example.go:
   go get github.com/kelindar/bitmap@39648b77f1e0edf4bd5a5ae8c9da392df2f8c650
   go run .
 
-Expected output (assertions check every row, counts and index preservation):
+Verified output on Go 1.27.5, Linux amd64 (assertions check every row, counts and index preservation):
 
 20 products: wireless=8 solar=6 union=10 stocked=7 matches=6
 matching rows: [1 2 5 6 10 15]
@@ -34,4 +34,18 @@ https://github.com/kelindar/bitmap/blob/39648b77f1e0edf4bd5a5ae8c9da392df2f8c650
 https://github.com/kelindar/bitmap/blob/39648b77f1e0edf4bd5a5ae8c9da392df2f8c650/codec.go
 https://github.com/kelindar/bitmap/blob/39648b77f1e0edf4bd5a5ae8c9da392df2f8c650/range.go
 
-Cardinality and size arithmetic independently verified. Go execution pending.
+Cardinality and size arithmetic independently verified; the complete Go example also passed on Go 1.27.5, Linux amd64.
+
+Optional count-only microbenchmark
+
+Save benchmark_test.go alongside example.go in the same Go module and run:
+
+  go test -run '^$' -bench '^BenchmarkCountBy' -benchmem -benchtime=500ms -count=3
+
+Both paths evaluate the same fixture and check that each counted result is 300,000.
+The timed scan walks the prebuilt []product of Boolean attributes. The timed
+bitmap query clones the wireless index (including scratch allocation), then
+performs OR, AND, AND NOT and Count. Fixture and index construction happen
+before b.Loop begins. Results do not include the cost of maintaining the
+indexes, fetching more product fields, or returning matching rows. Timing
+results depend on the machine and fixture; no timings are claimed here.
