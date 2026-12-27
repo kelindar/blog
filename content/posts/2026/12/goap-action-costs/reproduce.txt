@@ -5,14 +5,15 @@ go mod init example
 go get github.com/kelindar/goap@5f6d4a92e1a9d7229a8fb7eec35990abcb4f2f47
 go run .
 
-Expected:
+Verified output (Go 1.27.5, Linux amd64):
 sprinkler cost 5: water, refill, water (total 3, goal reached true)
 sprinkler cost 1: sprinkler (total 1, goal reached true)
 
 The program checks the exact action sequence and total cost, then replays
 every action against a clone of the initial state, checking requirements,
-effects and final goal. The costs are example inputs, not timings. Go/Hugo
-execution remains pending editorial validation.
+effects and final goal. The costs are example inputs, not timings. Go 1.27.5 Linux amd64 ran the
+example against the pinned source; both output lines and all assertions
+matched. Hugo validation remains pending.
 
 The goal only specifies soil=2, so (soil=2, can=0) and (soil=2, can=1)
 are separate acceptable states. The cheaper three-action path has costs
@@ -20,7 +21,7 @@ are separate acceptable states. The cheaper three-action path has costs
 cost 5 or 1 and distance 0. When cost=5, nodes from the three-action path
 have lower scores (2, 3, 3) than the direct path (5). When cost=1 the
 direct path has score 1. State hashing means these example predictions
-should be checked by execution. The example is bounded with nonnegative
+need execution checks, which passed in the run above. The example is bounded with nonnegative
 costs, no side effects in simulations, and no claim of general optimality.
 
 Source:
