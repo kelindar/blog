@@ -1,0 +1,37 @@
+Reproduce the bitmap predicate example
+
+Source: github.com/kelindar/bitmap revision 39648b77f1e0edf4bd5a5ae8c9da392df2f8c650.
+Minimum Go 1.27.0.
+
+In a fresh temporary directory containing example.go:
+
+  go mod init example/catalogue
+  go get github.com/kelindar/bitmap@39648b77f1e0edf4bd5a5ae8c9da392df2f8c650
+  go run .
+
+Expected output (assertions check every row, counts and index preservation):
+
+20 products: wireless=8 solar=6 union=10 stocked=7 matches=6
+matching rows: [1 2 5 6 10 15]
+one bitmap=8 bytes, four indexes=32 bytes, including scratch=40 bytes
+1000000 products: wireless=400000 solar=300000 union=500000 stocked=350000 matches=300000
+one bitmap=125000 bytes, four indexes=500000 bytes, including scratch=625000 bytes
+
+The fixture sets wireless for i % 5 < 2, solar for i % 10 < 3, in-stock for
+i % 4 != 0, discontinued for i % 20 == 11. These Boolean values repeat every
+20 positions, so the million-row cardinalities are 50,000 times the 20-row
+cardinalities. The allocation figures are len(bitmap) * sizeof(uint64);
+they exclude slice headers, backing allocations outside these logical lengths,
+row storage, and process memory. There are 15,625 words in each million-bit
+bitmap. The data is artificial; the article makes no wall-clock or production
+performance claim.
+
+Source:
+https://github.com/kelindar/bitmap/blob/39648b77f1e0edf4bd5a5ae8c9da392df2f8c650/bitmap.go
+https://github.com/kelindar/bitmap/blob/39648b77f1e0edf4bd5a5ae8c9da392df2f8c650/bitmap_amd64.go
+https://github.com/kelindar/bitmap/blob/39648b77f1e0edf4bd5a5ae8c9da392df2f8c650/bitmap_arm64.go
+https://github.com/kelindar/bitmap/blob/39648b77f1e0edf4bd5a5ae8c9da392df2f8c650/bitmap_generic.go
+https://github.com/kelindar/bitmap/blob/39648b77f1e0edf4bd5a5ae8c9da392df2f8c650/codec.go
+https://github.com/kelindar/bitmap/blob/39648b77f1e0edf4bd5a5ae8c9da392df2f8c650/range.go
+
+Cardinality and size arithmetic independently verified. Go execution pending.
