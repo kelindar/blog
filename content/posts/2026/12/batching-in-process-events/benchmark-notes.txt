@@ -26,7 +26,7 @@ For the standalone example, save example.go to an empty directory and run:
   go get github.com/kelindar/event@615f1cc28713af378fabdee81df9f055bc843265
   go run .
 
-Expected output (order unspecified; the sample was source-checked against Subscribe and Publish signatures, not yet run):
+Verified output with Go 1.27.5 on Linux amd64 (order unspecified):
   invalidate 42
   record 42
 
