@@ -108,6 +108,55 @@ The result is identical, of course, but the operations are somewhat different be
 
 There's some extra bookkeeping involved, so I wouldn't automatically use roaring if all I need is a bitmap for a relatively small, compact range of row indices.
 
+## Measuring the difference
+
+It's worth measuring this on the same set of values rather than comparing two unrelated library benchmarks. I used 65,536 candidate IDs and a seeded random mask to select values independently for two sets. Both layouts end up with exactly the same cardinalities (32,617 and 32,855), and the same 16,420 hits in the intersection. In the compact case the candidate ID is just its offset. In the spread case I multiply the offset by 256, so IDs span almost 16.8 million positions.
+
+Both libraries modify their input when calling `And`, so I timed **cloning the first input and then intersecting it** in both cases. The benchmark verifies that the result contains exactly the expected values before timing. Versions: bitmap v1.7.0, roaring v0.1.4, Go 1.27.5, one logical CPU on a shared AMD EPYC 7763 host (Linux amd64). These are medians of three 500ms runs.
+
+| Layout | Bitmap time | Roaring time |
+| --- | ---: | ---: |
+| Compact | 4.13 µs | 3.63 µs |
+| Spread | 796 µs | 1,005 µs |
+
+| Layout | Bitmap bytes/op | Roaring bytes/op |
+| --- | ---: | ---: |
+| Compact | 8,192 | 8,226 |
+| Spread | 2,097,152 | 108,288 |
+
+The second table shows bytes allocated per clone-and-intersect operation, not the resident size of a stored bitmap. The dense bitmap's logical payload alone grew from 8,192 to 2,097,128 bytes when spreading out the exact same values. Roaring allocated about 19 times less memory per spread intersection, but it wasn't faster in this particular run.
+
+The time measurements are fairly noisy (for example, compact Roaring ranged from 3.5µs to 9.6µs). With those ranges, I wouldn't pick a winner based on the compact timings. Array merging and container lookups cost something too. The more useful result here is how the same two sets produce such different allocation costs simply by changing the spacing of the IDs.
+
+Here's the [benchmark code](bench_test.go) and [raw results](benchmark-results.txt). Save the benchmark as `bench_test.go` in a fresh directory and run:
+
+```sh
+go mod init example/bitmap-bench
+go get github.com/kelindar/bitmap@v1.7.0 \
+  github.com/kelindar/roaring@v0.1.4
+GOMAXPROCS=1 go test -run '^
+
+For indexing a slice or a columnar table, I tend to think in terms of row offsets. They normally cover a fairly tight range, and intersecting those indexes is just a sequence of bitwise operations on contiguous memory.
+
+For storing IDs across a large address space, roaring is quite handy. And it isn't restricted to sparse sets. What matters is how the numbers are distributed inside each container. A cluster of consecutive IDs looks very different from thousands of numbers distributed at random.
+
+The interesting thing is that the cardinality alone isn't really enough to choose a data structure. A set of 10,000 numbers might be dense, sparse or mostly consecutive, depending on the numbers themselves. I'd look at the shape of the IDs before reaching for a benchmark.
+
+If you need a mature implementation that's interoperable with other roaring libraries, I'd start with the [original Go roaring implementation](https://github.com/RoaringBitmap/roaring). For the internals discussed here, have a look at the [dense bitmap source](https://github.com/kelindar/bitmap/blob/39648b77f1e0edf4bd5a5ae8c9da392df2f8c650/bitmap.go) and the [roaring containers](https://github.com/kelindar/roaring/blob/27f3cfd6612a22f37017efd2c119df73e520c60f/container.go).
+ \
+  -bench '^BenchmarkIntersection
+
+For indexing a slice or a columnar table, I tend to think in terms of row offsets. They normally cover a fairly tight range, and intersecting those indexes is just a sequence of bitwise operations on contiguous memory.
+
+For storing IDs across a large address space, roaring is quite handy. And it isn't restricted to sparse sets. What matters is how the numbers are distributed inside each container. A cluster of consecutive IDs looks very different from thousands of numbers distributed at random.
+
+The interesting thing is that the cardinality alone isn't really enough to choose a data structure. A set of 10,000 numbers might be dense, sparse or mostly consecutive, depending on the numbers themselves. I'd look at the shape of the IDs before reaching for a benchmark.
+
+If you need a mature implementation that's interoperable with other roaring libraries, I'd start with the [original Go roaring implementation](https://github.com/RoaringBitmap/roaring). For the internals discussed here, have a look at the [dense bitmap source](https://github.com/kelindar/bitmap/blob/39648b77f1e0edf4bd5a5ae8c9da392df2f8c650/bitmap.go) and the [roaring containers](https://github.com/kelindar/roaring/blob/27f3cfd6612a22f37017efd2c119df73e520c60f/container.go).
+ -benchmem \
+  -benchtime=500ms -count=3 -v
+```
+
 ## Which one would I use?
 
 For indexing a slice or a columnar table, I tend to think in terms of row offsets. They normally cover a fairly tight range, and intersecting those indexes is just a sequence of bitwise operations on contiguous memory.
