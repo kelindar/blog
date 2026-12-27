@@ -1,0 +1,45 @@
+This is a deterministic numerical example, not a performance benchmark.
+
+Source: github.com/kelindar/trend
+Pinned revision: 2ea0d1645419b7625be209647b3f9307b60a1754
+Relevant implementation:
+https://github.com/kelindar/trend/blob/2ea0d1645419b7625be209647b3f9307b60a1754/sketches.go
+https://github.com/kelindar/trend/blob/2ea0d1645419b7625be209647b3f9307b60a1754/sketch_state.go
+https://github.com/kelindar/trend/blob/2ea0d1645419b7625be209647b3f9307b60a1754/compact.go
+Tests: sketches_test.go (TestSketchCompaction and TestSketchBinLimit).
+
+Fixture: 90 requests at 10ms in minute 1, 9 at 1000ms and 1 at
+1200ms in minute 2. Nearest-rank p95 rounds rank up. Minute 1 rank
+ceil(.95*90)=86 -> 10ms. Minute 2 rank ceil(.95*10)=10 -> 1200ms.
+Unweighted average of the minute p95s = (10+1200)/2 = 605ms.
+Weighted average = (90*10+10*1200)/100 = 129ms.
+Combined rank ceil(.95*100)=95 -> 1000ms.
+
+Trend keeps count, sum, min and max; compaction places nonzero
+observations into signed logarithmic bins. gamma =
+(1+.009999)/(1-.009999). For 1000, bin index =
+ceil(ln(1000)/ln(gamma)) = 346. Bin representative =
+2*gamma^346/(gamma+1) = 1001.7355108312473ms. The result is
+clamped to the observed min/max, neither of which clips this bin.
+The nominal relative error of the representative is 0.9999% for
+values in its original bin. This does not apply to bins collapsed into
+the zero count when the implementation exceeds its 1024-bin cap.
+
+To reproduce locally, use Go >= 1.25, copy example.go into a fresh
+directory, then run:
+
+go mod init example/trend-percentiles
+go get github.com/kelindar/trend@2ea0d1645419b7625be209647b3f9307b60a1754
+go run .
+
+Expected output (derived from the pinned code paths and checked by
+the assertions in the example):
+minute 1: 90 requests, p95 10.00ms
+minute 2: 10 requests, p95 1200.00ms
+raw: 100 requests, p95 1000.00ms
+compacted: 100 requests, p95 1001.74ms
+
+The example uses an aligned, fixed pair of old timestamps, a single-
+threaded memory Store, and explicit one-minute compaction. Query
+endpoints are inclusive in Trend; end is the last second of the second
+minute. This source-level validation does not represent a runtime test.
