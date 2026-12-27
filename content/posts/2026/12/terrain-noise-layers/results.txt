@@ -1,0 +1,49 @@
+Fractal noise height fields
+===========================
+
+Source: github.com/kelindar/noise at 57f5af2ebf9e794cd6239e6ef8e07a6bb7f73240
+Fixture: seed 42, 64x40 grid, coordinates x/16 and y/16, lacunarity 2.
+Layers: one octave with gain .5, four octaves with gain .5, four with gain .8.
+The normalized sample is clamped to [0,1] and truncated to 8-bit height:
+  int(clamp((v+1)/2, 0, 1) * 255)
+Each plot uses the same fixed 16-color scale (one color for every 16
+integer height levels). No per-image normalization.
+
+Reference calculations were initially generated in a V8 isolate. The
+reference.js mirrors the library's 2D simplex and FBM implementation and
+Go math/rand/v2 PCG initialization, using explicit float32 rounding.
+Reference sources:
+  https://github.com/kelindar/noise/blob/57f5af2ebf9e794cd6239e6ef8e07a6bb7f73240/simplex.go
+  https://github.com/golang/go/blob/go1.27.5/src/math/rand/v2/pcg.go
+  https://github.com/golang/go/blob/go1.27.5/src/math/rand/v2/rand.go
+
+Run:
+  node reference.js > reference-output.json
+
+The complete Go example calls the actual noise library. In a temporary
+Go module (Go 1.27 or newer):
+  go mod init height-map
+  go get github.com/kelindar/noise@57f5af2ebf9e794cd6239e6ef8e07a6bb7f73240
+  go run example.go > go-output.json
+
+Compare the output:
+  python3 -c 'import json; assert json.load(open("go-output.json")) == json.load(open("fields.json"))'
+
+Actual Go execution is pending separate validation.
+No fresh Go timing is claimed.
+
+Metric:
+Sum of absolute horizontal differences between each pair of neighboring
+pixels, divided by 40 * (64 - 1) = 2520 pairs.
+1 octave:       34010 / 2520 = 13.496031746...
+4, gain .5:     32936 / 2520 = 13.069841269...
+4, gain .8:     43605 / 2520 = 17.303571428...
+
+Existing published benchmark data (not a fresh benchmark):
+README reports 12.9 ns for sequential simplex 2D and 43.0 ns for
+sequential FBM 2D on Intel Core i7-13700K, with 0 allocations each.
+Source bench/main.go evaluates 1,000 sequential coordinate pairs (i,i)
+and for FBM uses lacunarity 2, gain .5, four octaves. It configures
+10 ms duration with 100 samples; the README doesn't state the Go version
+or benchmark run date. Results are for evaluating the function, not
+generating the article's particular image or rendering it.

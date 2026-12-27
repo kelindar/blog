@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="756" height="298" viewBox="0 0 756 298" role="img" aria-labelledby="title desc">
+<title id="title">Weight of each of four noise layers</title>
+<desc id="desc">At gain 0.5 approximate normalized weights are 53, 27, 13 and 7 percent. At gain 0.8 they are 34, 27, 22 and 17 percent.</desc>
+<rect width="756" height="298" rx="12" fill="#f6f7f9"/>
+<g fill="#233447" font-family="Arial,sans-serif">
+<text x="45" y="39" font-size="24" font-weight="700">How much does each octave contribute?</text>
+<text x="45" y="81" font-size="18" font-weight="600">Gain = 0.5</text>
+<rect x="45.00" y="92" width="352.00" height="42" fill="#315f89"/><text x="221.00" y="119" font-weight="700" text-anchor="middle" font-size="18" fill="#fff">53%</text><rect x="397.00" y="92" width="176.00" height="42" fill="#428b86"/><text x="485.00" y="119" font-weight="700" text-anchor="middle" font-size="18" fill="#fff">27%</text><rect x="573.00" y="92" width="88.00" height="42" fill="#81ad77"/><text x="617.00" y="119" font-weight="700" text-anchor="middle" font-size="18" fill="#233447">13%</text><rect x="661.00" y="92" width="44.00" height="42" fill="#c7c594"/><text x="683.00" y="119" font-weight="700" text-anchor="middle" font-size="18" fill="#233447">7%</text>
+<text x="45" y="168" font-size="18" font-weight="600">Gain = 0.8</text>
+<rect x="45.00" y="180" width="223.58" height="42" fill="#315f89"/><text x="156.79" y="207" font-weight="700" text-anchor="middle" font-size="18" fill="#fff">34%</text><rect x="268.58" y="180" width="178.86" height="42" fill="#428b86"/><text x="358.01" y="207" font-weight="700" text-anchor="middle" font-size="18" fill="#fff">27%</text><rect x="447.44" y="180" width="143.09" height="42" fill="#81ad77"/><text x="518.98" y="207" font-weight="700" text-anchor="middle" font-size="18" fill="#233447">22%</text><rect x="590.53" y="180" width="114.47" height="42" fill="#c7c594"/><text x="647.76" y="207" font-weight="700" text-anchor="middle" font-size="18" fill="#233447">17%</text>
+<rect x="45" y="255" width="21" height="18" fill="#315f89"/><text x="75" y="270" font-size="16">1× frequency</text><rect x="211" y="255" width="21" height="18" fill="#428b86"/><text x="241" y="270" font-size="16">2× frequency</text><rect x="377" y="255" width="21" height="18" fill="#81ad77"/><text x="407" y="270" font-size="16">4× frequency</text><rect x="543" y="255" width="21" height="18" fill="#c7c594"/><text x="573" y="270" font-size="16">8× frequency</text>
+</g></svg>
