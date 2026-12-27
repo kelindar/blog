@@ -58,49 +58,18 @@ In my implementation, a dense container uses the same SIMD bitmap implementation
 
 ## What does the API look like?
 
-Let's say we have a set of items on sale and another set of items in stock. Here's the same intersection implemented using both libraries.
+Let's say the items on sale have IDs 3, 9, 130 and 65,538. Items in stock have IDs 9, 130 and 65,544. Create those two sets using both implementations, then intersect them:
 
 ```go
-package main
+sale.And(stock)   // bitmap
+saleR.And(stockR) // roaring
 
-import (
-    "fmt"
-
-    "github.com/kelindar/bitmap"
-    "github.com/kelindar/roaring"
-)
-
-func main() {
-    var sale, stock bitmap.Bitmap
-    saleR, stockR := roaring.New(), roaring.New()
-
-    for _, id := range []uint32{3, 9, 130, 65538} {
-        sale.Set(id)
-        saleR.Set(id)
-    }
-    for _, id := range []uint32{9, 130, 65544} {
-        stock.Set(id)
-        stockR.Set(id)
-    }
-
-    sale.And(stock)
-    saleR.And(stockR)
-
-    fmt.Println(sale.Count(), saleR.Count()) // 2 2
-    saleR.Range(func(id uint32) bool {
-        fmt.Println(id) // 9, then 130
-        return true
-    })
-}
+fmt.Println(sale.Count(), saleR.Count()) // 2 2
 ```
 
-If you'd like to run the example, save it as `main.go` and use Go 1.27 or later.
+Both include exactly two IDs, 9 and 130. 
 
-```sh
-go mod init example
-go get github.com/kelindar/bitmap@v1.7.0 github.com/kelindar/roaring@v0.1.4
-go run .
-```
+The [complete example](example.go) builds both sets.
 
 Both AND operations mutate the first set, so keep a separate copy if you need the original index afterwards.
 
