@@ -36,10 +36,11 @@ To reproduce, save example.go in a fresh directory:
   go get github.com/kelindar/storage@v0.15.0 github.com/kelindar/storage/driver/sqlite@v0.15.0
   go run .
 
-The release modules specify Go 1.27.0. The sample was source-reviewed against
-the driver APIs but has not yet been executed.
+The release modules specify Go 1.27.0. The exact sample ran successfully
+with Go 1.27.5 on Linux amd64. All six expected output lines matched,
+including the version-conflict and persisted-title assertions.
 
-Expected output:
+Observed output:
   All: 6
   Acme: 4
   Acme/default: 3
