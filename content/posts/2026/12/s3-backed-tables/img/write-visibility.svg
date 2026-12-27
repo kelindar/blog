@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 215" role="img" aria-labelledby="title desc">
+<title id="title">Visibility and durability are different</title><desc id="desc">Local write, successful receipt, then refresh from another process. The first is local visibility, second is durable on S3, and third is visible to the other process.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#8394a9"/></marker></defs>
+<rect width="780" height="215" rx="12" fill="#f7f8fa"/><g font-family="system-ui,sans-serif" fill="#202b3a">
+<text x="390" y="30" text-anchor="middle" font-size="17" font-weight="700">Visibility and durability are different</text>
+<path d="M133 81H648" stroke="#8394a9" stroke-width="2" marker-end="url(#arrow)"/>
+<g text-anchor="middle"><circle cx="126" cy="81" r="8" fill="#355784"/><circle cx="390" cy="81" r="8" fill="#087f8c"/><circle cx="654" cy="81" r="8" fill="#355784"/>
+<text x="126" y="62" font-size="14" font-weight="700">Write()</text><text x="390" y="62" font-size="14" font-weight="700">receipt.Wait()</text><text x="654" y="62" font-size="14" font-weight="700">Refresh()</text>
+<rect x="21" y="108" width="210" height="78" rx="6" fill="#e8eef7"/><rect x="285" y="108" width="210" height="78" rx="6" fill="#e3f3f1"/><rect x="549" y="108" width="210" height="78" rx="6" fill="#e8eef7"/>
+<text x="126" y="132" font-size="14" font-weight="700">Local visibility</text><text x="126" y="151" font-size="12">In the writer's memory</text><text x="126" y="169" font-size="12">May not be on S3 yet</text>
+<text x="390" y="132" font-size="14" font-weight="700">Durable write</text><text x="390" y="151" font-size="12">S3 acknowledges upload</text><text x="390" y="169" font-size="12">Other readers can fetch it</text>
+<text x="654" y="132" font-size="14" font-weight="700">Remote visibility</text><text x="654" y="151" font-size="12">Reader fetches changes</text><text x="654" y="169" font-size="12">and merges into memory</text></g></g></svg>

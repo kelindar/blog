@@ -1,0 +1,94 @@
+---
+title: Building an In-Memory Database Backed by S3
+date: 2026-12-28T00:09:00+04:00
+author: "Roman Atachiants"
+categories: [Engineering]
+tags: [Go, Databases, S3, Distributed Systems]
+comments: true
+draft: false
+cover:
+  image: img/local-reads.svg
+excerpt: "What if we kept a database in memory and used S3 to share changes between processes? A look at local reads, merging edits and the difference between a visible write and a durable one."
+---
+
+A few years ago, I wrote about [building a columnar, in-memory store in Go](/posts/2021/06/building-column/). There's a somewhat different problem I've been exploring with [kelindar/table](https://github.com/kelindar/table). Can we keep the data in memory, but have multiple processes access and update it without running a separate database server?
+
+One obvious candidate for storing the data is S3. It's a fairly simple storage interface, but unfortunately doing an HTTP request every time you want to read a row isn't a particularly nice way of building a database.
+
+So, what if we use S3 for persistence and keep the querying part of the database in the application itself?
+
+## Keeping queries local
+
+Imagine we have a small catalog of books that two Go services need to query. Each service holds its own copy of the table in memory. When we change a price, the service updates its local copy and uploads the change to S3. The other service periodically fetches changes it hasn't seen yet.
+
+![Two Go processes query their local copies in memory. They exchange batches of changes via S3, rather than sending queries over the network.](img/local-reads.svg)
+
+This is quite different from accessing an S3 object whenever we need a piece of data. A query against an already loaded table doesn't involve S3 at all. That's nice if you have a dataset that fits in memory and gets queried much more frequently than it changes.
+
+Of course, the catch is that the two copies won't always contain exactly the same data. If I change a price in one process, the other process might still see the old price until it refreshes.
+
+## Merging two updates
+
+Now, let's say both processes hold the same book, with a title and a price. One updates the title while the other changes the price. If we simply stored the whole row as a JSON file in S3, the second upload could overwrite the first one, even though they changed completely unrelated fields.
+
+Table records changes at the field level. Each changed field has a timestamp, and merging two versions of a row essentially means picking the most recent value for each field. If two processes edit the *same* field, the later timestamp wins. The writer ID resolves ties.
+
+![Starting with the same book, process A changes its title and process B changes its price. Once both changes have been exchanged, both copies contain the new title and the new price.](img/merge-edits.svg)
+
+Let's say we already have two copies of the table, `left` and `right`, and we know the ID of the book we're updating. We can change the two fields independently:
+
+```go
+_, title := left.Write(ctx, id, func(r *table.Row) error {
+    return r.Set("title", "The Time Machine")
+})
+_, price := right.Write(ctx, id, func(r *table.Row) error {
+    return r.Set("price", 7.50)
+})
+
+check(title.Wait())
+check(price.Wait())
+check(left.Refresh(ctx))
+check(right.Refresh(ctx))
+```
+
+The [complete example](example.go) includes the setup and error handling.
+
+Both copies now have the title `The Time Machine` and the price `7.50`. The interesting bit is that neither process had to ask the other one for permission to change the book.
+
+This isn't quite the same as a transaction, though. Suppose instead you're selling the last copy of the book. Both processes might see `stock = 1` and independently sell it. Merging their changes doesn't somehow make one of those sales disappear. For that sort of thing I'd rather use a database that gives me the right transactional guarantees.
+
+## When is a write actually saved?
+
+There's another subtlety in the example. When calling `Write`, the change is immediately visible locally, but might not have been uploaded to S3 yet. The receipt returned by the call lets us wait until the upload succeeds.
+
+![A write is immediately visible in the writer's memory, becomes durable when S3 acknowledges the upload, and is visible on another process after it refreshes.](img/write-visibility.svg)
+
+By default, there's a small delay of 100ms before uploading a batch of writes. There's also an optional local write-ahead log (WAL) if we need to replay accepted but not yet uploaded writes after a process crashes. These are two different guarantees, so it's important to know which one we actually need.
+
+Since we're working with immutable uploaded segments, we can periodically compact them into checkpoints instead of replaying the entire history every time a process starts. We can also pin a version of a table and open it later. That's particularly handy when we want to run something against exactly the same dataset multiple times. I'll leave versioning for another post.
+
+## How fast is a local read?
+
+I loaded a table with 1,000 rows and got the following:
+
+| Operation | Time |
+| --- | ---: |
+| Read one row | 244 ns |
+| Count the rows by iterating the whole table | 43.5 µs |
+| Write one field and wait for it to be saved to S3 | 116 ms |
+
+A row read took about a quarter of a microsecond. More importantly, reading 1,000 rows by ID made **zero requests to S3**. A single update made one PUT request, and refreshing the table in the other process made two GETs and one LIST.
+
+Why is saving a row so much slower? By default, Table waits about 100ms to collect a batch of changes before uploading them. Local queries don't have to wait for that. If your application reads data much more frequently than it writes it, you can see why this might be worth doing.
+
+I used Table v0.3.0, Go 1.27.5 and a mock S3 server on an AMD EPYC 7763. These are medians from three runs. It's a local experiment, so the 116ms isn't a measurement of real S3 latency. There's a separate test for seeing the change from another process in the [raw results](benchmark-results.txt), along with the [benchmark code](bench_test.go) and the commands to reproduce it.
+
+## When would I use this?
+
+I think this makes sense for relatively small datasets which are read frequently, updated independently by different services, and where a bit of staleness isn't a problem. Think reference data, catalogs, configuration, or datasets for evaluating machine learning models.
+
+I wouldn't use it for a bank balance, or for data that's too big to fit in the application's memory. There's a cost to duplicating a dataset on every process, and the S3 requests for syncing and compaction aren't free either. Also, the on-disk format is still experimental, so check the migration notes when upgrading.
+
+What I find particularly interesting is that you can get quite a lot of database functionality by separating persistence from querying, without having to build a database server in the first place. The trick is being honest about the guarantees you're giving up.
+
+The code is available at [github.com/kelindar/table](https://github.com/kelindar/table).
