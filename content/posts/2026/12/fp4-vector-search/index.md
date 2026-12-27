@@ -86,9 +86,23 @@ func main() {
 
 The FP4 value is zero and cosine is NaN. With Q8 we get a value close to 0.02 and a cosine around 0.45. We can also use `floats.CosineBatch` to calculate scores against many compressed rows at once, reusing the output buffer for subsequent queries. Q4 and Q8 require dimensions divisible by 32, so if you need to pad an input, pad the query the same way.
 
+## Is smaller also faster?
+
+Here's where it gets a bit counterintuitive. The [retrieval benchmark](https://github.com/kelindar/floats/blob/71a5090677c0431f4b3ff2bcf0449bc54ce4dc04/bench/accuracy/README.md#retrieval-timing) measures the same food-review data, scanning all 667 candidates for each query and selecting the top ten. The numbers below are medians per query, on one logical CPU of an AMD EPYC 9V74 (AVX-512, Linux amd64, Go 1.27.5), with 16 runs per binary. Encoding and shuffling are outside the timer. All timed calls allocated zero bytes.
+
+| Format | Bytes per vector | Recall@10 | Packed search |
+| --- | ---: | ---: | ---: |
+| FP16 | 3,072 | 100.0% | 77 µs |
+| Q8 | 1,632 | 99.8% | 187 µs |
+| Q4 | 864 | 97.0% | 184 µs |
+
+Q8 uses about half the storage of FP16, yet FP16 finished this packed scan more than twice as quickly. I wouldn't read much into the 3µs difference between Q4 and Q8; the benchmark didn't test statistical significance between the formats.
+
+Memory layout can also change the picture. In a [separate 768-dimensional cosine microbenchmark](https://github.com/kelindar/floats/blob/71a5090677c0431f4b3ff2bcf0449bc54ce4dc04/bench/search/README.md#comparison-with-v032), the packed case reuses 256 adjacent rows. A scattered scan visits 64 MiB of individually allocated rows in random order. FP16 took 53.3 ns per vector when packed and 306.6 ns when scattered; Q8 took 141.8 ns and 273.8 ns respectively. These aren't timings for the full search pipeline. They show why I'd measure both cache locality and arithmetic cost before choosing a format.
+
 ## Which one would I use?
 
-For embeddings, I'd start with Q8 and measure recall on data from the model I actually intend to use. I'd also compare against FP16. Just because Q8 uses less memory doesn't necessarily mean it's faster on a particular CPU, as there's also work involved in decoding the integers and applying the scales.
+For embeddings, I'd start with Q8 and measure recall on data from the model I actually intend to use. I'd also compare against FP16 and benchmark the memory layout I intend to use.
 
 The nice part is that we can try another format without changing the rest of our search implementation. And if we're after something like 4-bit storage, I'd definitely look at Q4 or a scaled FP4 implementation before using FP4 directly. In fact, the benchmark includes a row-scaled FP4 reference that gets 96.4% recall on the same food-review data, as opposed to 0.9% for unscaled FP4. It's a different encoding, not something the ordinary FP4 constructor does automatically.
 
