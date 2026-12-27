@@ -76,7 +76,14 @@ The [example](example.go) runs both expressions and also tries a document which 
 
 There's another subtlety. If a field is missing, a plain projection can emit null. But if we ask it to trim that missing value, it falls back to general evaluation, which reports an error. The optimized path shouldn't change how the expression behaves simply because it happens to look like a projection.
 
-I've included a [small benchmark](bench_test.go) which compares the projection with the general API path for the same already-compiled expression and input. Both produce JSON, so the result isn't confused with compilation time or the cost of returning a differently shaped value. The [reproduction notes](reproduction.txt) include the exact input and commands.
+I ran a [small benchmark](bench_test.go) using the same already-compiled expression and 109-byte input. Both methods produce exactly the same JSON output.
+
+| Path | Time | Bytes allocated per call |
+| --- | ---: | ---: |
+| Projection | 3.4 µs | 184 |
+| VM + JSON encoding | 8.0 µs | 1,264 |
+
+For this little example, the projection took less than half the time and allocated about seven times less memory. Neither measurement includes compiling the expression. These are medians of three runs using Go 1.27.5 on an AMD EPYC 7763, Linux, with one logical Go processor. The [raw results and reproduction notes](reproduction.txt) include the exact benchmark and commands. Not every expression supports the projection path, and a larger or different input could change the result.
 
 ## How much of a language do we need?
 
