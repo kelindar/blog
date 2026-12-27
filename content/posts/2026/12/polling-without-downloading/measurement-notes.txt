@@ -1,0 +1,45 @@
+Measurement notes
+
+Source release: Loader v1.2.0
+https://github.com/kelindar/loader/releases/tag/v1.2.0
+https://github.com/kelindar/loader/blob/v1.2.0/http/http.go
+https://github.com/kelindar/loader/blob/v1.2.0/loader.go
+https://github.com/kelindar/loader/blob/v1.2.0/watcher.go
+https://github.com/kelindar/loader/blob/v1.2.0/http/http_test.go
+
+The experiment uses an httptest.Server on the loopback network. It serves
+exactly 256 KiB per GET response, with a modification time that changes on
+polls 1, 5 and 9. Each version has a different byte value. We compare twelve
+ordinary GETs to twelve Loader.LoadIf calls, and check the cached bytes after
+every poll. The server uses atomic counters, counts only response body bytes
+written by GET, and its handlers finish before the last counters are read.
+No timing, cloud bandwidth or cost claims are being made.
+
+Reproduction: copy example.go to a clean directory and run:
+  go mod init loader-example
+  go get github.com/kelindar/loader@v1.2.0
+  go run .
+
+The loader module specifies Go 1.26.0 with Go 1.26.11 toolchain. Use an
+appropriate available Go toolchain. The example was inspected against the
+actual release API; it has not yet been run.
+
+Expected output:
+  Download every time: HEAD=0 GET=12 body=3145728 bytes
+  Check first: HEAD=12 GET=3 body=786432 bytes
+
+Arithmetic:
+  256 KiB = 262,144 bytes
+  12 * 256 KiB = 3,145,728 bytes = 3 MiB
+   3 * 256 KiB =   786,432 bytes = 768 KiB
+  Saved 2,359,296 bytes = 2.25 MiB, or 75% of body bytes.
+  Nine avoided 10 MiB downloads would save 90 MiB.
+
+The ordinary GET and conditional HEAD + GET code use separate runs with the
+same file-version schedule. We use deterministic server-controlled timestamps,
+not the local wall clock. Response headers, request bytes, connection setup,
+TLS, and other network overhead are not counted. Production servers and proxies
+may not implement modification timestamps or conditional requests correctly.
+Loader v1.2.0 uses whole-second timestamps and does not expose version metadata
+or check GET response status codes. Its watcher advances on errors.
+
