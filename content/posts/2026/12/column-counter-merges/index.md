@@ -65,7 +65,7 @@ The [complete example](example.go) uses eight goroutines on a single row initial
 | Read and set | 101 | 1 |
 | Merge a delta of 1 | 108 | 8 |
 
-These aren't timing measurements. They are the expected results of those specific operations, which the example checks.
+These aren't timing measurements. They are the results of running the example, which checks that all eight increments are accounted for when using a merge.
 
 ## What about the indexes?
 
