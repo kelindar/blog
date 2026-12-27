@@ -35,11 +35,11 @@ go run .
 The test uses the project's local mock server and fake credentials.
 No live cloud requests, external bucket, or paid account is involved.
 
-Expected output:
+Verified output (Go 1.27.5, Linux amd64):
 unconditional: 2 applied writes, value 11
 stale update applied: false
 conditional: 3 attempts, 2 applied writes, value 12
 first create: true
 second create: false original value: 1
 
-Source-path and arithmetic checks only; runtime validation pending.
+Executed successfully against the pinned local mock on Linux amd64; all assertions and output verified. No live provider tests.
