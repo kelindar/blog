@@ -61,7 +61,16 @@ Each of the four indexes takes 125,000 bytes. That's 500 KB for the four indexes
 
 The benefit is that an AND of two words combines 64 predicates in one operation. We need to combine 15,625 pairs of words per logical operation, rather than looking up a million separate Boolean values. The library has implementations of common operations that use SIMD where supported by the CPU.
 
-This is a useful way of thinking about the work, but it shouldn't be confused with a benchmark. We still have to copy the scratch bitmap, read several indexes and count the resulting bits. Memory bandwidth, the layout of the rows and how restrictive the predicates are will affect the actual performance.
+I ran a small benchmark counting the matching products on an AMD EPYC 7763 with Go 1.27.5, using one Go scheduler thread. Both methods return the same count of 300,000.
+
+| Method | Median time per count |
+| --- | ---: |
+| Scan the rows | 1.85 ms |
+| Clone and combine the bitmaps, then count | 44 µs |
+
+That's about 42 times faster for this particular synthetic dataset on this machine. The bitmap query allocates 128 KiB of scratch space per count, a little more than the 125,000 bytes of logical bitmap data. The scan allocates nothing.
+
+These are medians of three runs over repeatedly accessed, prebuilt data. They don't include building or updating the indexes, or retrieving the matching products. Here's the [benchmark code](benchmark_test.go) and the [raw results](reproduce.txt).
 
 ## When would I use this?
 
