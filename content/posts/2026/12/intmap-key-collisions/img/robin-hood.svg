@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 440" role="img" aria-labelledby="title desc">
+<title id="title">Robin Hood insertion and early exit</title>
+<desc id="desc">Eight-slot table. Before insertion keys 2 and 3 occupy slots 3 and 4. Key 10, starting at slot 3, displaces key 3 from slot 4. A lookup for absent key 18 checks slots 3, 4 and 5, then stops.</desc>
+<rect width="780" height="440" rx="12" fill="#f7f8fa"/>
+<g font-family="system-ui,sans-serif" fill="#233243">
+<text x="390" y="28" text-anchor="middle" font-size="20" font-weight="700">How key 10 gets priority</text>
+<text x="36" y="60" font-size="13" fill="#526170">Bucket 3 is home for 2, 10 and 18. Bucket 4 is home for 3.</text><text x="156" y="88" text-anchor="middle" font-size="12" fill="#526170">0</text><text x="234" y="88" text-anchor="middle" font-size="12" fill="#526170">1</text><text x="312" y="88" text-anchor="middle" font-size="12" fill="#526170">2</text><text x="390" y="88" text-anchor="middle" font-size="12" fill="#526170">3</text><text x="468" y="88" text-anchor="middle" font-size="12" fill="#526170">4</text><text x="546" y="88" text-anchor="middle" font-size="12" fill="#526170">5</text><text x="624" y="88" text-anchor="middle" font-size="12" fill="#526170">6</text><text x="702" y="88" text-anchor="middle" font-size="12" fill="#526170">7</text><text x="35" y="130" font-size="13" font-weight="600">Before</text><rect x="117" y="100" width="75" height="55" rx="4" fill="#fff" stroke="#a8b5c3"/>
+  <text x="154.5" y="124" font-size="16" font-weight="600" text-anchor="middle">·</text><rect x="195" y="100" width="75" height="55" rx="4" fill="#fff" stroke="#a8b5c3"/>
+  <text x="232.5" y="124" font-size="16" font-weight="600" text-anchor="middle">·</text><rect x="273" y="100" width="75" height="55" rx="4" fill="#fff" stroke="#a8b5c3"/>
+  <text x="310.5" y="124" font-size="16" font-weight="600" text-anchor="middle">·</text><rect x="351" y="100" width="75" height="55" rx="4" fill="#e8eef7" stroke="#a8b5c3"/>
+  <text x="388.5" y="124" font-size="16" font-weight="600" text-anchor="middle">2</text><text x="388.5" y="142" font-size="11" text-anchor="middle" fill="#526170">distance 0</text><rect x="429" y="100" width="75" height="55" rx="4" fill="#e8eef7" stroke="#a8b5c3"/>
+  <text x="466.5" y="124" font-size="16" font-weight="600" text-anchor="middle">3</text><text x="466.5" y="142" font-size="11" text-anchor="middle" fill="#526170">distance 0</text><rect x="507" y="100" width="75" height="55" rx="4" fill="#fff" stroke="#a8b5c3"/>
+  <text x="544.5" y="124" font-size="16" font-weight="600" text-anchor="middle">·</text><rect x="585" y="100" width="75" height="55" rx="4" fill="#fff" stroke="#a8b5c3"/>
+  <text x="622.5" y="124" font-size="16" font-weight="600" text-anchor="middle">·</text><rect x="663" y="100" width="75" height="55" rx="4" fill="#fff" stroke="#a8b5c3"/>
+  <text x="700.5" y="124" font-size="16" font-weight="600" text-anchor="middle">·</text><text x="35" y="247" font-size="13" font-weight="600">After</text><rect x="117" y="217" width="75" height="55" rx="4" fill="#fff" stroke="#a8b5c3"/>
+  <text x="154.5" y="241" font-size="16" font-weight="600" text-anchor="middle">·</text><rect x="195" y="217" width="75" height="55" rx="4" fill="#fff" stroke="#a8b5c3"/>
+  <text x="232.5" y="241" font-size="16" font-weight="600" text-anchor="middle">·</text><rect x="273" y="217" width="75" height="55" rx="4" fill="#fff" stroke="#a8b5c3"/>
+  <text x="310.5" y="241" font-size="16" font-weight="600" text-anchor="middle">·</text><rect x="351" y="217" width="75" height="55" rx="4" fill="#e8eef7" stroke="#a8b5c3"/>
+  <text x="388.5" y="241" font-size="16" font-weight="600" text-anchor="middle">2</text><text x="388.5" y="259" font-size="11" text-anchor="middle" fill="#526170">distance 0</text><rect x="429" y="217" width="75" height="55" rx="4" fill="#e3f3f1" stroke="#a8b5c3"/>
+  <text x="466.5" y="241" font-size="16" font-weight="600" text-anchor="middle">10</text><text x="466.5" y="259" font-size="11" text-anchor="middle" fill="#526170">distance 1</text><rect x="507" y="217" width="75" height="55" rx="4" fill="#e3f3f1" stroke="#a8b5c3"/>
+  <text x="544.5" y="241" font-size="16" font-weight="600" text-anchor="middle">3</text><text x="544.5" y="259" font-size="11" text-anchor="middle" fill="#526170">distance 1</text><rect x="585" y="217" width="75" height="55" rx="4" fill="#fff" stroke="#a8b5c3"/>
+  <text x="622.5" y="241" font-size="16" font-weight="600" text-anchor="middle">·</text><rect x="663" y="217" width="75" height="55" rx="4" fill="#fff" stroke="#a8b5c3"/>
+  <text x="700.5" y="241" font-size="16" font-weight="600" text-anchor="middle">·</text><text x="35" y="362" font-size="13" font-weight="600">Lookup 18</text><rect x="117" y="332" width="75" height="55" rx="4" fill="#fff" stroke="#a8b5c3"/>
+  <text x="154.5" y="356" font-size="16" font-weight="600" text-anchor="middle">·</text><rect x="195" y="332" width="75" height="55" rx="4" fill="#fff" stroke="#a8b5c3"/>
+  <text x="232.5" y="356" font-size="16" font-weight="600" text-anchor="middle">·</text><rect x="273" y="332" width="75" height="55" rx="4" fill="#fff" stroke="#a8b5c3"/>
+  <text x="310.5" y="356" font-size="16" font-weight="600" text-anchor="middle">·</text><rect x="351" y="332" width="75" height="55" rx="4" fill="#e8eef7" stroke="#a8b5c3"/>
+  <text x="388.5" y="356" font-size="16" font-weight="600" text-anchor="middle">2</text><text x="388.5" y="374" font-size="11" text-anchor="middle" fill="#526170">distance 0</text><rect x="429" y="332" width="75" height="55" rx="4" fill="#e8eef7" stroke="#a8b5c3"/>
+  <text x="466.5" y="356" font-size="16" font-weight="600" text-anchor="middle">10</text><text x="466.5" y="374" font-size="11" text-anchor="middle" fill="#526170">distance 1</text><rect x="507" y="332" width="75" height="55" rx="4" fill="#fbe4da" stroke="#c56b3d"/>
+  <text x="544.5" y="356" font-size="16" font-weight="600" text-anchor="middle">3</text><text x="544.5" y="374" font-size="11" text-anchor="middle" fill="#526170">distance 1</text><rect x="585" y="332" width="75" height="55" rx="4" fill="#fff" stroke="#a8b5c3"/>
+  <text x="622.5" y="356" font-size="16" font-weight="600" text-anchor="middle">·</text><rect x="663" y="332" width="75" height="55" rx="4" fill="#fff" stroke="#a8b5c3"/>
+  <text x="700.5" y="356" font-size="16" font-weight="600" text-anchor="middle">·</text><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#087f8c"/></marker></defs>
+<path d="M466 157 C466 190 544 183 544 214" stroke="#087f8c" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="270" y="179" font-size="13" font-weight="600" fill="#075f63">10 takes slot 4</text><text x="270" y="197" font-size="11" fill="#526170">Distance 1 beats distance 0.</text>
+<text x="574" y="178" text-anchor="middle" font-size="13" font-weight="600" fill="#075f63">3 moves to slot 5</text>
+<text x="388" y="317" text-anchor="middle" font-size="11" fill="#355784">seeker 0</text>
+<text x="466" y="317" text-anchor="middle" font-size="11" fill="#355784">seeker 1</text>
+<text x="544" y="317" text-anchor="middle" font-size="11" fill="#aa512b">seeker 2</text>
+<path d="M361 405H570" stroke="#355784" stroke-width="1.7" fill="none"/>
+<circle cx="570" cy="405" r="4" fill="#aa512b"/>
+<text x="544" y="424" font-size="12" text-anchor="middle" fill="#aa512b" font-weight="600">Stop: 1 &lt; 2</text></g></svg>

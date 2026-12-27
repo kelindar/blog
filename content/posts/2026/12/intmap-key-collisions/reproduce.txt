@@ -1,0 +1,56 @@
+REPRODUCTION NOTES
+Source pinned to kelindar/intmap 7e2acb98131f7814eb313796791ed601a79885bc.
+https://github.com/kelindar/intmap/blob/7e2acb98131f7814eb313796791ed601a79885bc/map.go
+The pinned go.mod requires Go 1.23.
+
+Use a scratch directory with example.go:
+go mod init example
+go get github.com/kelindar/intmap@7e2acb98131f7814eb313796791ed601a79885bc
+go run .
+
+Expected:
+before deletion: [0 0 0 2 10 3 0 0], missing key checks=3
+after deletion: [0 0 0 10 3 0 0 0]
+step=1: capacity=1024, average hit=1.0, miss=1
+step=1024: capacity=1024, average hit=256.5, miss=513
+million-entry capacity=2097152, backing bytes=16777216
+
+The example checks actual Load and Delete results and reflects on the
+map's backing slice to obtain the real key positions. Reflection is only
+used here to observe internal storage and is not needed in application code.
+The count of inspections follows the actual Load loop from the pinned
+map.go. Counts are derived operations, not performance measurements.
+The independent source-equivalent integer/probe calculation was executed
+and verified all outputs. Go execution awaits final editorial validation.
+
+The small map initially has capacity 8: ceil(3/0.8)=4 rounded to the minimum 8.
+Using bucketOf's unsigned 32-bit multiply and XOR, actual home indices are:
+key 2 -> 3; key 3 -> 4; key 10 -> 3; key 18 -> 3.
+The implementation's bucketOf returns an element offset (even), so
+divide by 2 to obtain the logical slot. In this example 18 is missing.
+After insertion, probing for 18 stops at slot 5 because occupant distance
+1 is less than seeker distance 2, before reaching the empty slot 6.
+Deleting 2 shifts 10 and 3 backwards, then clears the key at slot 5.
+
+New(512): ceil(512/0.8)=640 -> 1024 slots.
+For 1024 slots, only the low ten bits of the hash select a slot.
+The multiplier is odd and XOR with a constant is invertible; distinct
+low ten bits of keys produce distinct initial slots.
+For keys 1..512 all starting slots differ and the next key 513 starts in
+an empty slot. For keys k*1024 (k=1..512), all home slots are 453.
+The next missing key 513*1024 also starts at 453. The 512 entries occupy
+a contiguous run, slots 453..964. Hit checks are 1..512 with equal weight,
+mean 256.5; the missing key checks 512 occupied slots + 1 free slot.
+This is deliberately illustrative, not a claim that all integer keys
+or every packed ID collides. Logical slot inspections do not equal CPU cache
+misses, wall-time, or allocations. The example excludes key 0, which has a
+separate representation.
+
+Array element count for New(1000000):
+ceil(1000000 / 0.8) = 1250000, round to next power of two = 2097152 slots.
+2 * sizeof(uint32) = 8 bytes/slot; 16777216 bytes = 16 MiB for the array.
+Memory figures exclude allocator overhead, map/slice metadata, and
+temporary memory during resize. They do not estimate the standard Go map.
+
+No latency claims are made. The map is not safe for concurrent mutation and
+read without synchronization (sync.go provides a separate locked wrapper).
