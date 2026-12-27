@@ -102,8 +102,6 @@ go get github.com/kelindar/bitmap@v1.7.0 github.com/kelindar/roaring@v0.1.4
 go run .
 ```
 
-This example runs with Go 1.27 and `go get github.com/kelindar/bitmap@v1.7.0 github.com/kelindar/roaring@v0.1.4`.
-
 Both AND operations mutate the first set, so keep a separate copy if you need the original index afterwards.
 
 The result is identical, of course, but the operations are somewhat different behind the scenes. For two dense bitmaps, we work through the words they have in common. In roaring, we first find matching containers. Two sparse arrays can be intersected by merging their sorted values, and two bitmap containers can use a bitwise AND. We don't even have to touch the ID ranges that aren't present in either set.
