@@ -25,3 +25,9 @@ BenchmarkIntersection/spread/roaring         	     745	    850793 ns/op	  108288
 BenchmarkIntersection/spread/roaring         	     522	   1193112 ns/op	  108288 B/op	       3 allocs/op
 BenchmarkIntersection/spread/roaring         	     662	   1005169 ns/op	  108288 B/op	       3 allocs/op
 PASS
+
+Reproduce:
+Go 1.27.5, save bench_test.go into a fresh directory.
+go mod init example/bitmap-bench
+go get github.com/kelindar/bitmap@v1.7.0 github.com/kelindar/roaring@v0.1.4
+GOMAXPROCS=1 go test -run '^$' -bench '^BenchmarkIntersection$' -benchmem -benchtime=500ms -count=3 -v
