@@ -62,7 +62,7 @@ Also, Q4_0 uses fixed blocks of 32. The stored scale itself is rounded to 16 bit
 
 ## Why the order matters
 
-If the same 64 ended up in a block of entirely different values, it would be those values that suffered. Two vectors can have exactly the same distribution of numbers, but produce different error after quantization if the numbers are arranged differently within blocks.
+If the same 64 ended up in a block of entirely different values, it would be those values that suffered. For instance, take 62 ones and two 64s. If both 64s are in the first block, 30 ones are lost. If there's one 64 in each block, all 62 ones disappear. Exactly the same numbers, just a different order.
 
 For embeddings, I wouldn't rearrange the dimensions just to get nicer looking blocks. The query must use the same order, and learned weights have their own semantics. But it is worth inspecting the ranges within blocks and not just the range of the whole vector.
 
@@ -70,4 +70,4 @@ The other option is using more bits. Q8_0 has the same block size but 32 bytes o
 
 When considering whether to compress something to four bits, look at the actual distribution of reconstruction errors or, better yet, the accuracy of the operation you're using the vectors for. The payload size alone doesn't tell you how useful the numbers are anymore.
 
-[Complete example and test](example/outlier_test.go) · [Reproduce](reproduce.txt) · [Block encoding source](https://github.com/kelindar/floats/blob/main/internal/ggml/blocks.go)
+[Complete example and test](example/outlier_test.go) · [Reproduce](reproduce.txt) · [Block encoding source](https://github.com/kelindar/floats/blob/71a5090677c0431f4b3ff2bcf0449bc54ce4dc04/internal/ggml/blocks.go)
