@@ -66,15 +66,15 @@ The rectangle in this example intersects 34 by 34 pages, or 1,156 pages in total
 
 For comparison, scanning the whole 300 by 300 map would mean looking at 90,000 tiles. We can obviously also implement a rectangle query using a simple row-major slice without scanning the whole map. The point of the pages here is to group nearby data together, not to make rectangle queries possible in the first place.
 
-The [benchmark in the repository](https://github.com/kelindar/tile/blob/c3a5eaf85efd7cba577946b838ac60f802a6e33f/grid_test.go) has the following recorded results on an Intel i7-13700K, using a 768 by 768 grid:
+I ran the [traversal benchmark](https://github.com/kelindar/tile/blob/c3a5eaf85efd7cba577946b838ac60f802a6e33f/grid_test.go) on an AMD EPYC 7763 using Go 1.27.5 and a 768 by 768 grid. These are the medians of three runs:
 
 | Operation | Time | Allocations |
 | --- | ---: | ---: |
-| Visit all 589,824 tiles | 830 µs | 0 |
-| Visit a 100 by 100 rectangle | 24.5 µs | 0 |
-| Visit four direct neighbors | 9.9 ns | 0 |
+| Visit all 589,824 tiles | 3.6 ms | 0 |
+| Visit a 100 by 100 rectangle | 94.6 µs | 0 |
+| Visit four direct neighbors | 35.4 ns | 0 |
 
-These are the existing traversal benchmark results. The benchmark callback saves the last point and tile cursor, rather than reading the terrain or doing anything particularly interesting with it. The grid was allocated before timing started. This isn't a comparison against another layout, but it does show that we can visit small parts of a large map without allocating anything on the heap in this particular workload. The [reproduction notes](reproduce.txt) include the exact benchmark and assumptions.
+The benchmark callback saves the last point and tile cursor, rather than reading the terrain or doing anything particularly interesting with it. The grid was allocated before timing started. This isn't a comparison against another layout, but it does show that we can visit small parts of a large map without allocating anything on the heap in this particular workload. The [reproduction notes](reproduce.txt) include the exact benchmark and assumptions.
 
 ## What does this cost?
 

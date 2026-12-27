@@ -9,14 +9,13 @@ go mod init example
 go get github.com/kelindar/tile@c3a5eaf85efd7cba577946b838ac60f802a6e33f
 go run .
 
-Expected:
-rectangle: visits=10000, matches=1
+Verified on Go 1.27.5, Linux amd64:
+rectangle: 10000 visits, 1 matches
 page size: 64 bytes
 3000x3000: 64000000 bytes paged, 36000000 bytes flat
 positions by page count: one=1, two=4, three=4
 
-The example was source-checked against the pinned API. Go execution remains pending
-until the editorial build/validation environment is available. The layout size is
+The example ran successfully against the pinned revision (Tile v1.7.0). The layout size is
 also asserted by the original TestPageSize in grid_test.go.
 
 Derived quantities (not timings):
@@ -36,20 +35,34 @@ Neighbor page histogram excludes world edges; count is logical page count,
 not actual cache line loads. The example's verification map allocates;
 it is unrelated to the upstream zero-allocation traversal benchmark.
 
-Source-reported benchmark (not rerun for this draft):
+Benchmark rerun for this draft: Go 1.27.5, Linux amd64, shared AMD EPYC 7763, GOMAXPROCS=1, CGO_ENABLED=0. Exact source:
 https://github.com/kelindar/tile/blob/c3a5eaf85efd7cba577946b838ac60f802a6e33f/grid_test.go
-cpu: 13th Gen Intel(R) Core(TM) i7-13700K
-BenchmarkGrid/each-24          1452      830268 ns/op       0 B/op   0 allocs/op
-BenchmarkGrid/neighbors-24    121583491     9.861 ns/op     0 B/op   0 allocs/op
-BenchmarkGrid/within-24       49360      24477 ns/op       0 B/op   0 allocs/op
+
+Raw output (three runs):
+goos: linux
+goarch: amd64
+pkg: github.com/kelindar/tile
+cpu: AMD EPYC 7763 64-Core Processor                
+BenchmarkGrid/each         	      98	   3596330 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGrid/each         	     100	   3511337 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGrid/each         	      97	   3809132 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGrid/neighbors    	11345572	        30.06 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGrid/neighbors    	13394860	        37.58 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGrid/neighbors    	14173753	        35.35 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGrid/within       	    3916	     91121 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGrid/within       	    4465	    101779 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGrid/within       	    3639	     94570 ns/op	       0 B/op	       0 allocs/op
+PASS
+ok  	github.com/kelindar/tile	4.255s
+
+Medians: each 3,596,330 ns/op; within 94,570 ns/op; neighbors 35.35 ns/op. All zero allocations in the measured test.
 
 BenchmarkGrid makes a 768x768 grid before starting the timer.
 Each runs a callback over 589,824 cursors; Within calls it over the
 100x100 half-open rectangle [100,200) x [100,200); Neighbors is called
 at (300,300), not the central position of a page, with four neighbors.
 Callback assigns the last point and cursor; it does not read the tile values.
-These results are historical source comments, not a new run; Go version and
-exact execution date of the source-reported run are not documented.
+These are a fresh run, not comparisons against the source historical desktop results.
 There is no flat-slice baseline in these benchmarks.
 
 To rerun the upstream benchmark and relevant tests:
@@ -57,4 +70,4 @@ git clone https://github.com/kelindar/tile
 cd tile
 git checkout c3a5eaf85efd7cba577946b838ac60f802a6e33f
 go test ./... -run 'Test(PageSize|Within|Neighbors|At|Each)$'
-go test -run '^$' -bench '^BenchmarkGrid/(each|within|neighbors)$' -benchmem -count=3
+GOMAXPROCS=1 CGO_ENABLED=0 go test -run '^Test(PageSize|Within|Neighbors|At|Each)$' -bench '^BenchmarkGrid/(each|within|neighbors)$' -benchmem -benchtime=300ms -count=3
