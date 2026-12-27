@@ -6,7 +6,7 @@ In a fresh directory containing example.go:
   go get github.com/kelindar/roaring@27f3cfd6612a22f37017efd2c119df73e520c60f
   go run .
 
-Expected output (program asserts cardinality, all values, stream size and kind):
+Verified output (Go 1.27.5, Linux amd64; all cardinality, membership, stream size and kind assertions passed):
 runs: input=20000 intersection=10000 IDs, size=19/19 bytes
 alternating: input=20000 intersection=10000 IDs, size=8203/8203 bytes
 
@@ -38,4 +38,4 @@ https://github.com/kelindar/roaring/blob/27f3cfd6612a22f37017efd2c119df73e520c60
 https://github.com/kelindar/roaring/blob/27f3cfd6612a22f37017efd2c119df73e520c60f/math_and.go
 https://github.com/kelindar/roaring/blob/27f3cfd6612a22f37017efd2c119df73e520c60f/codec.go
 
-The figures and transitions are source-checked, Go and rendering pending.
+The figures and transitions are source-checked and the Go example passed. Rendering pending.
