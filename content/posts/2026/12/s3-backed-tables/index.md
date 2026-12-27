@@ -1,11 +1,11 @@
 ---
 title: Building an In-Memory Database Backed by S3
-date: 2026-12-27 22:00:00
+date: 2026-12-28T00:09:00+04:00
 author: "Roman Atachiants"
 categories: [Engineering]
 tags: [Go, Databases, S3, Distributed Systems]
 comments: true
-draft: true
+draft: false
 cover:
   image: img/local-reads.svg
 excerpt: "What if we kept a database in memory and used S3 to share changes between processes? A look at local reads, merging edits and the difference between a visible write and a durable one."
