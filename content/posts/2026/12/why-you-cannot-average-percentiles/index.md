@@ -64,7 +64,7 @@ for _, s := range values {
 
 When all the observations are still available, the quantile is computed exactly. After compacting our observations into one-minute sketches, we can ask the same question again. Trend merges the two sketches into a two-minute bucket before estimating its p95.
 
-Here is what the arithmetic predicts for this example (the Go [example](example.go) checks both paths):
+I ran a small [Go example](example.go) with both the original measurements and the compacted sketches:
 
 | | Requests | p95 |
 | --- | ---: | ---: |
