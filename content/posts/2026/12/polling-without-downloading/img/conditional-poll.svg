@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 385" role="img" aria-labelledby="title desc">
+  <title id="title">Checking metadata before downloading</title>
+  <desc id="desc">When nothing changed, a HEAD request returns 304 and no file contents. When the file changes, HEAD returns a newer Last-Modified date, followed by a GET request and response body.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#334155"/></marker></defs>
+  <rect width="720" height="385" rx="12" fill="#f8fafc"/>
+  <g font-family="system-ui,sans-serif" fill="#172554">
+    <text x="24" y="36" font-size="21" font-weight="600">Has the file changed?</text>
+    <rect x="54" y="56" width="148" height="40" rx="7" fill="#e0f2fe" stroke="#0369a1"/>
+    <rect x="518" y="56" width="148" height="40" rx="7" fill="#e2e8f0" stroke="#475569"/>
+    <text x="128" y="82" text-anchor="middle" font-size="17" font-weight="600">Go application</text>
+    <text x="592" y="82" text-anchor="middle" font-size="17" font-weight="600">HTTP server</text>
+    <path d="M128 96V350M592 96V350" stroke="#64748b" stroke-dasharray="5 5" stroke-width="1.6"/>
+    <g fill="#334155" font-size="16" text-anchor="middle">
+      <text x="360" y="121" font-weight="600" fill="#1d4ed8">Unchanged file</text>
+      <path d="M128 143H590" stroke="#334155" stroke-width="2" marker-end="url(#a)"/><text x="360" y="137">HEAD · If-Modified-Since: v1 time</text>
+      <path d="M592 171H130" stroke="#334155" stroke-width="2" marker-end="url(#a)"/><text x="360" y="165">304 Not Modified</text>
+      <text x="360" y="193" font-weight="600" fill="#047857">No download</text>
+      <path d="M24 208H696" stroke="#cbd5e1"/>
+      <text x="360" y="232" font-weight="600" fill="#1d4ed8">Changed file</text>
+      <path d="M128 254H590" stroke="#334155" stroke-width="2" marker-end="url(#a)"/><text x="360" y="248">HEAD · If-Modified-Since: v1 time</text>
+      <path d="M592 281H130" stroke="#334155" stroke-width="2" marker-end="url(#a)"/><text x="360" y="275">200 OK · Last-Modified: v2 time</text>
+      <path d="M128 308H590" stroke="#334155" stroke-width="2" marker-end="url(#a)"/><text x="360" y="302">GET</text>
+      <path d="M592 337H130" stroke="#047857" stroke-width="3" marker-end="url(#a)"/><text x="360" y="330" fill="#047857" font-weight="600">200 OK · file contents</text>
+      <text x="360" y="370" fill="#047857">Replace the old copy after validation</text>
+    </g>
+  </g>
+</svg>
