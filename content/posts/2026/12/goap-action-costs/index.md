@@ -37,9 +37,12 @@ The library describes the requirements and effects as small expressions. Here's 
 start := goap.StateOf("soil=0", "can=1")
 goal := goap.StateOf("soil=2")
 actions := []goap.Action{
-    action("water", 1, []string{"can=1", "soil<2"}, []string{"soil+1", "can=0"}),
-    action("refill", 1, []string{"can=0", "soil<2"}, []string{"can=1"}),
-    action("sprinkler", 5, []string{"soil=0"}, []string{"soil=2"}),
+    action("water", 1, []string{"can=1", "soil<2"},
+        []string{"soil+1", "can=0"}),
+    action("refill", 1, []string{"can=0", "soil<2"},
+        []string{"can=1"}),
+    action("sprinkler", 5, []string{"soil=0"},
+        []string{"soil=2"}),
 }
 plan, err := goap.Plan(start, goal, actions)
 ```
