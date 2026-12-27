@@ -9,7 +9,7 @@ Run in a fresh temporary directory, with Go 1.25 or later. Save example.go in it
   go get github.com/kelindar/binary@75326bb60d91994adfd5cbb16d431e9a1d16c2bb
   go run .
 
-Expected output (the example checks bytes and decoded values and exits nonzero on mismatch):
+Verified output on Go 1.27.5/Linux amd64 (the example checks bytes and decoded values and exits nonzero on mismatch):
 
 plain v1 (4 bytes): 02 68 69 07
 plain v2 (10 bytes): 02 68 69 05 77 6f 72 6c 64 07
@@ -30,8 +30,7 @@ one-byte body length. An extra 2 bytes per record at one million records is
 
 These figures are exact wire-size calculations for the fixture, not timings or
 measurements of network cost. They exclude compression, any outer protocol
-framing, and network headers. The example is a source-checked assertion program;
-Go execution is still pending.
+framing, and network headers. The assertion program executed successfully against the pinned revision.
 
 Source references (pinned):
 https://github.com/kelindar/binary/blob/75326bb60d91994adfd5cbb16d431e9a1d16c2bb/encoder.go
