@@ -37,6 +37,13 @@ Run the real, upstream SQLite regression at the matched driver release:
   cd driver/sqlite
   go test -count=1 -run 'TestLock/releases_a_cancelled_acquisition_after_commit$' -v
 
+Verified on Go 1.27.5, Linux amd64, at the exact driver tag above:
+  PASS: TestLock/releases_a_cancelled_acquisition_after_commit (0.01s)
+  ok github.com/kelindar/storage/driver/sqlite 0.021s
+This is a test-run duration, not acquisition latency.
+The PostgreSQL result quoted above is from PR #14; no live PostgreSQL
+retest was performed for this article.
+
 The corresponding PostgreSQL test requires a disposable test database:
   cd ../pgsql
   STORAGE_TEST_POSTGRES_DSN='<test database DSN>' go test -count=1 -run 'TestLockCancellation/acquisition_result_lost$' -v
@@ -54,10 +61,10 @@ To run, copy example.go to an empty directory:
   go get github.com/kelindar/storage@v0.15.0 github.com/kelindar/storage/driver/sqlite@v0.15.0
   go run .
 
-The release modules specify Go 1.27.0. The example was source-reviewed
-against the release APIs but has not yet been executed.
+The release modules specify Go 1.27.0. The exact example was run successfully
+on Go 1.27.5, Linux amd64; all assertions passed.
 
-Expected output:
+Observed output:
   Cleanup with cancelled context: context canceled
   Cleanup with fresh context: 1 row deleted
   Next caller: acquired
