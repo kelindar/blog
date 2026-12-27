@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="340" viewBox="0 0 840 340" role="img" aria-labelledby="title desc">
+<title id="title">Estimated count ranges</title><desc id="desc">At a true count of 10000 the 8-bit counter's 5th and 95th percentiles span 7991 to 12090, versus 9841 to 10160 for the 16-bit counter.</desc>
+<rect width="840" height="340" rx="16" fill="#f8fafc"/>
+<g font-family="system-ui,sans-serif" fill="#203141">
+<text x="34" y="43" font-size="27" font-weight="700">How close to 10,000?</text>
+<text x="34" y="73" font-size="18" fill="#526477">Middle 90% of the modeled estimates</text>
+<g stroke="#d0dae3" stroke-width="1"><path d="M80 105V250M216 105V250M352 105V250M488 105V250M624 105V250M760 105V250"/></g>
+<g stroke="#526477" stroke-width="2" stroke-dasharray="5 5"><path d="M420 98V260"/></g>
+<text x="420" y="96" font-size="15" text-anchor="middle" font-weight="600">True count</text>
+<text x="80" y="126" font-size="18" font-weight="700">8-bit</text>
+<rect x="146.8" y="140" width="557.5" height="24" rx="5" fill="#cc923e"/>
+<g font-size="16"><text x="146.8" y="184" text-anchor="middle">7,991</text><text x="704.3" y="184" text-anchor="middle">12,090</text></g>
+<text x="80" y="211" font-size="18" font-weight="700">16-bit</text>
+<rect x="398.4" y="221" width="43.4" height="24" rx="5" fill="#31808d"/>
+<g font-size="16"><path stroke="#31808d" stroke-width="1.5" fill="none" d="M398.4 245v10h-28m71.4-10v10h28"/><text x="370" y="276" text-anchor="end">9,841</text><text x="470" y="276">10,160</text></g>
+<g stroke="#94a6b8" stroke-width="1.5"><path d="M80 290h680M80 286v8M216 286v8M352 286v8M488 286v8M624 286v8M760 286v8"/></g>
+<g font-size="15" text-anchor="middle" fill="#526477"><text x="80" y="311">7,500</text><text x="216" y="311">8,500</text><text x="352" y="311">9,500</text><text x="488" y="311">10,500</text><text x="624" y="311">11,500</text><text x="760" y="311">12,500</text></g>
+</g></svg>
