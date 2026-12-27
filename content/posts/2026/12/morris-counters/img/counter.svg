@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="360" viewBox="0 0 840 360" role="img" aria-labelledby="title desc">
+<title id="title">The gap between consecutive estimates grows</title><desc id="desc">When the 8-bit state advances from 10 to 11, the unrounded estimate grows by 1.4. When it advances from 100 to 101, the estimate grows by 24, so it advances less often.</desc>
+<rect width="840" height="360" rx="16" fill="#f8fafc"/>
+<g font-family="system-ui, sans-serif" fill="#203141">
+<text x="34" y="43" font-size="27" font-weight="700">One byte, increasingly larger steps</text>
+<text x="34" y="72" font-size="18" fill="#526477">Each square represents the stored 8-bit state.</text>
+<g font-size="15" fill="#526477"><text x="34" y="108">STORED STATE</text><text x="34" y="220">STORED STATE</text></g>
+<g stroke="#94a6b8" stroke-width="2" fill="#e1e8ef"><rect x="34" y="120" width="80" height="48" rx="7"/><rect x="174" y="120" width="80" height="48" rx="7"/><rect x="34" y="232" width="80" height="48" rx="7"/><rect x="174" y="232" width="80" height="48" rx="7"/></g>
+<g text-anchor="middle" font-size="23" font-weight="700"><text x="74" y="152">10</text><text x="214" y="152">11</text><text x="74" y="264">100</text><text x="214" y="264">101</text></g>
+<g stroke="#526477" stroke-width="2.5" fill="none"><path d="M123 144H164l-7 -5m7 5-7 5"/><path d="M123 256H164l-7 -5m7 5-7 5"/></g>
+<g font-size="18"><text x="34" y="192">11.6 to 13.0 events</text><text x="34" y="304">710.6 to 734.6 events</text></g>
+<g font-size="15" fill="#526477"><text x="332" y="108">JUMP IN ESTIMATE</text><text x="332" y="220">JUMP IN ESTIMATE</text></g>
+<rect x="332" y="129" width="24" height="30" rx="4" fill="#31808d"/><text x="369" y="150" font-size="19" font-weight="700">+1.4</text>
+<rect x="332" y="241" width="408" height="30" rx="4" fill="#31808d"/><text x="750" y="263" font-size="19" font-weight="700">+24</text>
+<g font-size="17" fill="#526477"><text x="332" y="184">73% chance to advance</text><text x="332" y="296">4.2% chance to advance</text></g>
+<text x="34" y="334" font-size="14" fill="#526477">Estimates shown before rounding. The size of each bar is proportional to the jump.</text>
+</g></svg>
