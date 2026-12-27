@@ -1,0 +1,35 @@
+Go 1.27.5 linux/amd64; AMD EPYC 7763; GOMAXPROCS=1
+
+test-requests.txt
+=== RUN   TestRequestCounts
+    bench_test.go:140: 1000 warm local reads: GET=0 LIST=0 PUT=0
+    bench_test.go:146: one durable update: GET=0 LIST=0 PUT=1
+    bench_test.go:159: one reader refresh: GET=2 LIST=1 PUT=0
+--- PASS: TestRequestCounts (0.58s)
+PASS
+
+local-results.txt
+goos: linux
+goarch: amd64
+pkg: example/table-bench
+cpu: AMD EPYC 7763 64-Core Processor                
+BenchmarkTable/Read         	 2666586	       248.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTable/Read         	 2346051	       231.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTable/Read         	 2653580	       244.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTable/Scan1000     	   10000	     86496 ns/op	       4 B/op	       0 allocs/op
+BenchmarkTable/Scan1000     	   13918	     43514 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTable/Scan1000     	   17976	     30787 ns/op	       0 B/op	       0 allocs/op
+PASS
+
+durable-results.txt
+goos: linux
+goarch: amd64
+pkg: example/table-bench
+cpu: AMD EPYC 7763 64-Core Processor                
+BenchmarkTable/DurableWrite         	      10	 116385687 ns/op	    8629 B/op	      89 allocs/op
+BenchmarkTable/DurableWrite         	      10	 101282845 ns/op	    8267 B/op	      86 allocs/op
+BenchmarkTable/DurableWrite         	      10	 128171447 ns/op	    7494 B/op	      86 allocs/op
+BenchmarkTable/WriterToReader       	      10	 104225000 ns/op	   87520 B/op	     598 allocs/op
+BenchmarkTable/WriterToReader       	      10	 118574719 ns/op	   62972 B/op	     380 allocs/op
+BenchmarkTable/WriterToReader       	      10	 103109731 ns/op	   58259 B/op	     379 allocs/op
+PASS
