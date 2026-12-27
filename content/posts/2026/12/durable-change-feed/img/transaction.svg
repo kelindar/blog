@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 305" role="img" aria-labelledby="title desc"><title id="title">A single transaction for data and notification</title><desc id="desc">The database saves an edited document and an appended change record in the same transaction. Commit preserves both; rollback leaves neither change.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#334155"/></marker></defs><rect width="720" height="305" rx="12" fill="#f8fafc"/>
+<g font-family="system-ui,sans-serif" fill="#172554"><text x="24" y="34" font-size="22" font-weight="600">One transaction, two writes</text>
+<rect x="24" y="59" width="180" height="55" rx="7" fill="#e0f2fe" stroke="#0369a1"/><text x="114" y="82" text-anchor="middle" font-size="16" font-weight="600">Edit document</text><text x="114" y="102" text-anchor="middle" font-size="15">id: 42</text>
+<path d="M204 86H253" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<rect x="256" y="55" width="440" height="173" rx="8" fill="white" stroke="#475569" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="272" y="81" font-size="17" font-weight="600">SQL transaction</text>
+<rect x="273" y="96" width="406" height="46" rx="7" fill="#dbeafe" stroke="#1d4ed8"/><text x="290" y="125" font-size="16">Update document row</text>
+<rect x="273" y="157" width="406" height="46" rx="7" fill="#dcfce7" stroke="#047857"/><text x="290" y="186" font-size="16">Append change record: update 42</text>
+<rect x="256" y="244" width="211" height="43" rx="7" fill="#dcfce7" stroke="#047857"/><text x="361" y="270" text-anchor="middle" fill="#065f46" font-size="16" font-weight="600">Commit both</text>
+<rect x="485" y="244" width="211" height="43" rx="7" fill="#fee2e2" stroke="#b91c1c"/><text x="590" y="270" text-anchor="middle" fill="#991b1b" font-size="16" font-weight="600">Or roll back both</text></g></svg>
