@@ -1,0 +1,41 @@
+Source revision: github.com/kelindar/table
+41239a967869a7580fc438132609416cb007d71c
+
+Go 1.27 or later required. The fixture uses the pinned revision and
+its declared github.com/kelindar/s3 v0.4.4 dependency.
+
+Source and test references:
+- README.md: Checkpoints and Cleanup, Versioning, Column Storage.
+- version.go: Pin, Unpin, changeVersion, Version, openVersion.
+- history.go: appendPin, releasePin and metadata sharing.
+- version_test.go: TestVersion, TestVersionReadOnly, TestVersionShards.
+- compaction_test.go: TestCheckpointPins.
+- options.go: WithBucket, WithRefreshInterval.
+
+In a fresh directory, copy example.go and run:
+go mod init example/pinned-dataset
+go get github.com/kelindar/table@41239a967869a7580fc438132609416cb007d71c
+go run .
+
+The local mock uses fake credentials and no external bucket or paid
+cloud account. Ten messages are added before the pin, followed by two
+additional legitimate messages. The store is closed and reopened
+against the same mock endpoint. Only the always-spam classifier is used.
+The fixture asserts both accuracy numerators and denominators, read-only
+behavior, unpin rejection for new opens, and continued reads from an
+existing version.
+
+Expected output:
+version 1: 9/10 = 90%
+live: 9/12 = 75%
+pinned view rejects refresh: true
+released pin cannot be reopened: true
+already open version 1: 9/10 = 90%
+
+Accuracy difference = 90% - 75% = 15 percentage points.
+No throughput, storage size, cloud latency or cost benchmark is claimed.
+The 100 MB / 1,000 versions example uses decimal units and deliberately
+abstracts away metadata/compression. The shared object diagram is a
+logical retention illustration, not a count of mock objects.
+
+Source and arithmetic checked; runtime validation pending.

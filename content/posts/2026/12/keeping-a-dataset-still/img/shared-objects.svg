@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="395" viewBox="0 0 850 395" role="img" aria-labelledby="title desc"><title id="title">Why pinned versions can share data</title><desc id="desc">Version 1 references the original checkpoint and segment A. Version 2 references the same checkpoint, segment A and segment B. A later live checkpoint does not remove still pinned objects.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="850" height="395" rx="16" fill="#f8fafc"/>
+<g font-family="system-ui,sans-serif" fill="#172554">
+<text x="34" y="40" font-size="23" font-weight="700">Versions keep references, not full copies</text>
+<g stroke-width="2" fill="#e0f2fe" stroke="#0369a1">
+<rect x="75" y="75" width="140" height="62" rx="9"/><rect x="355" y="75" width="140" height="62" rx="9"/><rect x="635" y="75" width="140" height="62" rx="9"/>
+</g>
+<g text-anchor="middle" font-size="18" font-weight="700"><text x="145" y="113">Version 1</text><text x="425" y="113">Version 2</text><text x="705" y="113">Live (later)</text></g>
+<g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)">
+<path d="M121 137 L121 228"/><path d="M174 137 L325 228"/><path d="M376 137 L180 228"/><path d="M425 137 L370 228"/><path d="M473 137 L530 228"/><path d="M705 137 L705 228"/>
+</g>
+<g fill="#dcfce7" stroke="#15803d" stroke-width="2">
+<rect x="45" y="228" width="205" height="84" rx="9"/><rect x="270" y="228" width="130" height="84" rx="9"/><rect x="420" y="228" width="130" height="84" rx="9"/>
+</g>
+<rect x="590" y="228" width="215" height="84" rx="9" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+<g text-anchor="middle" font-size="17" font-weight="700"><text x="147" y="264">Original checkpoint</text><text x="147" y="287" font-size="14">shared object set</text><text x="335" y="276">Segment A</text><text x="485" y="276">Segment B</text><text x="697" y="264">New checkpoint</text><text x="697" y="287" font-size="14">current state</text></g>
+<path d="M45 320v13h505v-13" stroke="#15803d" stroke-width="2" fill="none"/><text x="297" y="358" text-anchor="middle" font-size="17" font-weight="600" fill="#166534">Retained while referenced by either pin</text>
+</g></svg>
