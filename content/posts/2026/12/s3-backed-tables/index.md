@@ -128,6 +128,82 @@ By default, there's a small delay of 100ms before uploading a batch of writes. T
 
 Since we're working with immutable uploaded segments, we can periodically compact them into checkpoints instead of replaying the entire history every time a process starts. We can also pin a version of a table and open it later. That's particularly handy when we want to run something against exactly the same dataset multiple times. I'll leave versioning for another post.
 
+## A few measurements
+
+To get a feel for the difference between reading locally and persisting changes, I ran a small [benchmark](bench_test.go) with 1,000 rows (a name and a score), Table v0.3.0 and an in-process mock S3 server. The fixture is loaded before timing starts. Go 1.27.5, Linux amd64, a shared AMD EPYC 7763 host, `GOMAXPROCS=1`, default 100ms upload batching, and background polling effectively disabled (one-hour interval).
+
+| Operation | Median time | Range across 3 runs |
+| --- | ---: | ---: |
+| Read one row from RAM | 244 ns | 231–249 ns |
+| Scan all 1,000 rows | 43.5 µs | 30.8–86.5 µs |
+| Change one field, wait for durable receipt | 116 ms | 101–128 ms |
+| Change a field, wait, refresh a second copy and read it | 104 ms | 103–119 ms |
+
+The first two are Go benchmark means over 500ms runs; the last two use ten iterations per run, with the median across three runs shown. The timing ranges overlap for the two writes, so I wouldn't conclude that refreshing is somehow cheaper. The mock server lives in the same process and the default batching delay dominates this particular test. Real object-storage network latency, retries and queueing can add more time.
+
+The request counters are arguably the more interesting result. In a separate run, 1,000 warm point reads produced **zero S3 GET, LIST or PUT calls**. One durable field update produced one PUT. One refresh on the other copy produced two GETs and one LIST. These are calls observed at the store's S3 client, not a cloud billing trace.
+
+The [raw results](benchmark-results.txt) and [benchmark code](bench_test.go) are available. To reproduce, save the code as `bench_test.go` in an empty directory and run:
+
+```sh
+go mod init example/table-bench
+go get github.com/kelindar/table@v0.3.0
+GOMAXPROCS=1 go test -run '^TestRequestCounts
+
+I think this makes sense for relatively small datasets which are read frequently, updated independently by different services, and where a bit of staleness isn't a problem. Think reference data, catalogs, configuration, or datasets for evaluating machine learning models.
+
+I wouldn't use it for a bank balance, or for data that's too big to fit in the application's memory. There's a cost to duplicating a dataset on every process, and the S3 requests for syncing and compaction aren't free either. Also, the on-disk format is still experimental, so check the migration notes when upgrading.
+
+What I find particularly interesting is that you can get quite a lot of database functionality by separating persistence from querying, without having to build a database server in the first place. The trick is being honest about the guarantees you're giving up.
+
+The code is available at [github.com/kelindar/table](https://github.com/kelindar/table).
+ -v
+GOMAXPROCS=1 go test -run '^
+
+I think this makes sense for relatively small datasets which are read frequently, updated independently by different services, and where a bit of staleness isn't a problem. Think reference data, catalogs, configuration, or datasets for evaluating machine learning models.
+
+I wouldn't use it for a bank balance, or for data that's too big to fit in the application's memory. There's a cost to duplicating a dataset on every process, and the S3 requests for syncing and compaction aren't free either. Also, the on-disk format is still experimental, so check the migration notes when upgrading.
+
+What I find particularly interesting is that you can get quite a lot of database functionality by separating persistence from querying, without having to build a database server in the first place. The trick is being honest about the guarantees you're giving up.
+
+The code is available at [github.com/kelindar/table](https://github.com/kelindar/table).
+ \
+  -bench '^BenchmarkTable/(Read|Scan1000)
+
+I think this makes sense for relatively small datasets which are read frequently, updated independently by different services, and where a bit of staleness isn't a problem. Think reference data, catalogs, configuration, or datasets for evaluating machine learning models.
+
+I wouldn't use it for a bank balance, or for data that's too big to fit in the application's memory. There's a cost to duplicating a dataset on every process, and the S3 requests for syncing and compaction aren't free either. Also, the on-disk format is still experimental, so check the migration notes when upgrading.
+
+What I find particularly interesting is that you can get quite a lot of database functionality by separating persistence from querying, without having to build a database server in the first place. The trick is being honest about the guarantees you're giving up.
+
+The code is available at [github.com/kelindar/table](https://github.com/kelindar/table).
+ \
+  -benchmem -benchtime=500ms -count=3
+GOMAXPROCS=1 go test -run '^
+
+I think this makes sense for relatively small datasets which are read frequently, updated independently by different services, and where a bit of staleness isn't a problem. Think reference data, catalogs, configuration, or datasets for evaluating machine learning models.
+
+I wouldn't use it for a bank balance, or for data that's too big to fit in the application's memory. There's a cost to duplicating a dataset on every process, and the S3 requests for syncing and compaction aren't free either. Also, the on-disk format is still experimental, so check the migration notes when upgrading.
+
+What I find particularly interesting is that you can get quite a lot of database functionality by separating persistence from querying, without having to build a database server in the first place. The trick is being honest about the guarantees you're giving up.
+
+The code is available at [github.com/kelindar/table](https://github.com/kelindar/table).
+ \
+  -bench '^BenchmarkTable/(DurableWrite|WriterToReader)
+
+I think this makes sense for relatively small datasets which are read frequently, updated independently by different services, and where a bit of staleness isn't a problem. Think reference data, catalogs, configuration, or datasets for evaluating machine learning models.
+
+I wouldn't use it for a bank balance, or for data that's too big to fit in the application's memory. There's a cost to duplicating a dataset on every process, and the S3 requests for syncing and compaction aren't free either. Also, the on-disk format is still experimental, so check the migration notes when upgrading.
+
+What I find particularly interesting is that you can get quite a lot of database functionality by separating persistence from querying, without having to build a database server in the first place. The trick is being honest about the guarantees you're giving up.
+
+The code is available at [github.com/kelindar/table](https://github.com/kelindar/table).
+ \
+  -benchmem -benchtime=10x -count=3
+```
+
+This gets at the trade-off rather nicely. A read in memory and a durable write are completely different operations. If I have a workload with lots of reads for every write, the absence of network requests on the read path matters quite a lot. But those local read timings don't tell us anything about the time it takes to durably save an update in a remote bucket.
+
 ## When would I use this?
 
 I think this makes sense for relatively small datasets which are read frequently, updated independently by different services, and where a bit of staleness isn't a problem. Think reference data, catalogs, configuration, or datasets for evaluating machine learning models.
