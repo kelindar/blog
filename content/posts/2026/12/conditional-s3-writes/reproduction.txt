@@ -1,0 +1,45 @@
+Deterministic local mock fixture, not a throughput benchmark or cloud
+provider test.
+
+Source: github.com/kelindar/s3, revision
+67e67dc89bd71e7d77c38b0c9666ca762f3675e5
+Go module requires Go 1.27.
+Implementation: bucket.go (Write, WriteIf, IfMatch, IfNoneMatch)
+Tests: bucket_test.go (TestIfMatch, TestBucketWriteIf)
+Mock conditional write handling: mock/write.go (both handlers).
+Compatibility context: https://github.com/kelindar/s3/pull/14
+AWS S3 conditional write semantics:
+https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html
+ETags and limitations:
+https://docs.aws.amazon.com/AmazonS3/latest/API/API_Object.html
+
+Fixture interleaves two reads of the same counter with two writes.
+Initial value 10. Both clients independently compute 11. The
+unconditional writes succeed twice, leaving 11. Resetting to 10 and
+repeating with the original ETag, the first conditional PUT succeeds,
+the stale conditional PUT is rejected, and a read plus another
+conditional PUT increments the current value to 12.
+
+The table counts logical write attempts and successful writes in
+those two sequences, excluding fixture reset/setup and final
+verification reads. There are no simulated dropped responses or
+concurrent deletes. The fixture is deliberately interleaved rather
+than relying on goroutine scheduling. It asserts the rejection and
+retention of the first value for two create-only PUTs as well.
+
+Copy example.go to a fresh directory, then:
+go mod init example/s3-conditional
+go get github.com/kelindar/s3@67e67dc89bd71e7d77c38b0c9666ca762f3675e5
+go run .
+
+The test uses the project's local mock server and fake credentials.
+No live cloud requests, external bucket, or paid account is involved.
+
+Expected output:
+unconditional: 2 applied writes, value 11
+stale update applied: false
+conditional: 3 attempts, 2 applied writes, value 12
+first create: true
+second create: false original value: 1
+
+Source-path and arithmetic checks only; runtime validation pending.

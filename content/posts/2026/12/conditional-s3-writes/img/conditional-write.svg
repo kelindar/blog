@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 460" role="img" aria-labelledby="title desc">
+<title id="title">Comparing an ETag before a write</title>
+<desc id="desc">Without conditions, two workers read 10 and both write 11, leaving 11. With an ETag condition, worker A writes 11, worker B's stale write is rejected and it reads 11 with a new ETag before writing 12.</desc>
+<rect width="780" height="460" rx="12" fill="#f7f8fa"/>
+<g font-family="system-ui,sans-serif" fill="#202b3a">
+<text x="390" y="32" text-anchor="middle" font-size="19" font-weight="700">Two workers increment the same object</text>
+<rect x="28" y="50" width="345" height="385" rx="9" fill="#fff" stroke="#d8dde4"/>
+<rect x="393" y="50" width="359" height="385" rx="9" fill="#fff" stroke="#d8dde4"/>
+<text x="200" y="77" text-anchor="middle" font-size="16" font-weight="700">Unconditional PUT</text>
+<text x="572" y="77" text-anchor="middle" font-size="16" font-weight="700">Conditional PUT</text>
+<g font-size="13">
+<text x="113" y="101" text-anchor="middle" font-weight="600">Worker A</text><text x="289" y="101" text-anchor="middle" font-weight="600">Worker B</text>
+<text x="478" y="101" text-anchor="middle" font-weight="600">Worker A</text><text x="660" y="101" text-anchor="middle" font-weight="600">Worker B</text>
+<rect x="45" y="112" width="136" height="40" rx="6" fill="#e8eef7"/><rect x="221" y="112" width="136" height="40" rx="6" fill="#e8eef7"/>
+<text x="113" y="136" text-anchor="middle">GET → 10</text><text x="289" y="136" text-anchor="middle">GET → 10</text>
+<rect x="410" y="112" width="136" height="40" rx="6" fill="#e8eef7"/><rect x="592" y="112" width="144" height="40" rx="6" fill="#e8eef7"/>
+<text x="478" y="136" text-anchor="middle">GET → 10 (tag A)</text><text x="664" y="136" text-anchor="middle">GET → 10 (tag A)</text>
+<g stroke="#9baab9" stroke-width="1.5" fill="none"><path d="M113 152v16"/><path d="M289 152v75"/><path d="M478 152v16"/><path d="M664 152v75"/><path d="M664 267v12"/><path d="M664 319v12"/></g>
+<rect x="45" y="168" width="136" height="42" rx="6" fill="#e0f0e8"/><text x="113" y="184" text-anchor="middle">PUT 11</text><text x="113" y="201" text-anchor="middle" font-weight="600" fill="#286644">Applied</text>
+<rect x="221" y="227" width="136" height="42" rx="6" fill="#e0f0e8"/><text x="289" y="243" text-anchor="middle">PUT 11</text><text x="289" y="260" text-anchor="middle" font-weight="600" fill="#286644">Applied</text>
+<rect x="410" y="168" width="136" height="42" rx="6" fill="#e0f0e8"/><text x="478" y="184" text-anchor="middle">PUT 11, tag A</text><text x="478" y="201" text-anchor="middle" font-weight="600" fill="#286644">Applied → tag B</text>
+<rect x="592" y="227" width="144" height="40" rx="6" fill="#fce9e5"/><text x="664" y="243" text-anchor="middle">PUT 11, tag A</text><text x="664" y="260" text-anchor="middle" font-weight="600" fill="#9b412e">Rejected (412)</text>
+<rect x="592" y="279" width="144" height="40" rx="6" fill="#e8eef7"/><text x="664" y="304" text-anchor="middle">GET → 11 (tag B)</text>
+<rect x="592" y="331" width="144" height="42" rx="6" fill="#e0f0e8"/><text x="664" y="347" text-anchor="middle">PUT 12, tag B</text><text x="664" y="364" text-anchor="middle" font-weight="600" fill="#286644">Applied</text>
+</g>
+<rect x="60" y="386" width="280" height="34" rx="6" fill="#fce9e5"/><text x="200" y="408" text-anchor="middle" font-size="15" font-weight="700" fill="#9b412e">Final value: 11 (one lost)</text>
+<rect x="414" y="386" width="316" height="34" rx="6" fill="#e0f0e8"/><text x="572" y="408" text-anchor="middle" font-size="15" font-weight="700" fill="#286644">Final value: 12</text>
+</g></svg>
