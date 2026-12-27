@@ -1,0 +1,27 @@
+Go 1.27.5 linux/amd64; AMD EPYC 7763; GOMAXPROCS=1
+
+results.txt
+goos: linux
+goarch: amd64
+pkg: example/bitmap-bench
+cpu: AMD EPYC 7763 64-Core Processor                
+BenchmarkIntersection
+    bitmap_bench_test.go:55: compact: A=32617 B=32855 intersection=16420, dense A logical words=8192 bytes
+BenchmarkIntersection/compact/bitmap
+BenchmarkIntersection/compact/bitmap         	  141573	      4126 ns/op	    8192 B/op	       1 allocs/op
+BenchmarkIntersection/compact/bitmap         	  163437	      5308 ns/op	    8192 B/op	       1 allocs/op
+BenchmarkIntersection/compact/bitmap         	  238706	      2797 ns/op	    8192 B/op	       1 allocs/op
+BenchmarkIntersection/compact/roaring
+BenchmarkIntersection/compact/roaring        	  162278	      3500 ns/op	    8226 B/op	       3 allocs/op
+BenchmarkIntersection/compact/roaring        	  108031	      9606 ns/op	    8226 B/op	       3 allocs/op
+BenchmarkIntersection/compact/roaring        	  171345	      3631 ns/op	    8226 B/op	       3 allocs/op
+    bitmap_bench_test.go:55: spread: A=32617 B=32855 intersection=16420, dense A logical words=2097128 bytes
+BenchmarkIntersection/spread/bitmap
+BenchmarkIntersection/spread/bitmap          	    1226	    906577 ns/op	 2097152 B/op	       1 allocs/op
+BenchmarkIntersection/spread/bitmap          	     928	    764985 ns/op	 2097152 B/op	       1 allocs/op
+BenchmarkIntersection/spread/bitmap          	    1048	    796027 ns/op	 2097152 B/op	       1 allocs/op
+BenchmarkIntersection/spread/roaring
+BenchmarkIntersection/spread/roaring         	     745	    850793 ns/op	  108288 B/op	       3 allocs/op
+BenchmarkIntersection/spread/roaring         	     522	   1193112 ns/op	  108288 B/op	       3 allocs/op
+BenchmarkIntersection/spread/roaring         	     662	   1005169 ns/op	  108288 B/op	       3 allocs/op
+PASS
