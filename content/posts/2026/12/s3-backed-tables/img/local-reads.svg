@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 365" role="img" aria-labelledby="title desc">
+<title id="title">Local queries, shared storage</title><desc id="desc">Two Go processes query local in-memory tables. They asynchronously upload and refresh changes from S3.</desc>
+<defs><marker id="teal" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#087f8c"/></marker><marker id="blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#355784"/></marker></defs>
+<rect width="780" height="365" rx="12" fill="#f7f8fa"/><g font-family="system-ui, sans-serif" fill="#202b3a">
+<text x="390" y="30" text-anchor="middle" font-size="17" font-weight="700">Local queries, shared storage</text>
+<rect x="35" y="54" width="295" height="142" rx="8" fill="#fff" stroke="#92a8ba" stroke-width="1.5"/><rect x="450" y="54" width="295" height="142" rx="8" fill="#fff" stroke="#92a8ba" stroke-width="1.5"/>
+<text x="52" y="80" font-size="14" font-weight="700">Go process A</text><text x="467" y="80" font-size="14" font-weight="700">Go process B</text>
+<rect x="55" y="100" width="110" height="60" rx="5" fill="#e8eef7"/><rect x="470" y="100" width="110" height="60" rx="5" fill="#e8eef7"/>
+<text x="110" y="126" text-anchor="middle" font-size="13">Application</text><text x="110" y="143" text-anchor="middle" font-size="12" fill="#526170">query / write</text>
+<text x="525" y="126" text-anchor="middle" font-size="13">Application</text><text x="525" y="143" text-anchor="middle" font-size="12" fill="#526170">query / write</text>
+<rect x="203" y="100" width="107" height="60" rx="5" fill="#e3f3f1" stroke="#87bdb9"/><rect x="618" y="100" width="107" height="60" rx="5" fill="#e3f3f1" stroke="#87bdb9"/>
+<text x="256" y="124" text-anchor="middle" font-size="13" font-weight="600">Table</text><text x="256" y="142" text-anchor="middle" font-size="12">RAM</text><text x="671" y="124" text-anchor="middle" font-size="13" font-weight="600">Table</text><text x="671" y="142" text-anchor="middle" font-size="12">RAM</text>
+<path d="M165 130H199" stroke="#355784" stroke-width="2" marker-end="url(#blue)"/><path d="M580 130H614" stroke="#355784" stroke-width="2" marker-end="url(#blue)"/>
+<text x="182" y="181" text-anchor="middle" font-size="12" fill="#526170">No network request for local reads</text><text x="597" y="181" text-anchor="middle" font-size="12" fill="#526170">No network request for local reads</text>
+<rect x="256" y="262" width="268" height="78" rx="8" fill="#fff" stroke="#87bdb9" stroke-width="1.6"/><text x="390" y="289" font-size="15" font-weight="700" text-anchor="middle">S3 bucket / prefix</text><text x="390" y="314" font-size="13" text-anchor="middle" fill="#526170">Change segments + checkpoints</text>
+<path d="M232 196V227H330V258" fill="none" stroke="#087f8c" stroke-width="2" marker-end="url(#teal)"/><path d="M352 262V212H254V196" fill="none" stroke="#355784" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#blue)"/>
+<path d="M646 196V227H454V258" fill="none" stroke="#087f8c" stroke-width="2" marker-end="url(#teal)"/><path d="M476 262V212H668V196" fill="none" stroke="#355784" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#blue)"/>
+<text x="83" y="232" font-size="12" fill="#087f8c">Upload changes</text><text x="577" y="250" font-size="12" fill="#355784">Refresh changes</text></g></svg>

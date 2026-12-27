@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 370" role="img" aria-labelledby="title desc">
+<title id="title">Merge fields independently</title><desc id="desc">A common row is edited independently on two writers. Writer A changes title, writer B changes price, and the merged row contains both changes.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#8394a9"/></marker></defs>
+<rect width="780" height="370" rx="12" fill="#f7f8fa"/><g font-family="system-ui,sans-serif" font-size="14" fill="#202b3a">
+<text x="390" y="26" text-anchor="middle" font-size="17" font-weight="700">Merge fields independently</text>
+<rect x="250" y="44" width="280" height="69" rx="6" fill="white" stroke="#a6b6c6"/><text x="265" y="64" font-size="12" fill="#526170">Original row</text><text x="265" y="91" font-weight="600">Time Machine</text><text x="510" y="91" text-anchor="end" font-weight="600">10.00</text>
+<path d="M310 113V132H210V152" fill="none" stroke="#8394a9" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M470 113V132H570V152" fill="none" stroke="#8394a9" stroke-width="2" marker-end="url(#arrow)"/><rect x="35" y="156" width="340" height="82" rx="6" fill="white" stroke="#a6b6c6"/><rect x="405" y="156" width="340" height="82" rx="6" fill="white" stroke="#a6b6c6"/>
+<text x="50" y="179" font-size="13" font-weight="700">Writer A edits title</text><text x="420" y="179" font-size="13" font-weight="700">Writer B edits price</text>
+<rect x="48" y="190" width="213" height="35" rx="4" fill="#e3f3f1"/><rect x="264" y="190" width="97" height="35" rx="4" fill="#edf0f5"/>
+<rect x="418" y="190" width="213" height="35" rx="4" fill="#edf0f5"/><rect x="634" y="190" width="97" height="35" rx="4" fill="#e8eef7"/>
+<text x="58" y="212" font-weight="600" fill="#075f63">The Time Machine</text><text x="350" y="212" text-anchor="end">10.00</text>
+<text x="428" y="212">Time Machine</text><text x="720" y="212" text-anchor="end" font-weight="600" fill="#355784">7.50</text>
+<path d="M210 238V260H310V276" fill="none" stroke="#8394a9" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M570 238V260H470V276" fill="none" stroke="#8394a9" stroke-width="2" marker-end="url(#arrow)"/><rect x="250" y="280" width="280" height="72" rx="6" fill="white" stroke="#a6b6c6"/><text x="263" y="302" font-size="13" font-weight="700">After syncing both edits</text><rect x="261" y="310" width="178" height="31" rx="4" fill="#e3f3f1"/><rect x="442" y="310" width="78" height="31" rx="4" fill="#e8eef7"/><text x="271" y="330" fill="#075f63" font-weight="600">The Time Machine</text><text x="510" y="330" text-anchor="end" fill="#355784" font-weight="600">7.50</text></g></svg>
