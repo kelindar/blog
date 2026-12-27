@@ -44,7 +44,8 @@ That's where the owner token comes in. We can attempt to delete the row that bel
 There's one more thing to consider. The original context is cancelled, so we can't use it to do the cleanup. Instead, the drivers create a short-lived context for this operation. The important part of the cleanup looks like this:
 
 ```go
-ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+ctx, cancel := context.WithTimeout(
+    context.Background(), 5*time.Second)
 defer cancel()
 
 db.ExecContext(ctx, `DELETE FROM locks
