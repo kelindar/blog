@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 292" role="img" aria-labelledby="title desc">
+<title id="title">Adding a field shifts later values</title><desc id="desc">The four byte version one record is 02 68 69 07; the ten byte version two record inserts 05 and the five bytes world after the title. The old reader interprets 05 as the sequence instead of 07.</desc>
+<rect width="820" height="292" rx="12" fill="#f6f7f9"/>
+<g font-family="system-ui,sans-serif" fill="#243446">
+<text x="28" y="33" font-size="22" font-weight="700">Adding a field shifts later values</text>
+<text x="28" y="72" font-size="16" font-weight="600">Original record (4 bytes)</text>
+<text x="28" y="151" font-size="16" font-weight="600">New record (10 bytes)</text>
+<g font-family="monospace" text-anchor="middle" font-size="18">
+<rect x="28" y="85" width="56" height="39" rx="4" fill="#d9e8f8"/><text x="56" y="110">02</text>
+<rect x="88" y="85" width="116" height="39" rx="4" fill="#e3f3ee"/><text x="146" y="110">68 69</text>
+<rect x="208" y="85" width="56" height="39" rx="4" fill="#d9e8f8"/><text x="236" y="110">07</text>
+<rect x="28" y="164" width="56" height="39" rx="4" fill="#d9e8f8"/><text x="56" y="189">02</text>
+<rect x="88" y="164" width="116" height="39" rx="4" fill="#e3f3ee"/><text x="146" y="189">68 69</text>
+<rect x="208" y="164" width="56" height="39" rx="4" fill="#ffe0cd" stroke="#b45a34" stroke-width="2"/><text x="236" y="189">05</text>
+<rect x="268" y="164" width="296" height="39" rx="4" fill="#f8e7d2"/><text x="416" y="189">77 6f 72 6c 64</text>
+<rect x="568" y="164" width="56" height="39" rx="4" fill="#d9e8f8"/><text x="596" y="189">07</text>
+</g>
+<g font-size="13" font-weight="600">
+<text x="288" y="109">title = "hi", sequence = 7</text>
+<text x="68" y="220" text-anchor="middle">title length</text>
+<text x="146" y="220" text-anchor="middle">"hi"</text>
+<text x="236" y="220" text-anchor="middle">body length</text>
+<text x="416" y="220" text-anchor="middle">"world"</text>
+<text x="596" y="220" text-anchor="middle">sequence</text>
+</g>
+<path d="M236 126V158" stroke="#b45a34" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
+<path d="M230 151L236 160L242 151" stroke="#b45a34" stroke-width="2" fill="none"/>
+<rect x="28" y="241" width="764" height="34" rx="5" fill="#fff" stroke="#dbad91"/>
+<text x="42" y="263" font-size="14" font-weight="600" fill="#924a2c">Old reader still expects the sequence in this position: it gets 5 instead of 7.</text>
+</g></svg>

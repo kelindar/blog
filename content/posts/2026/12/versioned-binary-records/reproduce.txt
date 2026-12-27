@@ -1,0 +1,47 @@
+Reproduce the wire-size and versioning example
+
+Source: github.com/kelindar/binary, revision 75326bb60d91994adfd5cbb16d431e9a1d16c2bb.
+The revision's minimum supported Go version is 1.25.0.
+
+Run in a fresh temporary directory, with Go 1.25 or later. Save example.go in it:
+
+  go mod init example/notes
+  go get github.com/kelindar/binary@75326bb60d91994adfd5cbb16d431e9a1d16c2bb
+  go run .
+
+Expected output (the example checks bytes and decoded values and exits nonzero on mismatch):
+
+plain v1 (4 bytes): 02 68 69 07
+plain v2 (10 bytes): 02 68 69 05 77 6f 72 6c 64 07
+old sequential reader: title="hi" sequence=5
+tagged v1 (6 bytes): 01 03 02 68 69 07
+tagged v2 (12 bytes): 02 09 02 68 69 05 77 6f 72 6c 64 07
+old tagged reader: v1=<nil> sequence=7
+new reader, old format: title="hi" sequence=7
+new reader, new format: title="hi" body="world" sequence=7
+stream: unknown note skipped, following note decoded
+empty union (2 bytes): 00 00
+
+Wire-size derivation: string "hi" is one byte for byte length plus two bytes,
+"world" is one plus five. Sequence 7 takes one byte as a uvarint; the two union
+headers for bodies of length 3 and 9 each consist of a one-byte tag and a
+one-byte body length. An extra 2 bytes per record at one million records is
+2,000,000 bytes / 1,048,576 = approximately 1.907 MiB.
+
+These figures are exact wire-size calculations for the fixture, not timings or
+measurements of network cost. They exclude compression, any outer protocol
+framing, and network headers. The example is a source-checked assertion program;
+Go execution is still pending.
+
+Source references (pinned):
+https://github.com/kelindar/binary/blob/75326bb60d91994adfd5cbb16d431e9a1d16c2bb/encoder.go
+https://github.com/kelindar/binary/blob/75326bb60d91994adfd5cbb16d431e9a1d16c2bb/decoder.go
+https://github.com/kelindar/binary/blob/75326bb60d91994adfd5cbb16d431e9a1d16c2bb/codecs.go
+https://github.com/kelindar/binary/blob/75326bb60d91994adfd5cbb16d431e9a1d16c2bb/union.go
+https://github.com/kelindar/binary/blob/75326bb60d91994adfd5cbb16d431e9a1d16c2bb/union_test.go
+
+In particular WriteString, WriteUvarint and WriteTagged define the framing.
+Union DecodeTo consumes the entire frame, clears any old arm on unknown tag,
+and returns nil. Unmarshal delegates to Decoder.Decode and does not require
+the entire supplied slice to be consumed. Tests cover unknown-tag skipping,
+versioning, stale-arm clearing, malformed frames and multiple-arm rejection.
