@@ -1,0 +1,6 @@
+Source reviewed: https://github.com/kelindar/floats/tree/71a5090677c0431f4b3ff2bcf0449bc54ce4dc04
+From the example/ directory:
+  go get github.com/kelindar/floats@71a5090677c0431f4b3ff2bcf0449bc54ce4dc04
+  CGO_ENABLED=0 go test -v ./...
+  CGO_ENABLED=0 go test -v -tags=purego ./...
+The example is deterministic; its values and payload sizes are derived from the encoder. Local execution pending independent validation.
