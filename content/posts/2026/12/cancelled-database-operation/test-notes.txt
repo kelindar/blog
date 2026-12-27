@@ -1,0 +1,65 @@
+Source and test notes
+
+Storage v0.15.0 is the latest published non-prerelease core release.
+The matching SQLite and PostgreSQL driver tags are driver/sqlite/v0.15.0
+and driver/pgsql/v0.15.0. Both driver tags resolve to:
+c58b81f46e5196522ab8278a38c17dec8f476a24
+
+Source:
+https://github.com/kelindar/storage/blob/driver/sqlite/v0.15.0/driver/sqlite/lock.go
+https://github.com/kelindar/storage/blob/driver/pgsql/v0.15.0/driver/pgsql/lock.go
+https://github.com/kelindar/storage/blob/driver/sqlite/v0.15.0/driver/sqlite/lock_test.go
+https://github.com/kelindar/storage/pull/14
+
+The SQLite and PostgreSQL drivers use the database clock for acquisition
+and renewal. Default configuration: 60s TTL, 20s renewal interval, 40s
+loss window, 50ms acquisition retry interval, 5s release timeout. Owner
+tokens are generated using crypto/rand.Text. The fix uses ExecContext
+and RowsAffected to distinguish the single acquired row from a refused
+acquisition, and attempts owner-specific cleanup on acquisition error.
+The cleanup is bounded independently of the caller's cancelled context.
+This is not a guarantee of cleanup under every database failure.
+
+Original findings are from PR #14, not a new benchmark:
+- SQLite v0.14.0 stress probe: 38 orphaned leases. The baseline denominator
+  was not recorded in the PR body, so no failure-rate comparison is made.
+- Patched driver: zero across four runs totalling 20,513 cancelled acquisitions.
+- The original deterministic regressions failed before and passed after
+  the fix on both SQL drivers. The PostgreSQL verification used version 16.9.
+- SQLite regression sets the interrupted lease TTL to 60 seconds and
+  gives the successor a 1-second acquisition context. This is an assertion
+  deadline, not a latency measurement.
+
+Run the real, upstream SQLite regression at the matched driver release:
+  git clone https://github.com/kelindar/storage.git
+  cd storage
+  git checkout driver/sqlite/v0.15.0
+  cd driver/sqlite
+  go test -count=1 -run 'TestLock/releases_a_cancelled_acquisition_after_commit$' -v
+
+The corresponding PostgreSQL test requires a disposable test database:
+  cd ../pgsql
+  STORAGE_TEST_POSTGRES_DSN='<test database DSN>' go test -count=1 -run 'TestLockCancellation/acquisition_result_lost$' -v
+
+The standalone example demonstrates the principle using a real local
+SQLite database initialized by the public storage SQLite driver. It
+inserts a row in the driver's internal locks table to simulate the
+committed-and-lost acquisition; this is deliberately test-only and
+does not inject a SQL driver failure. It then checks owner-specific
+deletion and invokes the actual public Lock API for the successor.
+No external or production database is needed.
+
+To run, copy example.go to an empty directory:
+  go mod init lease-example
+  go get github.com/kelindar/storage@v0.15.0 github.com/kelindar/storage/driver/sqlite@v0.15.0
+  go run .
+
+The release modules specify Go 1.27.0. The example was source-reviewed
+against the release APIs but has not yet been executed.
+
+Expected output:
+  Cleanup with cancelled context: context canceled
+  Cleanup with fresh context: 1 row deleted
+  Next caller: acquired
+  Old token against new owner: 0 rows deleted
+
