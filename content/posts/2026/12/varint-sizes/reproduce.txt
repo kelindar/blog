@@ -6,7 +6,7 @@ In a fresh directory containing example.go:
   go get github.com/kelindar/binary@75326bb60d91994adfd5cbb16d431e9a1d16c2bb
   go run .
 
-Expected output (program checks exact bytes, lengths and round trips):
+Verified output with Go 1.27.5, Linux amd64 (program checks exact bytes, lengths and round trips):
 unsigned: 04 00 7f 80 01 ac 02
 signed: 08 00 01 02 03 7e 7f 80 01 81 01
 small counts: fixed=800003 varints=100003 bytes
@@ -27,4 +27,4 @@ https://github.com/kelindar/binary/blob/75326bb60d91994adfd5cbb16d431e9a1d16c2bb
 https://github.com/kelindar/binary/blob/75326bb60d91994adfd5cbb16d431e9a1d16c2bb/scanner.go
 https://github.com/kelindar/binary/blob/75326bb60d91994adfd5cbb16d431e9a1d16c2bb/codecs.go
 
-Arithmetic source-checked; local Go execution pending.
+Arithmetic source-checked; the complete Go example passed all assertions using Go 1.27.5 on Linux amd64.
