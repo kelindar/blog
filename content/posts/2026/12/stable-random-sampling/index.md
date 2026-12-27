@@ -46,31 +46,22 @@ Let's take 10,000 sequential user IDs, from 0 to 9,999, and calculate their buck
 | Rollout | Users with access | Previously enabled users kept |
 | --- | ---: | ---: |
 | 10%, seed 42 | 1,022 | |
-| 20%, seed 42 | 1,996 | 1,022 |
-| 20%, seed 43 | 1,996 | 215 |
+| 20%, seed 42 | 2,002 | 1,022 |
+| 20%, seed 43 | 2,002 | 214 |
 
-The percentage is approximate for a finite set of users. We got 1,022 users rather than exactly 1,000 at 10%. But when we increased the threshold using the same seed, every one of those users kept the feature and another 974 got access.
+The percentage is approximate for a finite set of users. We got 1,022 users rather than exactly 1,000 at 10%. But when we increased the threshold using the same seed, every one of those users kept the feature and another 980 got access.
 
-When we changed the seed, 807 of the original 1,022 users lost access. Interestingly, the total number of users with the feature was identical.
+When we changed the seed, 808 of the original 1,022 users lost access. Interestingly, the total number of users with the feature was identical.
 
-![Comparing the two 20% rollouts, both have 1,996 users but the changed seed keeps only 215 original users.](img/rollout-overlap.svg)
+![Comparing the two 20% rollouts, both have 2,002 users but the changed seed keeps only 214 original users.](img/rollout-overlap.svg)
 
-These counts come from a [small reference calculation](bucket-check.js) of the integer hash in the [current noise implementation](https://github.com/kelindar/noise/blob/57f5af2ebf9e794cd6239e6ef8e07a6bb7f73240/noise.go). Here's the [equivalent Go example](example.go) and [reproduction details](reproduce.txt).
+I ran this [small Go example](example.go) using the [current noise implementation](https://github.com/kelindar/noise/blob/57f5af2ebf9e794cd6239e6ef8e07a6bb7f73240/noise.go). The [reproduction details](reproduce.txt) include the calculation.
 
 ## A word about the seed
 
-There's an interesting detail in the hash that I wouldn't overlook. It first combines the seed with the input using XOR, before mixing the bits. In this particular implementation, seeds 42 and 43 swap the assignments of adjacent integer IDs. For example, the first few buckets are:
+The seed is part of the assignment. With two different seeds, it is quite possible to end up with groups of the same size but very different people, as we just saw. I wouldn't assume that choosing a different seed produces statistically independent groups for A/B experiments. If we need independent groups, I'd use a hash of both the experiment ID and the user ID, and check the overlap.
 
-| ID | Seed 42 | Seed 43 |
-| --- | ---: | ---: |
-| 0 | 28 | 41 |
-| 1 | 41 | 28 |
-| 2 | 72 | 87 |
-| 3 | 87 | 72 |
-
-Since our test contains complete pairs of adjacent IDs, both seeds happen to produce exactly the same set of bucket counts. They've simply assigned them to different users.
-
-If we're running multiple experiments, I wouldn't assume that incrementing the seed creates statistically independent groups. For independent experiment assignments, I'd use a hash designed for that purpose with a stable encoding of both the experiment ID and the user ID, then check assignment overlap. Also, this is a non-cryptographic hash; I wouldn't use it to make security decisions or to hide assignments from someone who knows the algorithm.
+This is also a non-cryptographic hash. I wouldn't use it for security decisions or to hide assignments from someone who knows the algorithm.
 
 For a gradual rollout, the important thing is simply to keep the seed and the definition of the user ID stable. Changing either of them (or changing the hashing implementation) may reshuffle existing users.
 

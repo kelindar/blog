@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="820" height="374" viewBox="0 0 820 374" role="img" aria-labelledby="title desc">
 <title id="title">Same count, different people</title>
-<desc id="desc">At 20 percent, seed 42 selects 1996 IDs including all 1022 originally selected. Seed 43 also selects 1996 IDs but only retains 215 originally selected IDs. 807 old IDs have been lost.</desc>
+<desc id="desc">At 20 percent, seed 42 selects 2002 IDs including all 1022 originally selected. Seed 43 also selects 2002 IDs but only retains 214 originally selected IDs. 808 old IDs have been lost.</desc>
 <rect width="820" height="374" rx="12" fill="#f6f7f9"/>
 <g font-family="system-ui, sans-serif" fill="#243447">
 <text x="42" y="43" font-size="24" font-weight="700">20% rollout on 10,000 IDs</text>
 <text x="42" y="81" font-size="17">Same seed (42)</text>
-<rect x="42.00" y="93" width="348.18" height="42" fill="#2563a6"/><rect x="390.18" y="93" width="331.82" height="42" fill="#3b9c71"/>
-<text x="42" y="157" font-size="17" font-weight="600">1,022 kept, 974 new, 0 lost</text>
+<rect x="42.00" y="93" width="347.13" height="42" fill="#2563a6"/><rect x="389.13" y="93" width="332.87" height="42" fill="#3b9c71"/>
+<text x="42" y="157" font-size="17" font-weight="600">1,022 kept, 980 new, 0 lost</text>
 <text x="42" y="203" font-size="17">Different seed (43)</text>
-<rect x="42.00" y="215" width="73.25" height="42" fill="#2563a6"/><rect x="115.25" y="215" width="606.75" height="42" fill="#3b9c71"/>
-<text x="42" y="279" font-size="17" font-weight="600">215 kept, 1,781 new, 807 lost</text>
+<rect x="42.00" y="215" width="72.69" height="42" fill="#2563a6"/><rect x="114.69" y="215" width="607.31" height="42" fill="#3b9c71"/>
+<text x="42" y="279" font-size="17" font-weight="600">214 kept, 1,788 new, 808 lost</text>
 <rect x="42" y="315" width="18" height="18" rx="2" fill="#2563a6"/><text x="70" y="330" font-size="16">From original rollout</text>
 <rect x="319" y="315" width="18" height="18" rx="2" fill="#3b9c71"/><text x="347" y="330" font-size="16">New IDs</text>
-<text x="42" y="355" font-size="13" fill="#526275">Both bars contain 1,996 IDs. Same population size does not mean same population.</text>
+<text x="42" y="355" font-size="13" fill="#526275">Both bars contain 2,002 IDs. Same population size does not mean same population.</text>
 </g>
 </svg>

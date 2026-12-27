@@ -33,13 +33,10 @@ func main() {
 		if old && other {
 			keptReseeded++
 		}
-		if noise.IntN(43, 100, id) != noise.IntN(42, 100, id^1) {
-			panic("seed pairs no longer match")
-		}
 	}
 
 	got := [5]int{initial, expanded, reseeded, kept, keptReseeded}
-	want := [5]int{1022, 1996, 1996, 1022, 215}
+	want := [5]int{1022, 2002, 2002, 1022, 214}
 	if got != want {
 		panic(fmt.Sprintf("got %v, expected %v", got, want))
 	}

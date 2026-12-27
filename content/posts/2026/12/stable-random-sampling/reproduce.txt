@@ -12,17 +12,17 @@ from this run.
 Command: node bucket-check.js
 Output:
 10%, seed 42: 1022
-20%, seed 42: 1996 total, 1022 kept
-20%, seed 43: 1996 total, 215 kept
+20%, seed 42: 2002 total, 1022 kept
+20%, seed 43: 2002 total, 214 kept
 0 28 41
-1 41 28
-2 72 87
-3 87 72
+1 41 72
+2 75 89
+3 89 28
 
 The Go program example.go calls the actual library and asserts the same
-counts and the adjacent-ID swap for both seeds. It is provided for independent
-verification. The Go toolchain was unavailable in this review environment;
-the Go example has not been executed here.
+counts. Verified with Go 1.27.5 on Linux amd64 against noise v0.1.2.
+The reference calculation explicitly follows Go's left-associative + and ^
+operators: the hash starts with (id ^ constant) + seed.
 
 In a temporary Go module, copy example.go and run:
   go mod init rollout-example

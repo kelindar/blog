@@ -5,7 +5,7 @@ function rot(x, k) {
   return ((x << k) | (x >> (64n - k))) & mask;
 }
 function hash(id, seed) {
-  let x = id ^ (((0x1cad21f72c81017cn ^ 0xdb979083e96dd4den) + BigInt(seed)) & mask);
+  let x = ((id ^ (0x1cad21f72c81017cn ^ 0xdb979083e96dd4den)) + BigInt(seed)) & mask;
   x ^= rot(x, 49n) ^ rot(x, 24n);
   x = (x * 0x9fb21c651e98df25n) & mask;
   x ^= (x >> 35n) + 4n;
@@ -25,12 +25,10 @@ for (let id = 0; id < 10000; id++) {
   if (other) reseeded++;
   if (old && next) kept++;
   if (old && other) keptReseeded++;
-  if (bucket(43, id) !== bucket(42, id ^ 1)) {
-    throw Error("seed pairs no longer match");
-  }
+
 }
 const got = [initial, expanded, reseeded, kept, keptReseeded];
-if (String(got) !== String([1022, 1996, 1996, 1022, 215])) {
+if (String(got) !== String([1022, 2002, 2002, 1022, 214])) {
   throw Error(`unexpected counts: ${got}`);
 }
 console.log("10%, seed 42:", initial);
