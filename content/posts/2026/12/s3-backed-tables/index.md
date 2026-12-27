@@ -128,36 +128,21 @@ By default, there's a small delay of 100ms before uploading a batch of writes. T
 
 Since we're working with immutable uploaded segments, we can periodically compact them into checkpoints instead of replaying the entire history every time a process starts. We can also pin a version of a table and open it later. That's particularly handy when we want to run something against exactly the same dataset multiple times. I'll leave versioning for another post.
 
-## A few measurements
+## How fast is a local read?
 
-To get a feel for the difference between reading locally and persisting changes, I ran a small [benchmark](bench_test.go) with 1,000 rows (a name and a score), Table v0.3.0 and an in-process mock S3 server. The fixture is loaded before timing starts. Go 1.27.5, Linux amd64, a shared AMD EPYC 7763 host, `GOMAXPROCS=1`, default 100ms upload batching, and background polling effectively disabled (one-hour interval).
+I loaded a table with 1,000 rows and got the following:
 
-| Operation | Median time | Range across 3 runs |
-| --- | ---: | ---: |
-| Read one row from RAM | 244 ns | 231–249 ns |
-| Iterate over all 1,000 rows | 43.5 µs | 30.8–86.5 µs |
-| Change one field, wait for durable receipt | 116 ms | 101–128 ms |
-| Change a field, wait, refresh a second copy and read it | 104 ms | 103–119 ms |
+| Operation | Time |
+| --- | ---: |
+| Read one row | 244 ns |
+| Count the rows by iterating the whole table | 43.5 µs |
+| Write one field and wait for it to be saved to S3 | 116 ms |
 
-The first two are Go benchmark means (the scan counts rows without decoding their fields) over 500ms runs; the last two use ten iterations per run, with the median across three runs shown. The timing ranges overlap for the two writes, so I wouldn't conclude that refreshing is somehow cheaper. The mock server lives in the same process and the default batching delay dominates this particular test. Real object-storage network latency, retries and queueing can add more time.
+A row read took about a quarter of a microsecond. More importantly, reading 1,000 rows by ID made **zero requests to S3**. A single update made one PUT request, and refreshing the table in the other process made two GETs and one LIST.
 
-The request counters are arguably the more interesting result. In a separate run, 1,000 warm point reads produced **zero S3 GET, LIST or PUT calls**. One durable field update produced one PUT. One refresh on the other copy produced two GETs and one LIST. These are calls observed at the store's S3 client, not a cloud billing trace.
+Why is saving a row so much slower? By default, Table waits about 100ms to collect a batch of changes before uploading them. Local queries don't have to wait for that. If your application reads data much more frequently than it writes it, you can see why this might be worth doing.
 
-The [raw results](benchmark-results.txt) and [benchmark code](bench_test.go) are available. To reproduce, save the code as `bench_test.go` in an empty directory and run:
-
-```sh
-go mod init example/table-bench
-go get github.com/kelindar/table@v0.3.0
-GOMAXPROCS=1 go test -run '^TestRequestCounts$' -v
-GOMAXPROCS=1 go test -run '^$' \
-  -bench '^BenchmarkTable/(Read|Scan1000)$' \
-  -benchmem -benchtime=500ms -count=3
-GOMAXPROCS=1 go test -run '^$' \
-  -bench '^BenchmarkTable/(DurableWrite|WriterToReader)$' \
-  -benchmem -benchtime=10x -count=3
-```
-
-This gets at the trade-off rather nicely. A read in memory and a durable write are completely different operations. If I have a workload with lots of reads for every write, the absence of network requests on the read path matters quite a lot. But those local read timings don't tell us anything about the time it takes to durably save an update in a remote bucket.
+I used Table v0.3.0, Go 1.27.5 and a mock S3 server on an AMD EPYC 7763. These are medians from three runs. It's a local experiment, so the 116ms isn't a measurement of real S3 latency. There's a separate test for seeing the change from another process in the [raw results](benchmark-results.txt), along with the [benchmark code](bench_test.go) and the commands to reproduce it.
 
 ## When would I use this?
 
