@@ -21,7 +21,8 @@ used here to observe internal storage and is not needed in application code.
 The count of inspections follows the actual Load loop from the pinned
 map.go. Counts are derived operations, not performance measurements.
 The independent source-equivalent integer/probe calculation was executed
-and verified all outputs. Go execution awaits final editorial validation.
+and verified all outputs. Editorial validation also ran example.go against the
+pinned module on Go 1.27.5 linux/amd64; every output above matched.
 
 The small map initially has capacity 8: ceil(3/0.8)=4 rounded to the minimum 8.
 Using bucketOf's unsigned 32-bit multiply and XOR, actual home indices are:
@@ -52,5 +53,21 @@ ceil(1000000 / 0.8) = 1250000, round to next power of two = 2097152 slots.
 Memory figures exclude allocator overhead, map/slice metadata, and
 temporary memory during resize. They do not estimate the standard Go map.
 
-No latency claims are made. The map is not safe for concurrent mutation and
+No latency claims are made from the derived counts. The map is not safe for concurrent mutation and
 read without synchronization (sync.go provides a separate locked wrapper).
+
+BENCHMARK TO REPRODUCE
+In the same scratch module, save bench_test.go beside example.go. Run:
+GOMAXPROCS=1 go test -run '^$' -bench '^BenchmarkLookupPatterns$' -benchmem -benchtime=200ms -count=3
+
+BenchmarkLookupPatterns builds and checks two 512-entry maps, each with 1024
+slots, before timing. Both use the same deterministic 512-key lookup cycle
+and accumulator. For the hit workload the cycle walks the 512 keys in order.
+For the miss workload every query is the next missing key (513 times the
+step), matching the article's probe calculation. Construction, verification,
+query preparation and result checking are excluded from the timer. The same
+lookup/accumulator loop is used for all four cases. The benchmark models
+repeated in-cache lookups with deliberate collision patterns, not random
+queries, cold caches, concurrent writes, or a comparison against Go's map.
+Use a single Go thread (GOMAXPROCS=1). Record CPU and Go version alongside
+results. The benchmark source is provided; no timings have been measured yet.

@@ -86,7 +86,7 @@ We can calculate the number of slots checked, based on the actual hashing and pr
 
 In the second case the first inserted key is in its original slot, the second is one slot away and the last is 511 slots away. Looking for the next missing key means walking through all 512 entries before finally finding an empty slot.
 
-These are counts of slot inspections, not timings, and the [example](example.go) checks them against the map's layout. We have exactly the same number of elements and the same amount of memory in both maps, but quite a different amount of work to do for a lookup.
+These are counts of slot inspections, not timings, and the [example](example.go) checks them against the map's layout. There's also a [lookup benchmark](bench_test.go) if you want to time these patterns on your own machine. We have exactly the same number of elements and the same amount of memory in both maps, but quite a different amount of work to do for a lookup.
 
 ## A small note about memory
 
