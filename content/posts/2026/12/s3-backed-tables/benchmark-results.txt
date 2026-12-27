@@ -33,3 +33,11 @@ BenchmarkTable/WriterToReader       	      10	 104225000 ns/op	   87520 B/op	   
 BenchmarkTable/WriterToReader       	      10	 118574719 ns/op	   62972 B/op	     380 allocs/op
 BenchmarkTable/WriterToReader       	      10	 103109731 ns/op	   58259 B/op	     379 allocs/op
 PASS
+
+Reproduce:
+Go 1.27.5, save bench_test.go into a fresh directory.
+go mod init example/table-bench
+go get github.com/kelindar/table@v0.3.0
+GOMAXPROCS=1 go test -run '^TestRequestCounts$' -v
+GOMAXPROCS=1 go test -run '^$' -bench '^BenchmarkTable/(Read|Scan1000)$' -benchmem -benchtime=500ms -count=3
+GOMAXPROCS=1 go test -run '^$' -bench '^BenchmarkTable/(DurableWrite|WriterToReader)$' -benchmem -benchtime=10x -count=3
