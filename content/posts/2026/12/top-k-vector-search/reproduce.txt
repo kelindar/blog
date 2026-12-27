@@ -1,0 +1,33 @@
+Reproduction notes
+
+Source: https://github.com/kelindar/search/tree/1bf24aa76e8069f4d71ff5bc9b2aea560eb5c579
+
+Copy the example directory into a fresh directory, then run:
+
+  cd example
+  go get github.com/kelindar/search@1bf24aa76e8069f4d71ff5bc9b2aea560eb5c579
+  go test -v .
+  GOMAXPROCS=1 go test -run '^$' -bench '^BenchmarkTopK$' -benchmem -benchtime=300ms -count=3
+
+Go 1.27+ required. No embedding model or API credentials needed.
+
+The benchmark creates 10,000 synthetic deterministic 384-dimensional
+vectors using math/rand/v2 with PCG seeds 42 and 9. Search stores
+normalized Q8 vectors. The query is deterministic; each search copies
+the unchanged query into a preallocated slice because Search normalizes
+the argument in place. The timed portion includes that copy, query
+normalization and encoding, scoring every stored vector, heap
+maintenance, and the final sorting step. Index creation is excluded.
+
+The comparison is the same implementation requesting five results or
+all 10,000 results. It is NOT a separately implemented full-sort
+baseline, an ANN comparison, or a benchmark of embeddings inference.
+Both queries score all 10,000 vectors, but they return different
+numbers of results. The reference test compares the first five returned
+scores with the full ranking. Exact floating-point cosine recall is not
+measured. Tie order is unspecified.
+
+The article's result-slot table is arithmetic and follows the current
+source: Search allocates a heap with capacity min(k, Len), accumulates
+up to k candidates, then sorts only those retained. It does not include
+the vector index, query encoding, heap headers, or other allocations.
