@@ -108,36 +108,22 @@ The result is identical, of course, but the operations are somewhat different be
 
 There's some extra bookkeeping involved, so I wouldn't automatically use roaring if all I need is a bitmap for a relatively small, compact range of row indices.
 
-## Measuring the difference
+## Does spacing out the numbers matter?
 
-It's worth measuring this on the same set of values rather than comparing two unrelated library benchmarks. I used 65,536 candidate IDs and a seeded random mask to select values independently for two sets. Both layouts end up with exactly the same cardinalities (32,617 and 32,855), and the same 16,420 hits in the intersection. In the compact case the candidate ID is just its offset. In the spread case I multiply the offset by 256, so IDs span almost 16.8 million positions.
+I generated two sets containing about 32,000 numbers each and intersected them. Then I took exactly the same numbers and multiplied them by 256, which spreads the IDs apart without changing how many numbers the sets have in common.
 
-Both libraries modify their input when calling `And`, so I timed **cloning the first input and then intersecting it** in both cases. The benchmark verifies that the result contains exactly the expected values before timing. Versions: bitmap v1.7.0, roaring v0.1.4, Go 1.27.5, one logical CPU on a shared AMD EPYC 7763 host (Linux amd64). These are medians of three 500ms runs.
+Here's how much memory the operation allocated:
 
-| Layout | Bitmap time | Roaring time |
+| IDs | Bitmap | Roaring |
 | --- | ---: | ---: |
-| Compact | 4.13 µs | 3.63 µs |
-| Spread | 796 µs | 1,005 µs |
+| Close together | 8 KiB | 8 KiB |
+| Spread apart | 2 MiB | 106 KiB |
 
-| Layout | Bitmap bytes/op | Roaring bytes/op |
-| --- | ---: | ---: |
-| Compact | 8,192 | 8,226 |
-| Spread | 2,097,152 | 108,288 |
+So for the spread-out IDs, Roaring allocated about **19 times less memory**. That's quite a difference for two sets containing exactly the same number of integers.
 
-The second table shows bytes allocated per clone-and-intersect operation, not the resident size of a stored bitmap. The dense bitmap's logical payload alone grew from 8,192 to 2,097,128 bytes when spreading out the exact same values. Roaring allocated about 19 times less memory per spread intersection, but it wasn't faster in this particular run.
+Interestingly, it wasn't faster. With the spread-out IDs, bitmap took 0.80ms and Roaring took 1.01ms in this test. With close-together IDs, both took around 4µs. The main lesson here isn't that one library is faster than the other. It's that Roaring avoids allocating space for all the empty gaps, but there's still work involved in managing and combining its containers.
 
-The time measurements are fairly noisy (for example, compact Roaring ranged from 3.5µs to 9.6µs). With those ranges, I wouldn't pick a winner based on the compact timings. Array merging and container lookups cost something too. The more useful result here is how the same two sets produce such different allocation costs simply by changing the spacing of the IDs.
-
-Here's the [benchmark code](bench_test.go) and [raw results](benchmark-results.txt). Save the benchmark as `bench_test.go` in a fresh directory and run:
-
-```sh
-go mod init example/bitmap-bench
-go get github.com/kelindar/bitmap@v1.7.0 \
-  github.com/kelindar/roaring@v0.1.4
-GOMAXPROCS=1 go test -run '^$' \
-  -bench '^BenchmarkIntersection$' -benchmem \
-  -benchtime=500ms -count=3 -v
-```
+Both measurements include making a copy of the set before intersecting it (since `And` modifies the set). The memory numbers refer to allocations during this operation, not the size of the whole index. I ran three repetitions on Go 1.27.5, AMD EPYC 7763, using bitmap v1.7.0 and roaring v0.1.4. The timings varied between runs, so take them as a rough indication. Here's the [benchmark code](bench_test.go) and the [raw results and commands](benchmark-results.txt).
 
 ## Which one would I use?
 
