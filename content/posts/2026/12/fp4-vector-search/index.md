@@ -88,17 +88,19 @@ The FP4 value is zero and cosine is NaN. With Q8 we get a value close to 0.02 an
 
 ## Is smaller also faster?
 
-Here's where it gets a bit counterintuitive. The [retrieval benchmark](https://github.com/kelindar/floats/blob/71a5090677c0431f4b3ff2bcf0449bc54ce4dc04/bench/accuracy/README.md#retrieval-timing) measures the same food-review data, scanning all 667 candidates for each query and selecting the top ten. The numbers below are medians per query, on one logical CPU of an AMD EPYC 9V74 (AVX-512, Linux amd64, Go 1.27.5), with 16 runs per binary. Encoding and shuffling are outside the timer. All timed calls allocated zero bytes.
+Let's look at the food-review dataset again. I measured the time to find the ten closest documents by scanning all 667 embeddings.
 
-| Format | Bytes per vector | Recall@10 | Packed search |
+| Format | Storage per embedding | Recall@10 | Search time |
 | --- | ---: | ---: | ---: |
-| FP16 | 3,072 | 100.0% | 77 µs |
-| Q8 | 1,632 | 99.8% | 187 µs |
-| Q4 | 864 | 97.0% | 184 µs |
+| FP16 | 3,072 bytes | 100% | 77 µs |
+| Q8 | 1,632 bytes | 99.8% | 187 µs |
+| Q4 | 864 bytes | 97% | 184 µs |
 
-Q8 uses about half the storage of FP16, yet FP16 finished this packed scan more than twice as quickly. I wouldn't read much into the 3µs difference between Q4 and Q8; the benchmark didn't test statistical significance between the formats.
+The Q8 vectors take about half the space of FP16, and we recover almost all of the same search results. But look at the last column: FP16 is more than twice as fast in this particular test. Storing fewer bytes doesn't automatically make calculating the distance any faster.
 
-Memory layout can also change the picture. In a [separate 768-dimensional cosine microbenchmark](https://github.com/kelindar/floats/blob/71a5090677c0431f4b3ff2bcf0449bc54ce4dc04/bench/search/README.md#comparison-with-v032), the packed case reuses 256 adjacent rows. A scattered scan visits 64 MiB of individually allocated rows in random order. FP16 took 53.3 ns per vector when packed and 306.6 ns when scattered; Q8 took 141.8 ns and 273.8 ns respectively. These aren't timings for the full search pipeline. They show why I'd measure both cache locality and arithmetic cost before choosing a format.
+It also depends on how the vectors are arranged in memory. In a separate experiment with 768-dimensional vectors scattered throughout memory, Q8 was a little faster than FP16 (274ns versus 307ns per vector). When memory access becomes the expensive part, having fewer bytes to load can help.
+
+These are two different workloads. The first times a full search including selecting the ten results; the second times just scoring the vectors. Both use an AMD EPYC 9V74 with AVX-512, Go 1.27.5, one logical CPU. The [retrieval benchmark](https://github.com/kelindar/floats/blob/71a5090677c0431f4b3ff2bcf0449bc54ce4dc04/bench/accuracy/README.md#retrieval-timing) and [cosine benchmark](https://github.com/kelindar/floats/blob/71a5090677c0431f4b3ff2bcf0449bc54ce4dc04/bench/search/README.md#comparison-with-v032) have the full measurements and reproduction instructions.
 
 ## Which one would I use?
 
