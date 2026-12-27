@@ -67,13 +67,9 @@ saleR.And(stockR) // roaring
 fmt.Println(sale.Count(), saleR.Count()) // 2 2
 ```
 
-Both include exactly two IDs, 9 and 130. 
+Both contain the same two IDs, 9 and 130. The [full example](example.go) builds both sets. Note that `And` modifies the first set.
 
-The [complete example](example.go) builds both sets.
-
-Both AND operations mutate the first set, so keep a separate copy if you need the original index afterwards.
-
-The result is identical, of course, but the operations are somewhat different behind the scenes. For two dense bitmaps, we work through the words they have in common. In roaring, we first find matching containers. Two sparse arrays can be intersected by merging their sorted values, and two bitmap containers can use a bitwise AND. We don't even have to touch the ID ranges that aren't present in either set.
+The way they calculate that intersection is rather different. For two dense bitmaps, we work through the words they have in common. In roaring, we first find matching containers. Two sparse arrays can be intersected by merging their sorted values, and two bitmap containers can use a bitwise AND. We don't even have to touch the ID ranges that aren't present in either set.
 
 There's some extra bookkeeping involved, so I wouldn't automatically use roaring if all I need is a bitmap for a relatively small, compact range of row indices.
 
