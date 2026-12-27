@@ -134,26 +134,8 @@ Here's the [benchmark code](bench_test.go) and [raw results](benchmark-results.t
 go mod init example/bitmap-bench
 go get github.com/kelindar/bitmap@v1.7.0 \
   github.com/kelindar/roaring@v0.1.4
-GOMAXPROCS=1 go test -run '^
-
-For indexing a slice or a columnar table, I tend to think in terms of row offsets. They normally cover a fairly tight range, and intersecting those indexes is just a sequence of bitwise operations on contiguous memory.
-
-For storing IDs across a large address space, roaring is quite handy. And it isn't restricted to sparse sets. What matters is how the numbers are distributed inside each container. A cluster of consecutive IDs looks very different from thousands of numbers distributed at random.
-
-The interesting thing is that the cardinality alone isn't really enough to choose a data structure. A set of 10,000 numbers might be dense, sparse or mostly consecutive, depending on the numbers themselves. I'd look at the shape of the IDs before reaching for a benchmark.
-
-If you need a mature implementation that's interoperable with other roaring libraries, I'd start with the [original Go roaring implementation](https://github.com/RoaringBitmap/roaring). For the internals discussed here, have a look at the [dense bitmap source](https://github.com/kelindar/bitmap/blob/39648b77f1e0edf4bd5a5ae8c9da392df2f8c650/bitmap.go) and the [roaring containers](https://github.com/kelindar/roaring/blob/27f3cfd6612a22f37017efd2c119df73e520c60f/container.go).
- \
-  -bench '^BenchmarkIntersection
-
-For indexing a slice or a columnar table, I tend to think in terms of row offsets. They normally cover a fairly tight range, and intersecting those indexes is just a sequence of bitwise operations on contiguous memory.
-
-For storing IDs across a large address space, roaring is quite handy. And it isn't restricted to sparse sets. What matters is how the numbers are distributed inside each container. A cluster of consecutive IDs looks very different from thousands of numbers distributed at random.
-
-The interesting thing is that the cardinality alone isn't really enough to choose a data structure. A set of 10,000 numbers might be dense, sparse or mostly consecutive, depending on the numbers themselves. I'd look at the shape of the IDs before reaching for a benchmark.
-
-If you need a mature implementation that's interoperable with other roaring libraries, I'd start with the [original Go roaring implementation](https://github.com/RoaringBitmap/roaring). For the internals discussed here, have a look at the [dense bitmap source](https://github.com/kelindar/bitmap/blob/39648b77f1e0edf4bd5a5ae8c9da392df2f8c650/bitmap.go) and the [roaring containers](https://github.com/kelindar/roaring/blob/27f3cfd6612a22f37017efd2c119df73e520c60f/container.go).
- -benchmem \
+GOMAXPROCS=1 go test -run '^$' \
+  -bench '^BenchmarkIntersection$' -benchmem \
   -benchtime=500ms -count=3 -v
 ```
 
