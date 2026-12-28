@@ -1,0 +1,77 @@
+Reproduce the bitmap predicate example
+
+Source: github.com/kelindar/bitmap revision 39648b77f1e0edf4bd5a5ae8c9da392df2f8c650.
+Minimum Go 1.27.0.
+
+In a fresh temporary directory containing example.go:
+
+  go mod init example/catalogue
+  go get github.com/kelindar/bitmap@39648b77f1e0edf4bd5a5ae8c9da392df2f8c650
+  go run .
+
+Verified output on Go 1.27.5, Linux amd64 (assertions check every row, counts and index preservation):
+
+20 products: wireless=8 solar=6 union=10 stocked=7 matches=6
+matching rows: [1 2 5 6 10 15]
+one bitmap=8 bytes, four indexes=32 bytes, including scratch=40 bytes
+1000000 products: wireless=400000 solar=300000 union=500000 stocked=350000 matches=300000
+one bitmap=125000 bytes, four indexes=500000 bytes, including scratch=625000 bytes
+
+The fixture sets wireless for i % 5 < 2, solar for i % 10 < 3, in-stock for
+i % 4 != 0, discontinued for i % 20 == 11. These Boolean values repeat every
+20 positions, so the million-row cardinalities are 50,000 times the 20-row
+cardinalities. The allocation figures are len(bitmap) * sizeof(uint64);
+they exclude slice headers, backing allocations outside these logical lengths,
+row storage, and process memory. There are 15,625 words in each million-bit
+bitmap. The data is artificial; the microbenchmark below measures this fixture only.
+
+Source:
+https://github.com/kelindar/bitmap/blob/39648b77f1e0edf4bd5a5ae8c9da392df2f8c650/bitmap.go
+https://github.com/kelindar/bitmap/blob/39648b77f1e0edf4bd5a5ae8c9da392df2f8c650/bitmap_amd64.go
+https://github.com/kelindar/bitmap/blob/39648b77f1e0edf4bd5a5ae8c9da392df2f8c650/bitmap_arm64.go
+https://github.com/kelindar/bitmap/blob/39648b77f1e0edf4bd5a5ae8c9da392df2f8c650/bitmap_generic.go
+https://github.com/kelindar/bitmap/blob/39648b77f1e0edf4bd5a5ae8c9da392df2f8c650/codec.go
+https://github.com/kelindar/bitmap/blob/39648b77f1e0edf4bd5a5ae8c9da392df2f8c650/range.go
+
+Cardinality and size arithmetic independently verified; the complete Go example also passed on Go 1.27.5, Linux amd64.
+
+Count-only microbenchmark
+
+Save benchmark_test.go alongside example.go in the same Go module and run:
+
+  GOMAXPROCS=1 CGO_ENABLED=0 go test -run '^
+
+Both paths evaluate the same fixture and check that each counted result is 300,000.
+The timed scan walks the prebuilt []product of Boolean attributes. The timed
+bitmap query clones the wireless index (including scratch allocation), then
+performs OR, AND, AND NOT and Count. Fixture and index construction happen
+before b.Loop begins. Results do not include the cost of maintaining the
+indexes, fetching more product fields, or returning matching rows. Timing
+results depend on the machine and fixture.
+ -bench '^BenchmarkCountBy' -benchmem -benchtime=500ms -count=3
+
+Both paths evaluate the same fixture and check that each counted result is 300,000.
+The timed scan walks the prebuilt []product of Boolean attributes. The timed
+bitmap query clones the wireless index (including scratch allocation), then
+performs OR, AND, AND NOT and Count. Fixture and index construction happen
+before b.Loop begins. Results do not include the cost of maintaining the
+indexes, fetching more product fields, or returning matching rows. Timing
+results depend on the machine and fixture; no timings are claimed here.
+
+Measured on Linux amd64, AMD EPYC 7763, Go 1.27.5,
+GOMAXPROCS=1, CGO_ENABLED=0. Three 500 ms runs over the same artificial
+million-row repeated fixture. Every iteration checked the count; PASS.
+
+Method                  Run    ns/op      B/op    allocs/op
+BenchmarkCountByScan     1   2151388         0            0
+BenchmarkCountByScan     2   1847345         0            0
+BenchmarkCountByScan     3   1767263         0            0
+BenchmarkCountByBitmap   1     44288    131072            1
+BenchmarkCountByBitmap   2     35095    131072            1
+BenchmarkCountByBitmap   3     45520    131072            1
+
+Median scan 1,847,345 ns/op (1.85 ms); bitmap 44,288 ns/op (44.3 us).
+Median time ratio 1,847,345 / 44,288 = 41.71 (about 42x).
+Logical scratch word payload 125,000 bytes; measured allocation 131,072 bytes
+(128 KiB). Results are count-only over repeatedly accessed, prebuilt, synthetic
+data; do not generalize this ratio to other workloads.
