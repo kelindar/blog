@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 275" role="img" aria-labelledby="t d">
+<title id="t">A 100-bucket timer ring</title><desc id="d">Buckets 0, 1, 2, 3, 4, 5, 6, and through 99 wrap back to 0. Tick 5 and tick 105 both point to bucket 5.</desc>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#8295aa"/></marker></defs>
+<rect width="780" height="275" rx="12" fill="#f7f8fa"/>
+<g font-family="system-ui,sans-serif" fill="#263444">
+<text x="390" y="27" text-anchor="middle" font-size="19" font-weight="700">One second in 100 buckets</text>
+<text x="390" y="50" text-anchor="middle" font-size="13" fill="#526170">10 ms per tick · bucket = tick mod 100</text>
+<g fill="#fff" stroke="#aab7c4"><rect x="35" y="90" width="68" height="53" rx="5"/><rect x="111" y="90" width="68" height="53" rx="5"/><rect x="187" y="90" width="68" height="53" rx="5"/><rect x="263" y="90" width="68" height="53" rx="5"/><rect x="339" y="90" width="68" height="53" rx="5"/><rect x="491" y="90" width="68" height="53" rx="5"/><rect x="567" y="90" width="68" height="53" rx="5" stroke-dasharray="4 3"/><rect x="643" y="90" width="102" height="53" rx="5"/></g>
+<rect x="415" y="90" width="68" height="53" rx="5" fill="#e3f3f1" stroke="#87bdb9"/>
+<g font-size="16" font-weight="600" text-anchor="middle"><text x="69" y="121">0</text><text x="145" y="121">1</text><text x="221" y="121">2</text><text x="297" y="121">3</text><text x="373" y="121">4</text><text x="449" y="121" fill="#075f63">5</text><text x="525" y="121">6</text><text x="601" y="121">···</text><text x="694" y="121">99</text></g>
+<path d="M694 90V71H69V86" fill="none" stroke="#8295aa" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="263" y="184" width="177" height="65" rx="6" fill="#e8eef7" stroke="#9db0c7"/>
+<rect x="461" y="184" width="177" height="65" rx="6" fill="#e8eef7" stroke="#9db0c7"/>
+<g text-anchor="middle"><text x="352" y="205" font-size="12" fill="#526170">Task A</text><text x="352" y="228" font-size="15" font-weight="600">50 ms · tick 5</text><text x="550" y="205" font-size="12" fill="#526170">Task B</text><text x="550" y="228" font-size="15" font-weight="600">1050 ms · tick 105</text></g>
+<path d="M352 184L439 147M550 184L459 147" fill="none" stroke="#8295aa" stroke-width="1.6" marker-end="url(#a)"/>
+</g></svg>

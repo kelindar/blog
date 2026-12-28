@@ -1,0 +1,37 @@
+Public source pin: kelindar/timeline b5a3a30f15b7cc18930118e4756518e3cc1fe425.
+Module declares Go 1.24. Use a scratch directory containing example.go:
+
+go mod init example
+go get github.com/kelindar/timeline@b5a3a30f15b7cc18930118e4756518e3cc1fe425
+go run .
+
+Verified output (Go 1.27.5, Linux amd64):
+same bucket, actual times (ms): [50 1050 2050]
+evenly distributed: 100 ticks, 100 tasks each, 10000 total
+
+The example asserts callback times and counts through 206 manually driven
+ticks for the first scenario, then 100 ticks for the second. 55 ms rounds
+down to 50 ms (positive times). No wall-clock sleeps are used. There is
+only one Tick caller and no Start clock. The example passed against the pinned source on Go 1.27.5, Linux amd64,
+with both output lines and all assertions matching.
+
+The inspection counts in the article are deterministic calculations from
+the implementation, not instrumentation or performance measurements:
+for 10,000 jobs evenly distributed in the first 100 ticks, the first
+bucket has 100 jobs rather than 10,000 (full pending list). All tasks are
+one-shot and executed once on their visit. Three tasks in the same bucket
+one rotation apart require 3+2+1 = 6 loop iterations across three visits.
+The manual clock example verifies execution timing and counts, not loop
+iteration counts.
+
+Source: https://github.com/kelindar/timeline/blob/b5a3a30f15b7cc18930118e4756518e3cc1fe425/timeline.go
+See resolution, numBuckets, schedule, bucketOf, Tick (collect, compact,
+execute), tickOf, Seek and Start. Callback time is the logical tick time,
+not measured wall time. Tick calls must be serialized because pending is
+shared. Seek is used only to initialize an empty scheduler here; jumping
+the clock with pending work can miss intended visits. Start does not
+guarantee wall-clock precision or catch up based on the current wall
+clock after slow callbacks. Durations and past times have other limits;
+do not use this as a durable, exact-deadline or long-term scheduler.
+Tests: https://github.com/kelindar/timeline/blob/b5a3a30f15b7cc18930118e4756518e3cc1fe425/timeline_test.go
+See TestRunAt, TestFutureTasksRetained, TestTickOf, TestElapsed.
