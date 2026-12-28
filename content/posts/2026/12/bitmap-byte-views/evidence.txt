@@ -1,0 +1,18 @@
+Reproduction
+------------
+Go 1.27.5 linux/amd64, github.com/kelindar/bitmap v1.7.0
+(source commit 39648b77f1e0edf4bd5a5ae8c9da392df2f8c650).
+Tested offline against a local checkout of that exact commit.
+
+Download example.go into an empty directory and run:
+    go mod init example.com/bitmap-bytes
+    go get github.com/kelindar/bitmap@v1.7.0
+    go run example.go
+
+Output (assertions passed):
+raw bytes=16, view sees bit 3=true, snapshot sees bit 3=false
+framed records=20+20, stream bytes=40
+decoded counts=3, 2; remaining bytes=0
+
+A million possible IDs fit in 15,625 uint64 words = 125,000 bytes.
+This is a calculation of data length, not measured heap allocation.

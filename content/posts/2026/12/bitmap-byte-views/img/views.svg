@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-labelledby="title desc">
+<title id="title">Shared bitmap memory and an independent snapshot</title><desc id="desc">The bitmap and byte view point to a single backing array of two words. Copying creates a separate two-word snapshot.</desc>
+<rect width="760" height="320" rx="12" fill="#f3f6f8"/>
+<g font-family="Arial,sans-serif" fill="#173149" text-anchor="middle">
+<text x="380" y="33" font-size="22" font-weight="700">A byte view is not a copy</text>
+<rect x="28" y="57" width="204" height="65" rx="8" fill="#fff" stroke="#9eb0bd"/><rect x="278" y="57" width="204" height="65" rx="8" fill="#fff" stroke="#9eb0bd"/><rect x="528" y="57" width="204" height="65" rx="8" fill="#fff" stroke="#9eb0bd"/>
+<g font-size="19" font-weight="700"><text x="130" y="82">bits</text><text x="380" y="82">raw / view</text><text x="630" y="82">snapshot</text></g>
+<g font-size="14" fill="#536b7d"><text x="130" y="105">original bitmap</text><text x="380" y="105">borrowed memory</text><text x="630" y="105">cloned bytes</text></g>
+<path d="M130 122 V148 H200 V181 M380 122 V148 H312 V181" fill="none" stroke="#248178" stroke-width="2.5"/><path d="M630 122 V181" fill="none" stroke="#7890a2" stroke-width="2.5"/>
+<rect x="78" y="181" width="178" height="55" rx="7" fill="#cee9e6" stroke="#248178"/><rect x="256" y="181" width="178" height="55" rx="7" fill="#cee9e6" stroke="#248178"/><rect x="508" y="181" width="112" height="55" rx="7" fill="#e5eaf1" stroke="#91a5b7"/><rect x="620" y="181" width="112" height="55" rx="7" fill="#e5eaf1" stroke="#91a5b7"/>
+<g font-size="16" font-weight="700"><text x="167" y="205">word 0</text><text x="345" y="205">word 1</text><text x="564" y="205">word 0</text><text x="676" y="205">word 1</text></g>
+<g font-size="14" fill="#536b7d"><text x="167" y="224">8 bytes</text><text x="345" y="224">8 bytes</text><text x="564" y="224">8 bytes</text><text x="676" y="224">8 bytes</text></g>
+<text x="256" y="264" font-size="17" font-weight="700">16 bytes shared</text><text x="620" y="264" font-size="17" font-weight="700">16 bytes independent</text>
+<text x="256" y="286" font-size="14" fill="#536b7d">Setting bit 3 changes both views.</text><text x="620" y="286" font-size="14" fill="#536b7d">Bit 3 stays unset.</text>
+</g></svg>
