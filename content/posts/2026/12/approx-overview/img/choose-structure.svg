@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 295" role="img" aria-labelledby="title">
+  <title id="title">Choose the approximate structure based on the question</title>
+  <rect width="760" height="295" rx="14" fill="#f0f3f6"/>
+  <g font-family="Arial,sans-serif" fill="#263445">
+    <text x="380" y="35" font-size="21" font-weight="bold" text-anchor="middle">Three questions about the same stream</text>
+    <g font-size="15" font-weight="bold"><text x="35" y="75" fill="#546577">QUESTION</text><text x="310" y="75" fill="#546577">STRUCTURE</text><text x="525" y="75" fill="#546577">RETAINED STATE</text></g>
+    <g fill="#fff" stroke="#bac6d5"><rect x="25" y="90" width="710" height="49" rx="6"/><rect x="25" y="149" width="710" height="49" rx="6"/><rect x="25" y="208" width="710" height="49" rx="6"/></g>
+    <g fill="#e0efea"><rect x="293" y="91" width="208" height="47" rx="6"/><rect x="293" y="150" width="208" height="47" rx="6"/><rect x="293" y="209" width="208" height="47" rx="6"/></g>
+    <g font-size="16" font-weight="bold"><text x="35" y="120">How many events?</text><text x="35" y="179">How often does X occur?</text><text x="35" y="238">Which X are most frequent?</text></g>
+    <g fill="#176557" font-size="16" font-weight="bold"><text x="307" y="120">Count8 / Count16</text><text x="307" y="179">CountMin</text><text x="307" y="238">TopK</text></g>
+    <g font-size="15"><text x="525" y="120">1 or 2 bytes per counter</text><text x="525" y="179">A fixed table of counters</text><text x="525" y="229">Sketch + up to K</text><text x="525" y="247">candidate values</text></g>
+    <text x="380" y="280" text-anchor="middle" fill="#546577" font-size="15">None is a substitute for an exact log.</text>
+  </g>
+</svg>

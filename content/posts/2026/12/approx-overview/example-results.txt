@@ -1,0 +1,38 @@
+Verified with Go 1.27.5 on Linux/amd64 using exact public source tag
+github.com/kelindar/approx v0.3.0 (667224bf7a07b62af55e43be95d8b21bcc976e3c,
+also current main). The initial Go module proxy download timed out, so
+the actual runs use a local replacement pointing to that exact checkout.
+Dependencies were resolved and the example compiled successfully.
+
+Reproduce in an empty directory with example.go:
+
+    go mod init example
+    go get github.com/kelindar/approx@v0.3.0
+    go run .
+
+The RNG uses runtime randomness, so output will differ across runs.
+Each run feeds the same 10,000 distinct item paths, 5,000 /search and
+1,500 /checkout events into a Count16, CountMin and TopK(2); an exact
+map tracks every path to compare outputs.
+
+The default sketch has 4*1024 logical Count16 values. At 2 bytes each,
+this is 8192 bytes of counter payload, not total memory consumption.
+The exact map has 10002 entries; 10002*8 = 80016 hypothetical bytes
+for 64-bit count values alone, excluding all key and map overhead.
+
+Raw observed output from five independent program runs:
+exact events=16500 distinct=10002 total estimate=16187 counter bytes=2
+/search exact=5000 estimate=5008; /checkout exact=1500 estimate=1509
+top: /checkout=1499 /search=5031
+exact events=16500 distinct=10002 total estimate=16545 counter bytes=2
+/search exact=5000 estimate=5064; /checkout exact=1500 estimate=1503
+top: /checkout=1514 /search=5012
+exact events=16500 distinct=10002 total estimate=16616 counter bytes=2
+/search exact=5000 estimate=5041; /checkout exact=1500 estimate=1505
+top: /checkout=1523 /search=4939
+exact events=16500 distinct=10002 total estimate=16442 counter bytes=2
+/search exact=5000 estimate=4980; /checkout exact=1500 estimate=1492
+top: /checkout=1512 /search=5025
+exact events=16500 distinct=10002 total estimate=16396 counter bytes=2
+/search exact=5000 estimate=5025; /checkout exact=1500 estimate=1530
+top: /checkout=1496 /search=5084
