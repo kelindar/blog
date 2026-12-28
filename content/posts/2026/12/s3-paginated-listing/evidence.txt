@@ -1,0 +1,27 @@
+Reproduction
+------------
+Go 1.27.5 linux/amd64, github.com/kelindar/s3 v0.4.5
+(source commit ff444c3a068b26008fa34122afca0405630d3b8f).
+Tested offline against a local checkout of that exact commit.
+
+Download example.go into an empty directory and run:
+    go mod init example.com/s3-pages
+    go get github.com/kelindar/s3@v0.4.5
+    go run example.go
+
+Output (assertions passed):
+entries=10 HTTP requests=1
+  LIST page=1 continuation=false
+entries=2500 HTTP requests=3
+  LIST page=1 continuation=false
+  LIST page=2 continuation=true
+  LIST page=3 continuation=true
+entries=2500 HTTP requests=3
+  LIST page=1 continuation=false
+  LIST page=2 continuation=true
+  LIST page=3 continuation=true
+
+Calls in order: early-stop List, full List, ReadDir.
+Mock default page size is 1000; all keys are direct children of reports/.
+Fixture setup uses mock.PutObject directly and is not included in the request count.
+No cloud traffic, timing or cost measurements.
