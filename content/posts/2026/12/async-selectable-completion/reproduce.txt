@@ -1,0 +1,17 @@
+Source: github.com/kelindar/async v1.6.0
+Exact revision: 30daab84e442de73b3c0450f40660a10ccde6475
+Go 1.27.5, linux/amd64 (the go.mod minimum is Go 1.24).
+
+From this directory:
+    go build -buildvcs=false -o /tmp/async-done-example .
+    for mode in bridge native cancel; do
+        for run in $(seq 1 10); do /tmp/async-done-example "$mode"; done
+    done
+
+Each process runs exactly one variant, so one variant's observers cannot influence the next one. The adapter's ready signal confirms that all 1,000 observer goroutines were launched before taking the count. All tasks remain unstarted and their completion channels must remain open until the experiment cancels them. We also verify all native channels are reused, then drain them. These are process goroutine deltas, not heap measurements or benchmarks of task execution.
+
+Race check:
+    go build -buildvcs=false -race -o /tmp/async-done-race .
+    for mode in bridge native cancel; do /tmp/async-done-race "$mode"; done
+
+See output.txt for the ten separate runs and one race-instrumented run per variant.

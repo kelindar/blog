@@ -1,0 +1,77 @@
+Go go1.27.5, linux/amd64
+Wait adapter: extra goroutines=1000, tasks=1000
+Go go1.27.5, linux/amd64
+Wait adapter: extra goroutines=1000, tasks=1000
+Go go1.27.5, linux/amd64
+Wait adapter: extra goroutines=1000, tasks=1000
+Go go1.27.5, linux/amd64
+Wait adapter: extra goroutines=1000, tasks=1000
+Go go1.27.5, linux/amd64
+Wait adapter: extra goroutines=1000, tasks=1000
+Go go1.27.5, linux/amd64
+Wait adapter: extra goroutines=1000, tasks=1000
+Go go1.27.5, linux/amd64
+Wait adapter: extra goroutines=1000, tasks=1000
+Go go1.27.5, linux/amd64
+Wait adapter: extra goroutines=1000, tasks=1000
+Go go1.27.5, linux/amd64
+Wait adapter: extra goroutines=1000, tasks=1000
+Go go1.27.5, linux/amd64
+Wait adapter: extra goroutines=1000, tasks=1000
+Go go1.27.5, linux/amd64
+Wait adapter: extra goroutines=1000, tasks=1000
+Go go1.27.5, linux/amd64
+async.Done: extra goroutines=0, reused channels=1000/1000
+Go go1.27.5, linux/amd64
+async.Done: extra goroutines=0, reused channels=1000/1000
+Go go1.27.5, linux/amd64
+async.Done: extra goroutines=0, reused channels=1000/1000
+Go go1.27.5, linux/amd64
+async.Done: extra goroutines=0, reused channels=1000/1000
+Go go1.27.5, linux/amd64
+async.Done: extra goroutines=0, reused channels=1000/1000
+Go go1.27.5, linux/amd64
+async.Done: extra goroutines=0, reused channels=1000/1000
+Go go1.27.5, linux/amd64
+async.Done: extra goroutines=0, reused channels=1000/1000
+Go go1.27.5, linux/amd64
+async.Done: extra goroutines=0, reused channels=1000/1000
+Go go1.27.5, linux/amd64
+async.Done: extra goroutines=0, reused channels=1000/1000
+Go go1.27.5, linux/amd64
+async.Done: extra goroutines=0, reused channels=1000/1000
+Go go1.27.5, linux/amd64
+async.Done: extra goroutines=0, reused channels=1000/1000
+Go go1.27.5, linux/amd64
+Cancel while running: state cancelled=true, Done still open=true, context cancelled=false
+After body returns: Done closed=true, result=0, err=context canceled
+Go go1.27.5, linux/amd64
+Cancel while running: state cancelled=true, Done still open=true, context cancelled=false
+After body returns: Done closed=true, result=0, err=context canceled
+Go go1.27.5, linux/amd64
+Cancel while running: state cancelled=true, Done still open=true, context cancelled=false
+After body returns: Done closed=true, result=0, err=context canceled
+Go go1.27.5, linux/amd64
+Cancel while running: state cancelled=true, Done still open=true, context cancelled=false
+After body returns: Done closed=true, result=0, err=context canceled
+Go go1.27.5, linux/amd64
+Cancel while running: state cancelled=true, Done still open=true, context cancelled=false
+After body returns: Done closed=true, result=0, err=context canceled
+Go go1.27.5, linux/amd64
+Cancel while running: state cancelled=true, Done still open=true, context cancelled=false
+After body returns: Done closed=true, result=0, err=context canceled
+Go go1.27.5, linux/amd64
+Cancel while running: state cancelled=true, Done still open=true, context cancelled=false
+After body returns: Done closed=true, result=0, err=context canceled
+Go go1.27.5, linux/amd64
+Cancel while running: state cancelled=true, Done still open=true, context cancelled=false
+After body returns: Done closed=true, result=0, err=context canceled
+Go go1.27.5, linux/amd64
+Cancel while running: state cancelled=true, Done still open=true, context cancelled=false
+After body returns: Done closed=true, result=0, err=context canceled
+Go go1.27.5, linux/amd64
+Cancel while running: state cancelled=true, Done still open=true, context cancelled=false
+After body returns: Done closed=true, result=0, err=context canceled
+Go go1.27.5, linux/amd64
+Cancel while running: state cancelled=true, Done still open=true, context cancelled=false
+After body returns: Done closed=true, result=0, err=context canceled

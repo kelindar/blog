@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="348" viewBox="0 0 780 348" role="img" aria-labelledby="title desc">
+  <title id="title">Two ways to observe completion</title>
+  <desc id="desc">A Wait adapter requires an extra goroutine for every task. Async Done registers a channel with each task and the task closes it itself.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#527083"/></marker>
+  </defs>
+  <rect width="780" height="348" rx="12" fill="#f4f7f9"/>
+  <g font-family="system-ui, sans-serif" fill="#253341">
+    <text x="390" y="34" text-anchor="middle" font-size="20" font-weight="700">Two ways to observe completion</text>
+    <rect x="24" y="57" width="352" height="225" rx="8" fill="#fff" stroke="#b5c4ce"/>
+    <rect x="404" y="57" width="352" height="225" rx="8" fill="#fff" stroke="#94b9b5"/>
+    <text x="200" y="86" text-anchor="middle" font-size="18" font-weight="600">Wait adapter</text>
+    <text x="580" y="86" text-anchor="middle" font-size="18" font-weight="600">async.Done</text>
+
+    <text x="91" y="112" text-anchor="middle" font-size="13" fill="#596671">Task</text>
+    <text x="202" y="112" text-anchor="middle" font-size="13" fill="#596671">Extra goroutine</text>
+    <text x="315" y="112" text-anchor="middle" font-size="13" fill="#596671">Channel</text>
+    <text x="486" y="112" text-anchor="middle" font-size="13" fill="#596671">Task</text>
+    <text x="679" y="112" text-anchor="middle" font-size="13" fill="#596671">Channel</text>
+
+    <g font-size="14" text-anchor="middle">
+      <g fill="#e8eef7" stroke="#9bb1c4"><rect x="50" y="128" width="82" height="34" rx="5"/><rect x="50" y="177" width="82" height="34" rx="5"/><rect x="50" y="226" width="82" height="34" rx="5"/></g>
+      <g fill="#f6e9d8" stroke="#d1b18a"><rect x="157" y="128" width="92" height="34" rx="5"/><rect x="157" y="177" width="92" height="34" rx="5"/><rect x="157" y="226" width="92" height="34" rx="5"/></g>
+      <g fill="#e1f1ee" stroke="#83b4ad"><rect x="288" y="128" width="54" height="34" rx="5"/><rect x="288" y="177" width="54" height="34" rx="5"/><rect x="288" y="226" width="54" height="34" rx="5"/></g>
+      <text x="91" y="150">A</text><text x="91" y="199">B</text><text x="91" y="248">C</text>
+      <text x="203" y="150">Wait()</text><text x="203" y="199">Wait()</text><text x="203" y="248">Wait()</text>
+      <text x="315" y="150">ch A</text><text x="315" y="199">ch B</text><text x="315" y="248">ch C</text>
+      <g fill="#e8eef7" stroke="#9bb1c4"><rect x="444" y="128" width="84" height="34" rx="5"/><rect x="444" y="177" width="84" height="34" rx="5"/><rect x="444" y="226" width="84" height="34" rx="5"/></g>
+      <g fill="#e1f1ee" stroke="#83b4ad"><rect x="652" y="128" width="54" height="34" rx="5"/><rect x="652" y="177" width="54" height="34" rx="5"/><rect x="652" y="226" width="54" height="34" rx="5"/></g>
+      <text x="486" y="150">A</text><text x="486" y="199">B</text><text x="486" y="248">C</text>
+      <text x="679" y="150">ch A</text><text x="679" y="199">ch B</text><text x="679" y="248">ch C</text>
+    </g>
+    <g stroke="#527083" stroke-width="1.7" fill="none" marker-end="url(#arrow)">
+      <path d="M132 145H153"/><path d="M249 145H284"/><path d="M132 194H153"/><path d="M249 194H284"/><path d="M132 243H153"/><path d="M249 243H284"/>
+      <path d="M528 145H648"/><path d="M528 194H648"/><path d="M528 243H648"/>
+    </g>
+    <g font-size="16" font-weight="600" text-anchor="middle"><text x="200" y="312" fill="#815526">3 extra goroutines</text><text x="580" y="312" fill="#176c62">0 extra goroutines</text></g>
+  </g>
+</svg>
