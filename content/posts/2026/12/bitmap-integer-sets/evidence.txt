@@ -1,0 +1,20 @@
+Reproduction
+------------
+Go 1.27.5, linux/amd64. Tested with github.com/kelindar/bitmap v1.7.0
+(source commit 39648b77f1e0edf4bd5a5ae8c9da392df2f8c650).
+The test used a local checkout of that exact commit to avoid downloading the module again.
+
+Download example.go into an empty directory and run:
+    go mod init example.com/bitmap-overview
+    go get github.com/kelindar/bitmap@v1.7.0
+    go run example.go
+
+Output (assertions passed):
+unavailable=[2 5 7], count=3, seat 5 unavailable=true
+after cancellation: booked=false, unavailable=true
+10,000 possible IDs: 1256 bytes in words
+one set bit at 999,999: 125000 bytes in words
+
+The representation uses len(bitmap) * 8 bytes of uint64 words.
+128 possible IDs need 2 words = 16 bytes (calculation).
+These figures do not measure heap allocation, backing capacity or speed.
