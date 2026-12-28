@@ -1,0 +1,26 @@
+{{- if and .IsPage (eq .Section "posts") (not .Draft) (le .PublishDate now) (or .ExpiryDate.IsZero (gt .ExpiryDate now)) }}
+  {{- $current := . }}
+  {{- $libraries := site.Data.article_libraries | default dict }}
+  {{- with index $libraries .File.Path }}
+    {{- $library := . }}
+    {{- $posts := where site.RegularPages "Section" "posts" }}
+    {{- $posts = where $posts "Draft" false }}
+    {{- $posts = where $posts "PublishDate" "le" now }}
+    {{- $peers := slice }}
+    {{- range $posts.ByDate }}
+      {{- if and (ne .RelPermalink $current.RelPermalink) (or .ExpiryDate.IsZero (gt .ExpiryDate now)) (eq (index $libraries .File.Path) $library) }}
+        {{- $peers = $peers | append . }}
+      {{- end }}
+    {{- end }}
+    {{- with $peers }}
+<nav class="post-series" aria-labelledby="post-series-title">
+  <h2 id="post-series-title">More on kelindar/{{ $library }}</h2>
+  <ul>
+    {{- range . }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{- end }}
+  </ul>
+</nav>
+    {{- end }}
+  {{- end }}
+{{- end }}

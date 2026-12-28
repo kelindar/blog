@@ -1,0 +1,6 @@
+# Add a post's exact Hugo source path here when it is published.
+posts/2021/06/building-column/index.md: column
+posts/2021/09/benchmark-column/index.md: column
+posts/2021/09/columnar-kv/index.md: column
+posts/2024/10/search-lib/index.md: search
+posts/2026/12/s3-backed-tables/index.md: table
