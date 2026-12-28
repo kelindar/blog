@@ -1,0 +1,22 @@
+Noise overview fixture
+----------------------
+Library: github.com/kelindar/noise v0.1.2
+Release source: 57f5af2ebf9e794cd6239e6ef8e07a6bb7f73240
+Go 1.27.5 linux/amd64
+Seed: uint32(12345). Coordinates: float32(i)/8 for i=0..63, inclusive.
+Both white and simplex evaluated on identical positions. The script checks that
+same-seed repeat evaluations match exactly and changing the simplex seed changes
+some values. Mean adjacent absolute difference uses float64 subtraction of the
+returned float32 values, 63 pairs each. The plotted values come from samples.csv.
+No throughput measurement; the mean changes depend on coordinate spacing and
+the shape/amplitude of these particular samples.
+
+Reproduce in an empty directory with Go >=1.27 and example.go:
+  go mod init example.com/noise-overview
+  go get github.com/kelindar/noise@v0.1.2
+  go run example.go > samples.csv 2> output.txt
+Alternatively use the bundled go.mod and go.sum. The program self-checks the
+same seed and independent seed observations.
+Actual output:
+samples=64; adjacent pairs=63; same seed exact matches=64; changed-seed simplex differences=62
+mean absolute adjacent change: simplex=0.189377, white=0.803223
