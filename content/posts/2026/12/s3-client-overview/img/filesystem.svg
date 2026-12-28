@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-labelledby="title desc">
+<title id="title">One reader, several file sources</title><desc id="desc">A Go JSON loader takes fs.FS. Local folders, in-memory tests and S3 buckets can all implement it. Only the S3 case makes HTTP requests.</desc>
+<rect width="760" height="330" rx="12" fill="#f3f6f8"/>
+<g font-family="Arial, sans-serif" fill="#173149" text-anchor="middle">
+<text x="380" y="34" font-size="22" font-weight="700">The reader doesn't depend on S3</text>
+<rect x="236" y="52" width="288" height="56" rx="8" fill="#fff" stroke="#92a7b9"/>
+<text x="380" y="76" font-size="19" font-weight="700">loadTheme(src fs.FS)</text><text x="380" y="95" font-size="14" fill="#52697a">Read and decode settings.json</text>
+<path d="M380 108 V130 H135 V157 M380 130 V157 M380 130 H625 V157" fill="none" stroke="#7890a2" stroke-width="2"/>
+<rect x="31" y="157" width="208" height="66" rx="8" fill="#fff" stroke="#92a7b9"/>
+<rect x="276" y="157" width="208" height="66" rx="8" fill="#fff" stroke="#92a7b9"/>
+<rect x="521" y="157" width="208" height="66" rx="8" fill="#cee9e6" stroke="#248178"/>
+<g font-size="17" font-weight="700"><text x="135" y="183">Local folder</text><text x="380" y="183">In-memory test</text><text x="625" y="183">S3 bucket</text></g>
+<g font-size="14" fill="#52697a"><text x="135" y="205">os.DirFS</text><text x="380" y="205">fstest.MapFS</text><text x="625" y="205">s3.Bucket</text></g>
+<path d="M625 223 V257" stroke="#248178" stroke-width="2"/><path d="m619 251 6 7 6-7" fill="none" stroke="#248178" stroke-width="2"/>
+<rect x="521" y="258" width="208" height="48" rx="8" fill="white" stroke="#248178"/><text x="625" y="278" font-size="16" font-weight="700">HTTP GET</text><text x="625" y="296" font-size="13" fill="#52697a">Object storage service</text>
+<text x="257" y="276" font-size="15" fill="#52697a">No HTTP requests for these two inputs.</text>
+</g></svg>
