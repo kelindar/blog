@@ -1,0 +1,14 @@
+Source: github.com/kelindar/lua v1.6.0, commit 77ef202ca31df8682fbeb172cfb6fe46a343c018
+Go: 1.27.5 linux/amd64
+Download example.go, go.mod and go.sum into one directory.
+Run: go run .
+Output:
+member=false: 1200 cents
+member=true: 1000 cents
+member=false: 1200 cents
+unknown book: Go error returned to caller
+restricted libraries: io and os absent
+
+go test ./... : compiled successfully [no test files]; the example itself verifies its results and exits nonzero on mismatch.
+Expected values are integer cents, not timing or production benchmark results.
+The fixture is in-memory, with one VM; it makes no claim about security or throughput.
