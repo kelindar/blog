@@ -61,6 +61,10 @@ if ok {
 
 The boolean indicates whether the bitmap can find a free bit. The loop shown earlier is just to illustrate the cost of probing; a real loop over a uint32 needs to handle exhausting the range rather than wrapping around to zero.
 
+I also measured both ways of finding ID 65,536 with the bitmap already built. On an AMD EPYC 7763, the membership loop took between 1.6 and 2.5 milliseconds per lookup. `MinZero()` took between 34 and 476 nanoseconds. Neither method allocated memory in the benchmark.
+
+These are three short runs on a shared machine, and the timings varied quite a bit. If we tend to allocate the next free ID after thousands of occupied ones, though, the difference in the amount of work is clear.
+
 The [complete example and benchmark](example_test.go) check these cases, a small sparse array and a dense container with a missing value. See the [reproduction details](results.txt) for the exact code revision and test output.
 
 ## One other consideration
