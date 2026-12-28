@@ -11,7 +11,7 @@
     <text x="32" y="184" font-weight="bold">Serving goroutine</text>
     <rect x="32" y="200" width="320" height="72" rx="8" fill="#fff0d9" stroke="#a98a55"/>
     <text x="192" y="229" text-anchor="middle" font-weight="bold">Accept() still waiting</text><text x="192" y="251" text-anchor="middle" font-size="14">can't read the signal yet</text>
-    <path d="M128 140V190" stroke="#758ba8" stroke-width="2" stroke-dasharray="6 5"/><path d="M122 178L134 190M134 178L122 190" stroke="#b25649" stroke-width="2.5"/>
+    <path d="M210 140V190" stroke="#758ba8" stroke-width="2" stroke-dasharray="6 5"/><path d="M204 178L216 190M216 178L204 190" stroke="#b25649" stroke-width="2.5"/>
     <path d="M466 140V190" stroke="#498c77" stroke-width="3"/><path d="M459 181L466 190L473 181" fill="none" stroke="#498c77" stroke-width="3"/>
     <rect x="370" y="200" width="318" height="72" rx="8" fill="#dff3ed" stroke="#498c77"/>
     <text x="529" y="229" text-anchor="middle" font-weight="bold">Accept() returns an error</text><text x="529" y="251" text-anchor="middle" font-size="14">read closed signal; exit Serve</text>
