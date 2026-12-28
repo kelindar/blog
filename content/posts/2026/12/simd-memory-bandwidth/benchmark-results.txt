@@ -1,0 +1,25 @@
+SIMD reductions benchmark, clean rerun
+Source: https://github.com/kelindar/simd/tree/15bded05f2450aa595f2d3d8bb30424b6da3d7ad
+Go 1.27.5, Linux amd64, AMD EPYC 7763, AVX2 and FMA3 confirmed.
+
+From example/ (see reproduce.txt):
+  CGO_ENABLED=0 GOMAXPROCS=1 go test -run '^$' -bench '^BenchmarkSum$' -benchtime=500ms -count=3 -benchmem
+
+Raw ns/op:
+scalar/2048      934.9       938.6       1088
+simd/2048        123.8       112.8       119.8
+scalar/16777216  11826170    12409964    12103318
+simd/16777216    8240848     9074464     8699945
+
+All samples: 0 B/op, 0 allocs/op. PASS.
+Separate correctness test and Example: PASS.
+
+Median ns/op and effective input rates (decimal GB/s, input bytes/ns):
+scalar/2048      938.6       17.46
+simd/2048        119.8       136.76
+scalar/16777216  12103318    11.09
+simd/16777216    8699945     15.43
+
+Median speedups: 7.83x and 1.39x. Effective read throughput only, not
+hardware memory bandwidth. The cache level of the input was not measured.
+Input buffers reused across benchmark iterations, creation excluded.

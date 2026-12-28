@@ -1,0 +1,6 @@
+Source reviewed: https://github.com/kelindar/simd/tree/15bded05f2450aa595f2d3d8bb30424b6da3d7ad
+From example/ directory:
+  go get github.com/kelindar/simd@15bded05f2450aa595f2d3d8bb30424b6da3d7ad
+  CGO_ENABLED=0 go test -v ./...
+  CGO_ENABLED=0 GOMAXPROCS=1 go test -run '^$' -bench '^BenchmarkSum$' -benchtime=500ms -count=3 -benchmem
+On amd64, check that CPU supports AVX2 and FMA3. On other hardware dispatch may differ. The benchmark covers two repeated input scans (16 KiB and 128 MiB); it is not a hardware bandwidth test. Input creation is outside the timer. Verified TestSum and Example PASS. Benchmark PASS on Go 1.27.5 Linux amd64 AMD EPYC 7763 with AVX2 and FMA3, CGO_ENABLED=0, GOMAXPROCS=1. See benchmark-results.txt for raw timings.
