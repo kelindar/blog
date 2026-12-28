@@ -1,0 +1,36 @@
+.main .profile {
+    min-height: auto;
+    padding: var(--gap) 0;
+}
+
+.home-recent {
+    margin-top: var(--gap);
+}
+
+.home-recent ul {
+    list-style: none;
+}
+
+.home-recent li {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.home-recent li a {
+    display: block;
+}
+
+.home-recent a {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.home-recent time {
+    color: var(--secondary);
+    font-size: 0.8em;
+}
+
+.home-recent > p {
+    margin-top: 0.75rem;
+    font-size: 0.9em;
+}
