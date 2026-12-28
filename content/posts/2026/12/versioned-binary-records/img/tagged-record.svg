@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 302" role="img" aria-labelledby="title desc">
+<title id="title">Length-prefixed versions stay aligned</title><desc id="desc">A twelve byte version two record has tag 02, body length 09, a nine byte encoded note, and sequence 07. The old reader knows tag 2 is unknown and skips nine bytes, keeping sequence 7.</desc>
+<rect width="820" height="302" rx="12" fill="#f6f7f9"/>
+<g font-family="system-ui,sans-serif" fill="#243446">
+<text x="28" y="34" font-size="22" font-weight="700">Length-prefixed versions stay aligned</text>
+<text x="28" y="69" font-size="16" font-weight="600">Tagged V2 record (12 bytes)</text>
+<g font-family="monospace" text-anchor="middle" font-size="17">
+<rect x="28" y="82" width="56" height="44" rx="4" fill="#d9e8f8"/><text x="56" y="109">02</text>
+<rect x="88" y="82" width="56" height="44" rx="4" fill="#d9e8f8"/><text x="116" y="109">09</text>
+<rect x="148" y="82" width="536" height="44" rx="4" fill="#e3f3ee" stroke="#85b9a6" stroke-width="1.5"/><text x="416" y="109">02 68 69 05 77 6f 72 6c 64</text>
+<rect x="688" y="82" width="56" height="44" rx="4" fill="#d9e8f8"/><text x="716" y="109">07</text>
+</g>
+<g font-size="13" font-weight="600" text-anchor="middle">
+<text x="56" y="145">tag</text><text x="116" y="145">length</text><text x="416" y="145">note body (9 bytes)</text><text x="716" y="145">sequence</text>
+</g>
+<path d="M148 160V172H684V160" fill="none" stroke="#237b67" stroke-width="2"/>
+<text x="416" y="193" font-size="15" text-anchor="middle" font-weight="600" fill="#237b67">Unknown tag? Skip exactly 9 bytes.</text>
+<path d="M116 205V222H716V205" fill="none" stroke="#66829c" stroke-width="2"/>
+<path d="M710 214L716 204L722 214" fill="none" stroke="#66829c" stroke-width="2"/>
+<rect x="28" y="243" width="764" height="40" rx="5" fill="#fff" stroke="#a5bdcc"/>
+<text x="42" y="268" font-size="15" font-weight="600">Old reader: V1 pointer is nil, sequence is still 7.</text>
+</g></svg>
