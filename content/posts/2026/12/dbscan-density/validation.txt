@@ -1,0 +1,18 @@
+Source: github.com/kelindar/dbscan v0.0.1, commit fa898e8883cb2230b060561f5ac7b2bbe7811534.
+Verified module cache cluster.go byte-for-byte against the exact checkout.
+Toolchain: Go 1.27.5 linux/amd64.
+Download example.go, go.mod and go.sum to the same directory, then:
+  go run .
+  go test ./...
+Output from the unmodified fork:
+min=2 radius=1.50: groups=[A1,A2,A3,A4 | B1,B2,B3] unassigned=[C]
+min=2 radius=0.75: groups=[] unassigned=[A1,A2,A3,A4,B1,B2,B3,C]
+min=3 radius=1.50: groups=[A1,A2,A3,A4] unassigned=[B1,B2,B3,C]
+100 isolated points: 9900 distance calls, 0 groups
+200 isolated points: 39800 distance calls, 0 groups
+?   example.com/dbscan-density [no test files]
+
+The min=3 result is a known mismatch with canonical DBSCAN as explained in the
+article. The fixture intentionally asserts the actual old fork behaviour rather
+than pretending it implements canonical DBSCAN correctly. No source changes.
+Distance calls are counted for isolated points; no wall-clock benchmarking.

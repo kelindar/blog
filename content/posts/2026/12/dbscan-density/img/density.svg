@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="456" viewBox="0 0 720 456" role="img" aria-label="Eight spatial samples: four form group A, three form group B, and one is isolated">
+  <rect width="720" height="456" rx="12" fill="#f2f6f8"/>
+  <g fill="#203748" font-family="sans-serif">
+    <text x="360" y="34" text-anchor="middle" font-size="22" font-weight="bold">Radius 1.5, at least 2 points</text>
+    <rect x="73" y="59" width="576" height="320" rx="8" fill="#fff" stroke="#cbd5dd"/>
+    <path d="M106 79V354H616 M172 79V354 M238 79V354 M304 79V354 M370 79V354 M436 79V354 M502 79V354 M568 79V354 M106 288H616 M106 222H616 M106 156H616 M106 90H616" stroke="#d5dfe6" fill="none"/>
+    <rect x="90" y="272" width="100" height="100" rx="10" fill="#cfe7e4" stroke="#26746f" stroke-dasharray="4 4"/>
+    <rect x="486" y="272" width="100" height="100" rx="10" fill="#d7e5f4" stroke="#376795" stroke-dasharray="4 4"/>
+    <g fill="#26746f">
+      <circle cx="106" cy="354" r="7"/><circle cx="106" cy="288" r="7"/>
+      <circle cx="172" cy="354" r="7"/><circle cx="172" cy="288" r="7"/>
+    </g>
+    <g fill="#376795">
+      <circle cx="502" cy="354" r="7"/><circle cx="502" cy="288" r="7"/>
+      <circle cx="568" cy="354" r="7"/>
+    </g>
+    <circle cx="304" cy="90" r="7" fill="#a26335"/>
+    <g font-size="15" font-weight="bold" text-anchor="middle">
+      <text x="140" y="264" fill="#26746f">A: 4</text>
+      <text x="536" y="264" fill="#376795">B: 3</text>
+      <text x="304" y="76" fill="#a26335">C: 1</text>
+    </g>
+    <g font-size="14" fill="#42576c" text-anchor="middle">
+      <text x="106" y="399">0</text><text x="172" y="399">1</text><text x="238" y="399">2</text><text x="304" y="399">3</text>
+      <text x="370" y="399">4</text><text x="436" y="399">5</text><text x="502" y="399">6</text><text x="568" y="399">7</text>
+      <text x="62" y="358">0</text><text x="62" y="292">1</text><text x="62" y="226">2</text><text x="62" y="160">3</text><text x="62" y="94">4</text>
+      <text x="360" y="436" font-size="17">Two groups found. C remains unassigned.</text>
+    </g>
+  </g>
+</svg>
