@@ -1,0 +1,22 @@
+Verified on Linux/amd64 with Go 1.27.5, AMD EPYC 7763.
+Library: github.com/kelindar/event v1.5.2, release a21322c4ad486f377823561cc6d85574c5ca7d57.
+The broker implementation (event.go) is unchanged at current main 615f1cc28713af378fabdee81df9f055bc843265.
+
+Reproduce in an empty directory with example.go:
+
+    go mod init example
+    go get github.com/kelindar/event@v1.5.2
+    go run .
+
+Observed:
+
+Before release: published=1001 fast completed=1001 slow completed=0
+After release:  published=1001 fast completed=1001 slow completed=1001
+
+The main goroutine first waits until the slow subscriber enters the blocked
+handler for event 0. It then publishes events 1 through 1000 and waits for
+the fast subscriber to finish before releasing the slow subscriber. Both
+callbacks and the count assertions use atomics or channel synchronization.
+This is a deterministic coordination exercise, not a throughput benchmark.
+The 10,000/sec versus 8,000/sec scenario in the article is illustrative
+arithmetic, not a measured rate or a guarantee of exact queue length.
