@@ -1,0 +1,44 @@
+Reproduction: computed bitmap index maintenance
+================================================
+
+Source: https://github.com/kelindar/column
+Revision: 68d8e23333dd32b260ea65ca45a1a586bcade994
+Go 1.27.5 linux/amd64; GOMAXPROCS=2.
+All data is synthetic and held in process.
+
+Save example_test.go from the article, then:
+
+git clone https://github.com/kelindar/column
+cd column
+git checkout 68d8e23333dd32b260ea65ca45a1a586bcade994
+cp /path/to/example_test.go blog_index_test.go
+GOMAXPROCS=2 go test -v -run '^TestBlogComputedIndex$' .
+
+Actual output:
+
+=== RUN   TestBlogComputedIndex
+    blog_index_test.go:36: building index: 1024 predicate calls
+    blog_index_test.go:59: 100 queries: scan 102400 predicate calls, indexed 0 predicate calls, 100 matches each
+    blog_index_test.go:77: unrelated title edit + 2 price edits: 2 index predicate calls, count 100 -> 99 -> 100
+    blog_index_test.go:90: rolled-back price edit and deletion: 0 predicate calls, count 100 -> 100 -> 99
+--- PASS: TestBlogComputedIndex (0.01s)
+PASS
+ok  	github.com/kelindar/column	0.014s
+
+
+The experiment inserts 1,024 fully populated rows with integer prices
+from 0 to 1,023. It counts calls to the predicate price < 100 using
+atomic counters as test instrumentation, not an application behavior
+to rely on. It builds an index after insertion, runs 100 indexed and
+100 scanning filters, updates an unrelated column, changes two prices
+in opposite directions across the threshold, rolls back one edit, and
+deletes a matching row. Both indexed and scanning counts are checked.
+Atomic instrumentation is not used as a wall-time benchmark.
+
+The theoretical bitmap bit payload is 1,024 / 8 = 128 bytes for these
+positions; allocated capacity and collection overhead are not measured.
+
+Source references:
+https://github.com/kelindar/column/blob/68d8e23333dd32b260ea65ca45a1a586bcade994/collection.go#L247
+https://github.com/kelindar/column/blob/68d8e23333dd32b260ea65ca45a1a586bcade994/column_index.go#L69
+https://github.com/kelindar/column/blob/68d8e23333dd32b260ea65ca45a1a586bcade994/txn.go#L560
