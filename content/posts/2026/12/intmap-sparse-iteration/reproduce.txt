@@ -1,0 +1,35 @@
+Source: https://github.com/kelindar/intmap/tree/7e2acb98131f7814eb313796791ed601a79885bc
+Go 1.27.5, linux/amd64, GOMAXPROCS=1.
+Copy example.go and bench_test.go into an empty directory, then run:
+
+git clone https://github.com/kelindar/intmap.git ../intmap
+git -C ../intmap checkout 7e2acb98131f7814eb313796791ed601a79885bc
+go mod init intmap-example
+go mod edit -require github.com/kelindar/intmap@v0.0.0
+go mod edit -replace github.com/kelindar/intmap=../intmap
+cp ../intmap/go.sum .
+GOMAXPROCS=1 go run -mod=mod .
+GOMAXPROCS=1 go test -mod=mod -bench=. -benchmem -count=3 -benchtime=250ms
+
+Output:
+old: entries=512 slots=131072 array=1048576 bytes checksum=131328
+rebuilt: entries=512 slots=1024 array=8192 bytes checksum=131328
+goos: linux
+goarch: amd64
+pkg: intmap-example
+cpu: AMD EPYC 7763 64-Core Processor
+BenchmarkRangeEach/old              978    471585 ns/op    0 B/op    0 allocs/op
+BenchmarkRangeEach/old             1126    309315 ns/op    0 B/op    0 allocs/op
+BenchmarkRangeEach/old             1471    205741 ns/op    0 B/op    0 allocs/op
+BenchmarkRangeEach/rebuilt       158840      2698 ns/op    0 B/op    0 allocs/op
+BenchmarkRangeEach/rebuilt       150931      3006 ns/op    0 B/op    0 allocs/op
+BenchmarkRangeEach/rebuilt        54369      5463 ns/op    0 B/op    0 allocs/op
+PASS
+ok      intmap-example    2.330s
+
+The arrays are prepared outside benchmark measurement. Both retain keys
+1 through 512 with values equal to the keys, verified individually by
+example.go. The per-iteration time includes the callback and checksum.
+Array byte counts are capacity * 8; they exclude Go allocator metadata,
+map headers, and other memory. This is a repeated scan in a shared
+cloud environment, not an estimate of end-to-end application latency.

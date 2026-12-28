@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 324" role="img" aria-labelledby="title desc">
+  <title id="title">Same 512 live entries in differently sized arrays</title>
+  <desc id="desc">Old map retains 131072 slots after deletion, while the rebuilt map has 1024 slots. Both contain 512 live entries.</desc>
+  <rect width="720" height="324" rx="14" fill="#f4f6f8"/>
+  <g font-family="Arial, sans-serif" fill="#172934">
+    <text x="26" y="35" font-size="19" font-weight="bold">Two maps, the same 512 entries</text>
+    <text x="26" y="72" font-size="16" font-weight="bold">Kept after deletion</text>
+    <text x="694" y="72" text-anchor="end" font-size="15">131,072 slots · 1 MiB</text>
+    <rect x="26" y="85" width="668" height="43" rx="4" fill="#dce3e8" stroke="#a4b4c0"/>
+    <rect x="26" y="85" width="2.61" height="43" fill="#137e88"/>
+    <path d="M28 129 V151 H61" fill="none" stroke="#137e88" stroke-width="2"/>
+    <text x="68" y="157" font-size="14" fill="#13636c">512 occupied (0.39%)</text>
+    <text x="26" y="197" font-size="16" font-weight="bold">Rebuilt</text>
+    <text x="694" y="197" text-anchor="end" font-size="15">1,024 slots · 8 KiB</text>
+    <rect x="26" y="209" width="668" height="43" rx="4" fill="#dce3e8" stroke="#a4b4c0"/>
+    <path d="M30 209 H360 V252 H30 Q26 252 26 248 V213 Q26 209 30 209" fill="#137e88"/>
+    <text x="193" y="236" text-anchor="middle" fill="white" font-size="15" font-weight="bold">512 occupied (50%)</text>
+    <text x="527" y="236" text-anchor="middle" font-size="15">512 empty</text>
+    <text x="26" y="285" font-size="14">Each bar shows its own array, not actual relative sizes.</text>
+    <text x="26" y="305" font-size="14" fill="#465a69">Iteration checks every slot, even if only a few contain keys.</text>
+  </g>
+</svg>
