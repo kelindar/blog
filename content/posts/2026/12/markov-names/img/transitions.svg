@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330" role="img" aria-label="With two letters of context, both ma and ta lead to ar, which has three observations of a and one of i">
+  <rect width="720" height="330" rx="12" fill="#f2f6f8"/>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker></defs>
+  <g font-family="sans-serif" fill="#203748" text-anchor="middle">
+    <text x="360" y="33" font-weight="bold" font-size="22">What follows the last two letters?</text>
+    <text x="360" y="60" font-size="16">Training samples: mara, mara, mari, tara</text>
+    <g fill="#fff" stroke="#96a9b8">
+      <rect x="28" y="89" width="114" height="48" rx="8"/>
+      <rect x="28" y="207" width="114" height="48" rx="8"/>
+      <rect x="293" y="148" width="114" height="48" rx="8" fill="#cfe7e4" stroke="#26746f"/>
+      <rect x="578" y="89" width="114" height="48" rx="8" fill="#d7e5f4" stroke="#376795"/>
+      <rect x="578" y="207" width="114" height="48" rx="8" fill="#f3e3cc" stroke="#a26335"/>
+    </g>
+    <g font-size="20" font-weight="bold">
+      <text x="85" y="120">ma</text><text x="85" y="238">ta</text><text x="350" y="179">ar</text>
+      <text x="635" y="120">ra</text><text x="635" y="238">ri</text>
+    </g>
+    <g stroke="#64748b" stroke-width="2.2" fill="none" marker-end="url(#arrow)">
+      <path d="M142 113L293 172"/><path d="M142 231L293 172"/><path d="M407 172L578 113"/><path d="M407 172L578 231"/>
+    </g>
+    <g font-size="15" fill="#42576c">
+      <text x="218" y="112">+ r (all)</text><text x="218" y="246">+ r (all)</text>
+      <text x="482" y="112">+ a (3 of 4)</text><text x="488" y="246">+ i (1 of 4)</text>
+      <text x="85" y="82">Start 3/4</text><text x="85" y="200">Start 1/4</text>
+      <text x="635" y="154">stop</text><text x="635" y="274">stop</text>
+    </g>
+    <text x="360" y="309" font-size="17" fill="#203748">ta → ar → ri can generate tari, never seen in training.</text>
+  </g>
+</svg>

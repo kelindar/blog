@@ -1,0 +1,16 @@
+Source: github.com/kelindar/markov v0.0.0-20221015192317-c66a0cc48408
+Commit: c66a0cc4840862814a82da8702383c742f05bbf8.
+Verified module cache markov.go byte-for-byte against the exact checkout.
+Toolchain: Go 1.27.5 linux/amd64.
+Download example.go, go.mod and go.sum to the same directory, then:
+  go run .
+  go test ./...
+Observed output with a fresh rand.New(rand.NewSource(42)) per order:
+order=2: mara=5568 mari=1914 tara=1896 tari=622
+order=3: mara=4955 mari=2450 tara=2595 tari=0
+
+The fixture checks the number of possible outputs and the expected tari
+frequency band. The order=2 theoretical probability of tari is 1/4 * 1/4
+= 1/16. With order=3, the context tar never precedes i, so tari is impossible.
+These are seeded simulation counts and deterministic theoretical probabilities,
+not benchmarks or a measure of the quality of names.
