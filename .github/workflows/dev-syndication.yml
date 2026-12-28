@@ -46,7 +46,7 @@ jobs:
           test "$(remote_main)" = "$GITHUB_SHA"
           python scripts/dev_syndication.py --render-diagrams > "$RUNNER_TEMP/dev-pngs"
           while IFS= read -r path; do
-            [[ "$path" =~ ^content/posts/[0-9]{4}/[0-9]{2}/[a-z0-9-]+/([A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\.png$ ]]
+            [[ "$path" =~ ^content/posts/[0-9]{4}/[0-9]{2}/[a-z0-9-]+/([A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\.dev\.png$ ]]
             git add -- "$path"
           done < "$RUNNER_TEMP/dev-pngs"
           if ! git diff --cached --quiet; then
