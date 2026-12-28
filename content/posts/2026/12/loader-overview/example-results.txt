@@ -1,0 +1,29 @@
+Go 1.27.5, linux/amd64
+Loader v1.2.0 (46022d9cae35b761d9822b7812418c3e11d76f5b).
+The example was verified using a local replacement of the exact public tag.
+No external HTTP/S3/GCS calls. The local HTTP fixture returns a different
+response for each GET without attempting to simulate conditional caching.
+The fixture uses a temporary directory in the working directory, removed
+after execution.
+
+To reproduce in a clean directory, copy example.go, then:
+  go mod init example
+  go get github.com/kelindar/loader@v1.2.0
+  go run .
+
+Three consecutive successful runs:
+local file: 10
+active limit: 10
+rejected invalid configuration
+active limit: 10
+active limit: 20
+local file: 10
+active limit: 10
+rejected invalid configuration
+active limit: 10
+active limit: 20
+local file: 10
+active limit: 10
+rejected invalid configuration
+active limit: 10
+active limit: 20
