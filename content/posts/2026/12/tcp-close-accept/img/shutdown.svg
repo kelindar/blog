@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img" aria-labelledby="title desc">
+  <title id="title">Two different things to close</title><desc id="desc">A closed channel leaves a blocked Accept call unchanged. Closing the listener lets Accept return an error and Serve observe the closed channel.</desc>
+  <rect width="720" height="330" rx="14" fill="#f5f7f8"/>
+  <g font-family="Arial,sans-serif" fill="#243444" font-size="16">
+    <text x="32" y="34" font-size="22" font-weight="bold">Closing a signal is not closing a socket</text>
+    <text x="32" y="65" font-weight="bold">Shutdown goroutine</text>
+    <rect x="32" y="82" width="192" height="58" rx="8" fill="#e6edf7" stroke="#758ba8"/>
+    <text x="128" y="106" text-anchor="middle">Server.Close()</text><text x="128" y="125" text-anchor="middle" font-size="13">closes the signal</text>
+    <rect x="370" y="82" width="192" height="58" rx="8" fill="#dff3ed" stroke="#498c77"/>
+    <text x="466" y="106" text-anchor="middle">listener.Close()</text><text x="466" y="125" text-anchor="middle" font-size="13">closes the socket</text>
+    <text x="32" y="184" font-weight="bold">Serving goroutine</text>
+    <rect x="32" y="200" width="320" height="72" rx="8" fill="#fff0d9" stroke="#a98a55"/>
+    <text x="192" y="229" text-anchor="middle" font-weight="bold">Accept() still waiting</text><text x="192" y="251" text-anchor="middle" font-size="14">can't read the signal yet</text>
+    <path d="M128 140V190" stroke="#758ba8" stroke-width="2" stroke-dasharray="6 5"/><path d="M122 178L134 190M134 178L122 190" stroke="#b25649" stroke-width="2.5"/>
+    <path d="M466 140V190" stroke="#498c77" stroke-width="3"/><path d="M459 181L466 190L473 181" fill="none" stroke="#498c77" stroke-width="3"/>
+    <rect x="370" y="200" width="318" height="72" rx="8" fill="#dff3ed" stroke="#498c77"/>
+    <text x="529" y="229" text-anchor="middle" font-weight="bold">Accept() returns an error</text><text x="529" y="251" text-anchor="middle" font-size="14">read closed signal; exit Serve</text>
+    <path d="M352 236H370" stroke="#498c77" stroke-width="2"/>
+    <text x="32" y="305" font-size="14" fill="#4c5d6e">No other clients are required to wake the server.</text>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+Source: https://github.com/kelindar/tcp
+Commit: 951ea01d26dd62609c78e16166f0fbbc0babd753
+Toolchain: go1.27.5 linux/amd64
+
+Reproduce from a directory containing shutdown_example_test.go:
+  git clone https://github.com/kelindar/tcp.git tcp
+  git -C tcp checkout 951ea01d26dd62609c78e16166f0fbbc0babd753
+  cp shutdown_example_test.go tcp/
+  cd tcp
+  GO111MODULE=off go test -v server.go shutdown_example_test.go
+
+Observed output:
+=== RUN   TestShutdownExample
+    shutdown_example_test.go:61: 10/10: Close alone did not return from Serve in 20ms; listener.Close released Serve within 1s with ErrServerClosed
+--- PASS: TestShutdownExample (0.35s)
+PASS
+ok  	command-line-arguments	0.549s
