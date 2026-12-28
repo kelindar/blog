@@ -1,0 +1,27 @@
+Verification: synthetic coupon validity window, not a performance benchmark.
+Go version: go1.27.5 linux/amd64
+Expr source: github.com/kelindar/expr at c0fedfd1f2a915c5225f3f18f94b0a47c9b33c28
+The tracked checkout was clean. The two Unix-second timestamps encode 2026-01-01T10:00:00Z and 2026-01-01T11:00:00Z.
+
+To reproduce in an empty directory containing the adjacent example.go:
+
+  git clone https://github.com/kelindar/expr.git expr-src
+  git -C expr-src checkout c0fedfd1f2a915c5225f3f18f94b0a47c9b33c28
+  go mod init example.com/expr-clock
+  go mod edit -go=1.27.0
+  go mod edit -require=github.com/kelindar/expr@v0.0.0
+  go mod edit -replace=github.com/kelindar/expr=./expr-src
+  go mod tidy
+  go run ./example.go
+
+Actual output (the program checks expected values and exits on any mismatch):
+2026-01-01T09:59:59Z -> false
+2026-01-01T10:00:00Z -> true
+2026-01-01T10:30:00Z -> true
+2026-01-01T10:59:59.999999999Z -> true
+2026-01-01T11:00:00Z -> false
+2026-01-01T11:30:00Z -> false
+Fixed-time replay: 1000/1000 true
+Two now() calls in one evaluation: 1000/1000 equal (default clock)
+Request at 2026-01-01T10:30:00Z -> boolean(true)
+Request at 2026-01-01T14:30:00+04:00 -> boolean(true)
