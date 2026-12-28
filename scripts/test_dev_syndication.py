@@ -58,9 +58,20 @@ class PrepareTest(unittest.TestCase):
         self.assertIn("https://github.com/kelindar/table", article["body_markdown"])
         self.assertIn('literal := "[x](not-a-link)"', article["body_markdown"])
         self.assertIn("\x60[x](not-a-link)\x60", article["body_markdown"])
-        self.assertIn(dev.DISCLOSURE, article["body_markdown"])
+        self.assertTrue(article["body_markdown"].endswith("Inline code: \x60[x](not-a-link)\x60.\n"))
+        self.assertEqual(article["tags"], ["go", dev.DISCLOSURE_TAG])
+        self.assertEqual(article["ai_disclosure_level"], "some_ai")
         self.assertFalse(article["published"])
         self.assertFalse(article["body_markdown"].startswith("---"))
+
+    def test_disclosure_tag_reserves_one_slot(self):
+        tags = ["go", "database", "performance"]
+        article, _ = dev.prepare(SOURCE, PATH, tags, NOW)
+        self.assertEqual(article["tags"], tags + [dev.DISCLOSURE_TAG])
+        article, _ = dev.prepare(SOURCE, PATH, tags + [dev.DISCLOSURE_TAG], NOW)
+        self.assertEqual(article["tags"], tags + [dev.DISCLOSURE_TAG])
+        with self.assertRaises(ValueError):
+            dev.prepare(SOURCE, PATH, tags + ["architecture"], NOW)
 
     def test_reject_unpublished_and_future(self):
         for source in (SOURCE.replace("draft: false", "draft: true"),
@@ -254,16 +265,19 @@ class ReconcileTest(unittest.TestCase):
         self.assertEqual(len(fake.writes), 1)
 
     def test_authenticated_list_requires_complete_body_and_tags(self):
-        self.article["tags"] = ["go", "database"]
+        self.article["tags"] = ["go", "database", dev.DISCLOSURE_TAG]
         fake = Fake()
         row, _ = self.draft(fake)
-        fake.rows[0]["tag_list"] = ["database", "go"]
+        fake.rows[0]["tag_list"] = ["database", "go", dev.DISCLOSURE_TAG]
         self.draft(fake)
         self.assertEqual(len(fake.writes), 1)
         fake.rows[0]["tag_list"] = "database, go"
         with self.assertRaises(ValueError):
             self.publish(fake, row)
         fake.rows[0]["tag_list"] = ["go", "database"]
+        with self.assertRaises(ValueError):
+            self.publish(fake, row)
+        fake.rows[0]["tag_list"] = ["go", "database", dev.DISCLOSURE_TAG]
         fake.rows[0]["body_markdown"] = "---\npublished: false\n---\n" + self.article["body_markdown"]
         with self.assertRaises(ValueError):
             self.publish(fake, row)

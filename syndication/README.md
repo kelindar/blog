@@ -15,7 +15,7 @@ It never scans the archive or automatically publishes a new blog post.
   "action": "draft",
   "article": "content/posts/2026/12/s3-backed-tables/index.md",
   "username": "REPLACE_WITH_YOUR_DEV_USERNAME",
-  "tags": ["go", "database", "architecture", "performance"]
+  "tags": ["go", "database", "architecture"]
 }
 ```
 
@@ -25,8 +25,9 @@ only changed DEV PNGs. Ordinary PNG files are never overwritten. It leaves the o
 rendering job has no DEV key. The syndication job waits until the deployed PNGs
 match those exact bytes, then substitutes PNG URLs only in DEV image Markdown.
 It checks the authenticated account and existing articles before saving a draft.
-The short AI drafting disclosure is added only to the DEV copy, alongside the
-structured DEV disclosure when supported. The blog's URL remains canonical.
+Choose one to three topic tags. The workflow adds DEV’s required `abotwrotethis`
+tag and structured `some_ai` disclosure, without adding a footer. The blog’s
+URL remains canonical.
 The API uses [Forem's current request and authenticated-list formats](https://github.com/forem/forem/blob/5a4a0396db7736b76b88175615eb209d2ea6f9cd/spec/requests/api/v1/docs/articles_spec.rb#L43-L79): tags as an array, and the optional structured disclosure `some_ai`.
 It prints the DEV article ID, URL, and preview SHA in the job log.
 

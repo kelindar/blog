@@ -19,7 +19,7 @@ import yaml
 BLOG = "https://kelindar.dev/"
 API = "https://dev.to/api"
 MANIFEST = Path("syndication/dev.json")
-DISCLOSURE = "Drafted with AI assistance and reviewed before publication."
+DISCLOSURE_TAG = "abotwrotethis"
 ARTICLE_PATH = re.compile(r"content/posts/\d{4}/\d{2}/[a-z0-9-]+/index\.md")
 INLINE = re.compile(r"(\]\(\s*)(<[^>\n]+>|[^\s()]+)(\s*(?:[\"'][^\"'\n]*[\"']\s*)?\))")
 IMAGE = re.compile(r"(!\[[^\]\n]*\]\(\s*)(<[^>\n]+>|[^\s()]+)(\s*(?:[\"'][^\"'\n]*[\"']\s*)?\))")
@@ -105,6 +105,9 @@ def prepare(source, article_path, tags, now, raster_sources=None):
     require(isinstance(tags, list) and 1 <= len(tags) <= 4 and len(set(tags)) == len(tags)
             and all(isinstance(tag, str) and re.fullmatch(r"[a-z0-9][a-z0-9-]{0,29}", tag) for tag in tags),
             "Supply one to four relevant DEV tags")
+    tags = [tag for tag in tags if tag != DISCLOSURE_TAG]
+    require(1 <= len(tags) <= 3, "Supply one to three topic tags; DEV reserves one for disclosure")
+    tags.append(DISCLOSURE_TAG)
     match = re.fullmatch(r"---\n(.*?)\n---\n(.*)", source, re.S)
     require(match, "Expected YAML front matter")
     meta = yaml.safe_load(match[1])
@@ -124,7 +127,7 @@ def prepare(source, article_path, tags, now, raster_sources=None):
     require(not body.startswith("---"), "Nested front matter must be removed")
     article = {
         "title": meta["title"],
-        "body_markdown": body.rstrip() + "\n\n---\n\n" + DISCLOSURE + "\n",
+        "body_markdown": body.rstrip() + "\n",
         "canonical_url": canonical,
         "tags": tags,
         "ai_disclosure_level": "some_ai",
