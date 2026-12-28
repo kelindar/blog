@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 342" role="img" aria-labelledby="title desc">
+<title id="title">One generator versus one per worker</title><desc id="desc">Four workers in the left diagram use a lock before their one shared generator. In the right diagram each worker uses a separate generator. These are conceptual diagrams, not timings.</desc>
+<rect width="720" height="342" rx="14" fill="#f5f7f8"/>
+<g font-family="Arial,sans-serif" fill="#243444" font-size="15">
+<text x="24" y="34" font-size="22" font-weight="bold">Where do the workers wait?</text>
+<rect x="24" y="53" width="326" height="262" rx="10" fill="#fff" stroke="#b8c5d1"/>
+<rect x="370" y="53" width="326" height="262" rx="10" fill="#fff" stroke="#b8c5d1"/>
+<text x="187" y="79" text-anchor="middle" font-weight="bold">One shared generator</text>
+<text x="533" y="79" text-anchor="middle" font-weight="bold">One per worker</text>
+<g fill="#e6edf7" stroke="#7b90aa">
+<rect x="39" y="99" width="66" height="46" rx="5"/><rect x="116" y="99" width="66" height="46" rx="5"/><rect x="193" y="99" width="66" height="46" rx="5"/><rect x="270" y="99" width="66" height="46" rx="5"/>
+<rect x="385" y="99" width="66" height="46" rx="5"/><rect x="462" y="99" width="66" height="46" rx="5"/><rect x="539" y="99" width="66" height="46" rx="5"/><rect x="616" y="99" width="66" height="46" rx="5"/>
+</g>
+<g text-anchor="middle" font-size="13">
+<text x="72" y="127">Worker 1</text><text x="149" y="127">Worker 2</text><text x="226" y="127">Worker 3</text><text x="303" y="127">Worker 4</text>
+<text x="418" y="127">Worker 1</text><text x="495" y="127">Worker 2</text><text x="572" y="127">Worker 3</text><text x="649" y="127">Worker 4</text>
+</g>
+<g stroke="#8c9dad" fill="none" stroke-width="2">
+<path d="M72 145V163H187V183M149 145V163M226 145V163H187M303 145V163H187"/>
+<path d="M418 145V183M495 145V183M572 145V183M649 145V183"/>
+</g>
+<rect x="129" y="183" width="116" height="38" rx="6" fill="#ffe8ce" stroke="#a98a55"/>
+<text x="187" y="207" text-anchor="middle">Mutex</text>
+<path d="M187 221V239" stroke="#8c9dad" stroke-width="2"/>
+<rect x="108" y="239" width="158" height="40" rx="6" fill="#dff3ed" stroke="#498c77"/>
+<text x="187" y="264" text-anchor="middle">RNG state</text>
+<g fill="#dff3ed" stroke="#498c77">
+<rect x="385" y="183" width="66" height="96" rx="6"/><rect x="462" y="183" width="66" height="96" rx="6"/><rect x="539" y="183" width="66" height="96" rx="6"/><rect x="616" y="183" width="66" height="96" rx="6"/>
+</g>
+<g text-anchor="middle" font-size="13">
+<text x="418" y="225">RNG</text><text x="418" y="241">state</text><text x="495" y="225">RNG</text><text x="495" y="241">state</text><text x="572" y="225">RNG</text><text x="572" y="241">state</text><text x="649" y="225">RNG</text><text x="649" y="241">state</text>
+<text x="187" y="301" fill="#536679">One worker at a time</text><text x="533" y="301" fill="#536679">Independent updates</text>
+</g>
+</g>
+</svg>

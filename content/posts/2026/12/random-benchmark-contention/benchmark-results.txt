@@ -1,0 +1,57 @@
+Source: https://github.com/kelindar/xxrand
+Commit: 588380637613ad5baa379f503671cce26d23259e
+Toolchain: go1.27.5 linux/amd64
+CPU: AMD EPYC 7763 64-Core Processor (shared busy VM)
+Metric cpu-ns/op: total Linux process user + system CPU time / b.N.
+Wall clock results vary substantially; do not use this run for a stable speed ranking.
+Five million operations per case, three repeats at GOMAXPROCS=1 and 4.
+All cases call Uint64; all reported zero heap allocations per call (rounded by Go's benchmark output).
+
+Reproduce from a directory containing rng_test.go:
+  git clone https://github.com/kelindar/xxrand.git xxrand
+  git -C xxrand checkout 588380637613ad5baa379f503671cce26d23259e
+  mkdir bench
+  cp rng_test.go bench/
+  cd bench
+  go mod init examples
+  go mod edit -require=github.com/kelindar/xxrand@v0.0.0
+  go mod edit -replace=github.com/kelindar/xxrand=../xxrand
+  GODEBUG=randautoseed=1 go test -run '^$' -bench '^BenchmarkRandom$' -benchmem -cpu=1,4 -benchtime=5000000x -count=3
+
+Observed output:
+goos: linux
+goarch: amd64
+pkg: examples
+cpu: AMD EPYC 7763 64-Core Processor                
+BenchmarkRandom/shared-locked           	 5000000	       615.4 ns/op	       111.5 cpu-ns/op	       0 B/op	       0 allocs/op
+BenchmarkRandom/shared-locked           	 5000000	       169.1 ns/op	        35.40 cpu-ns/op	       0 B/op	       0 allocs/op
+BenchmarkRandom/shared-locked           	 5000000	       191.5 ns/op	        35.94 cpu-ns/op	       0 B/op	       0 allocs/op
+BenchmarkRandom/shared-locked-4         	 5000000	        79.15 ns/op	        69.82 cpu-ns/op	       0 B/op	       0 allocs/op
+BenchmarkRandom/shared-locked-4         	 5000000	       441.0 ns/op	       188.4 cpu-ns/op	       0 B/op	       0 allocs/op
+BenchmarkRandom/shared-locked-4         	 5000000	       591.0 ns/op	       240.1 cpu-ns/op	       0 B/op	       0 allocs/op
+BenchmarkRandom/global-v1               	 5000000	       402.8 ns/op	       106.3 cpu-ns/op	       0 B/op	       0 allocs/op
+BenchmarkRandom/global-v1               	 5000000	       795.9 ns/op	       203.4 cpu-ns/op	       0 B/op	       0 allocs/op
+BenchmarkRandom/global-v1               	 5000000	       354.1 ns/op	       102.9 cpu-ns/op	       0 B/op	       0 allocs/op
+BenchmarkRandom/global-v1-4             	 5000000	       126.7 ns/op	        84.63 cpu-ns/op	       0 B/op	       0 allocs/op
+BenchmarkRandom/global-v1-4             	 5000000	       111.6 ns/op	        85.26 cpu-ns/op	       0 B/op	       0 allocs/op
+BenchmarkRandom/global-v1-4             	 5000000	       296.8 ns/op	       130.6 cpu-ns/op	       0 B/op	       0 allocs/op
+BenchmarkRandom/global-v2               	 5000000	       800.3 ns/op	       161.1 cpu-ns/op	       0 B/op	       0 allocs/op
+BenchmarkRandom/global-v2               	 5000000	       191.0 ns/op	        55.54 cpu-ns/op	       0 B/op	       0 allocs/op
+BenchmarkRandom/global-v2               	 5000000	      1234 ns/op	       155.7 cpu-ns/op	       0 B/op	       0 allocs/op
+BenchmarkRandom/global-v2-4             	 5000000	       153.9 ns/op	        83.63 cpu-ns/op	       0 B/op	       0 allocs/op
+BenchmarkRandom/global-v2-4             	 5000000	       205.0 ns/op	       164.7 cpu-ns/op	       0 B/op	       0 allocs/op
+BenchmarkRandom/global-v2-4             	 5000000	       298.7 ns/op	       184.0 cpu-ns/op	       0 B/op	       0 allocs/op
+BenchmarkRandom/worker-PCG              	 5000000	       525.4 ns/op	        86.03 cpu-ns/op	       0 B/op	       0 allocs/op
+BenchmarkRandom/worker-PCG              	 5000000	        36.83 ns/op	        22.59 cpu-ns/op	       0 B/op	       0 allocs/op
+BenchmarkRandom/worker-PCG              	 5000000	       127.5 ns/op	        41.42 cpu-ns/op	       0 B/op	       0 allocs/op
+BenchmarkRandom/worker-PCG-4            	 5000000	       109.1 ns/op	       129.8 cpu-ns/op	       0 B/op	       0 allocs/op
+BenchmarkRandom/worker-PCG-4            	 5000000	        37.02 ns/op	        42.93 cpu-ns/op	       0 B/op	       0 allocs/op
+BenchmarkRandom/worker-PCG-4            	 5000000	        32.32 ns/op	        47.14 cpu-ns/op	       0 B/op	       0 allocs/op
+BenchmarkRandom/historical-xxrand       	 5000000	       840.1 ns/op	       572.2 cpu-ns/op	       0 B/op	       0 allocs/op
+BenchmarkRandom/historical-xxrand       	 5000000	       770.5 ns/op	       353.6 cpu-ns/op	       0 B/op	       0 allocs/op
+BenchmarkRandom/historical-xxrand       	 5000000	       423.9 ns/op	       289.4 cpu-ns/op	       0 B/op	       0 allocs/op
+BenchmarkRandom/historical-xxrand-4     	 5000000	        72.77 ns/op	       259.8 cpu-ns/op	       0 B/op	       0 allocs/op
+BenchmarkRandom/historical-xxrand-4     	 5000000	       117.1 ns/op	       415.8 cpu-ns/op	       0 B/op	       0 allocs/op
+BenchmarkRandom/historical-xxrand-4     	 5000000	       154.2 ns/op	       502.4 cpu-ns/op	       0 B/op	       0 allocs/op
+PASS
+ok  	examples	61.336s
