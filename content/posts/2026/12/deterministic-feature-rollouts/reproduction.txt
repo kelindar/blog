@@ -1,0 +1,16 @@
+Expr v0.1.1 (source commit c0fedfd1f2a915c5225f3f18f94b0a47c9b33c28).
+
+From this directory, with Go 1.27.5:
+GOMAXPROCS=1 go run -mod=readonly .
+
+Observed output:
+go version go1.27.5 linux/amd64
+10% checkout: 1038/10000
+30% checkout: 2974/10000
+10% search: 1054/10000
+Both 10% cohorts: 101
+Lost expanding: 0
+Changed repeat: 0
+Bucket changed from 100 to 101: 9914
+
+All 10,000 synthetic IDs are deterministic. The first four counts and repeat/expansion checks use the compiled Expr Bool API; change-of-divisor uses assignment.Bucket directly. Changed bucket is not a measure of changed eligibility. No production data or external services are involved.
