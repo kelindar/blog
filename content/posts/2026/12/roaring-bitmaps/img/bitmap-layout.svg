@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 370" role="img" aria-labelledby="title desc">
+<title id="title">Three numbers, two representations</title><desc id="desc">IDs 1, 65537 and 1000000000. Dense bitmap needs space up to the largest ID. Roaring needs only containers 0, 1 and 15258.</desc>
+<rect width="780" height="370" rx="12" fill="#f7f8fa"/><g font-family="system-ui,sans-serif" fill="#202b3a">
+<text x="390" y="31" text-anchor="middle" font-size="18" font-weight="700">Three numbers, two representations</text>
+<text x="32" y="72" font-size="15" font-weight="700">Dense bitmap</text>
+<text x="748" y="72" text-anchor="end" font-size="13" fill="#526170">125,000,008 bytes of words</text>
+<rect x="32" y="84" width="716" height="40" rx="6" fill="#e8eef7" stroke="#a6b6c6"/>
+<rect x="43" y="91" width="8" height="26" rx="2" fill="#087f8c"/><rect x="102" y="91" width="8" height="26" rx="2" fill="#087f8c"/>
+<rect x="728" y="91" width="8" height="26" rx="2" fill="#087f8c"/>
+<text x="47" y="143" font-size="12" text-anchor="middle">1</text><text x="107" y="143" font-size="12" text-anchor="middle">65,537</text><text x="736" y="143" font-size="12" text-anchor="end">1,000,000,000</text>
+<text x="390" y="107" font-size="13" fill="#526170" text-anchor="middle">all intervening positions exist</text>
+<text x="32" y="191" font-size="15" font-weight="700">Roaring bitmap</text><text x="748" y="191" text-anchor="end" font-size="13" fill="#526170">Only nonempty containers</text>
+<g font-size="13" text-anchor="middle"><rect x="32" y="204" width="218" height="99" rx="8" fill="#fff" stroke="#a6b6c6"/><rect x="281" y="204" width="218" height="99" rx="8" fill="#fff" stroke="#a6b6c6"/><rect x="530" y="204" width="218" height="99" rx="8" fill="#fff" stroke="#a6b6c6"/>
+<text x="141" y="226" font-weight="700">Container 0</text><text x="390" y="226" font-weight="700">Container 1</text><text x="639" y="226" font-weight="700">Container 15,258</text>
+<rect x="54" y="238" width="174" height="31" rx="4" fill="#e3f3f1"/><rect x="303" y="238" width="174" height="31" rx="4" fill="#e3f3f1"/><rect x="552" y="238" width="174" height="31" rx="4" fill="#e3f3f1"/>
+<text x="141" y="258" font-weight="600" fill="#075f63">offset 1</text><text x="390" y="258" font-weight="600" fill="#075f63">offset 1</text><text x="639" y="258" font-weight="600" fill="#075f63">offset 51,712</text>
+<text x="141" y="289" font-size="12">ID 1</text><text x="390" y="289" font-size="12">ID 65,537</text><text x="639" y="289" font-size="12">ID 1,000,000,000</text>
+</g><text x="390" y="338" font-size="12" text-anchor="middle" fill="#526170">Schematic, not to scale. Container metadata and allocation capacity also consume memory.</text></g></svg>

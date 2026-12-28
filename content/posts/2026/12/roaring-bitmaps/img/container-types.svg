@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 295" role="img" aria-labelledby="title desc">
+<title id="title">One container, three representations</title><desc id="desc">A sparse container stores an array of four 16-bit integers, a dense container stores 65536 bits, and a run container stores an interval. The examples have different data distributions.</desc>
+<rect width="780" height="295" rx="12" fill="#f7f8fa"/><g font-family="system-ui,sans-serif" fill="#202b3a">
+<text x="390" y="31" text-anchor="middle" font-size="18" font-weight="700">One container, three representations</text>
+<rect x="24" y="54" width="232" height="196" rx="8" fill="white" stroke="#a6b6c6"/><rect x="274" y="54" width="232" height="196" rx="8" fill="white" stroke="#a6b6c6"/><rect x="524" y="54" width="232" height="196" rx="8" fill="white" stroke="#a6b6c6"/>
+<g font-size="13" text-anchor="middle">
+<text x="140" y="83" font-weight="700" font-size="15">Sparse array</text><text x="390" y="83" font-weight="700" font-size="15">Dense bitmap</text><text x="640" y="83" font-weight="700" font-size="15">Runs</text>
+<text x="140" y="104" fill="#526170">4 scattered values</text><text x="390" y="104" fill="#526170">Thousands of set bits</text><text x="640" y="104" fill="#526170">Consecutive values</text>
+<rect x="40" y="132" width="200" height="48" rx="5" fill="#e3f3f1"/><text x="140" y="161" font-size="13" font-weight="600">[3, 5, 32, 512]</text>
+<rect x="290" y="132" width="200" height="48" rx="5" fill="#e8eef7"/><text x="390" y="161" font-family="monospace" font-size="14" font-weight="600">101100…0110</text>
+<rect x="540" y="132" width="200" height="48" rx="5" fill="#e3f3f1"/><text x="640" y="161" font-size="13" font-weight="600">100 through 20,000</text>
+<text x="140" y="210" font-weight="700">8 bytes of values</text><text x="390" y="210" font-weight="700">8,192 bytes of bits</text><text x="640" y="210" font-weight="700">One interval</text><text x="140" y="229" font-size="12" fill="#526170">4 × 2 bytes</text><text x="390" y="229" font-size="12" fill="#526170">65,536 / 8 bytes</text><text x="640" y="229" font-size="12" fill="#526170">Store its bounds</text>
+</g><text x="390" y="275" text-anchor="middle" font-size="12" fill="#526170">Payload arithmetic only. Actual allocations depend on capacity and metadata.</text></g></svg>
