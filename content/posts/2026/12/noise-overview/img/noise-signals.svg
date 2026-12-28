@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="404" viewBox="0 0 780 404">
+<rect width="780" height="404" rx="12" fill="#f2f6f8"/>
+<g font-family="Arial,sans-serif" fill="#253746">
+<text x="390" y="32" text-anchor="middle" font-size="23" font-weight="bold">The same 64 coordinates, different noise</text>
+<text x="76" y="67" font-size="17" font-weight="bold" fill="#217f70">Simplex noise</text>
+<rect x="76" y="79" width="665" height="112" fill="#fff" stroke="#b5c8d0"/>
+<path d="M76 191.0 H741" stroke="#ccd7dc" stroke-dasharray="4 4"/>
+<text x="64" y="196.0" text-anchor="end" font-size="14" fill="#566a78">-1</text>
+<path d="M76 135.0 H741" stroke="#ccd7dc" stroke-dasharray="4 4"/>
+<text x="64" y="140.0" text-anchor="end" font-size="14" fill="#566a78">0</text>
+<path d="M76 79.0 H741" stroke="#ccd7dc" stroke-dasharray="4 4"/>
+<text x="64" y="84.0" text-anchor="end" font-size="14" fill="#566a78">1</text>
+<polyline points="76.00,135.00 86.56,108.03 97.11,100.64 107.67,120.50 118.22,147.51 128.78,154.64 139.33,140.64 149.89,121.77 160.44,115.60 171.00,125.10 181.56,132.28 192.11,123.77 202.67,110.88 213.22,105.80 223.78,98.74 234.33,87.22 244.89,83.63 255.44,98.15 266.00,124.05 276.56,144.02 287.11,149.02 297.67,145.65 308.22,145.27 318.78,148.02 329.33,148.17 339.89,145.33 350.44,143.01 361.00,146.71 371.56,156.12 382.11,165.76 392.67,169.27 403.22,162.82 413.78,151.95 424.33,149.80 434.89,158.13 445.44,165.39 456.00,161.08 466.56,149.54 477.11,143.66 487.67,148.84 498.22,155.53 508.78,157.10 519.33,153.22 529.89,141.09 540.44,119.80 551.00,104.26 561.56,109.19 572.11,132.41 582.67,157.43 593.22,165.71 603.78,148.82 614.33,119.25 624.89,101.91 635.44,103.08 646.00,116.66 656.56,138.49 667.11,154.02 677.67,151.42 688.22,137.04 698.78,123.65 709.33,123.51 719.89,142.50 730.44,161.74 741.00,159.02" stroke="#217f70" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="76.0" y="207" text-anchor="middle" font-size="13" fill="#566a78">0</text>
+<text x="244.9" y="207" text-anchor="middle" font-size="13" fill="#566a78">2</text>
+<text x="413.8" y="207" text-anchor="middle" font-size="13" fill="#566a78">4</text>
+<text x="582.7" y="207" text-anchor="middle" font-size="13" fill="#566a78">6</text>
+<text x="741.0" y="207" text-anchor="middle" font-size="13" fill="#566a78">7.875</text>
+<text x="76" y="232" font-size="17" font-weight="bold" fill="#b56a3d">White noise</text>
+<rect x="76" y="244" width="665" height="112" fill="#fff" stroke="#b5c8d0"/>
+<path d="M76 356.0 H741" stroke="#ccd7dc" stroke-dasharray="4 4"/>
+<text x="64" y="361.0" text-anchor="end" font-size="14" fill="#566a78">-1</text>
+<path d="M76 300.0 H741" stroke="#ccd7dc" stroke-dasharray="4 4"/>
+<text x="64" y="305.0" text-anchor="end" font-size="14" fill="#566a78">0</text>
+<path d="M76 244.0 H741" stroke="#ccd7dc" stroke-dasharray="4 4"/>
+<text x="64" y="249.0" text-anchor="end" font-size="14" fill="#566a78">1</text>
+<polyline points="76.00,254.00 86.56,330.25 97.11,335.71 107.67,258.88 118.22,254.98 128.78,263.50 139.33,246.24 149.89,254.44 160.44,267.35 171.00,296.16 181.56,343.74 192.11,346.99 202.67,276.44 213.22,280.63 223.78,256.21 234.33,332.01 244.89,280.81 255.44,343.41 266.00,251.70 276.56,326.13 287.11,311.50 297.67,305.76 308.22,272.88 318.78,332.12 329.33,257.50 339.89,251.44 350.44,336.94 361.00,326.50 371.56,256.81 382.11,321.15 392.67,349.00 403.22,324.36 413.78,301.01 424.33,351.96 434.89,330.20 445.44,247.06 456.00,334.78 466.56,261.21 477.11,352.35 487.67,292.82 498.22,348.17 508.78,307.03 519.33,336.61 529.89,352.62 540.44,311.30 551.00,302.91 561.56,285.17 572.11,293.72 582.67,352.72 593.22,268.26 603.78,341.94 614.33,247.77 624.89,343.11 635.44,310.09 646.00,353.26 656.56,252.78 667.11,345.68 677.67,332.45 688.22,354.56 698.78,340.51 709.33,260.24 719.89,280.52 730.44,334.41 741.00,309.50" stroke="#b56a3d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="76.0" y="372" text-anchor="middle" font-size="13" fill="#566a78">0</text>
+<text x="244.9" y="372" text-anchor="middle" font-size="13" fill="#566a78">2</text>
+<text x="413.8" y="372" text-anchor="middle" font-size="13" fill="#566a78">4</text>
+<text x="582.7" y="372" text-anchor="middle" font-size="13" fill="#566a78">6</text>
+<text x="741.0" y="372" text-anchor="middle" font-size="13" fill="#566a78">7.875</text>
+<text x="390" y="391" text-anchor="middle" font-size="15" fill="#566a78">Seed 12345 · x increases by 0.125 at each sample · same vertical scale</text>
+</g></svg>
