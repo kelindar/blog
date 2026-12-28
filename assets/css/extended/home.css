@@ -7,30 +7,69 @@
     margin-top: var(--gap);
 }
 
-.home-recent ul {
-    list-style: none;
+.home-recent-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.75rem;
 }
 
-.home-recent li {
-    padding: 0.75rem 0;
-    border-bottom: 1px solid var(--border);
+.home-recent-header h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.home-recent-header a {
+    color: var(--secondary);
+    font-size: 0.875rem;
+}
+
+.home-recent ul {
+    list-style: none;
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.home-recent li + li {
+    border-top: 1px solid var(--border);
 }
 
 .home-recent li a {
-    display: block;
-}
-
-.home-recent a {
-    text-decoration: underline;
-    text-underline-offset: 0.15em;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    font-weight: 500;
 }
 
 .home-recent time {
     color: var(--secondary);
-    font-size: 0.8em;
+    font-size: 0.8rem;
+    font-weight: 400;
+    white-space: nowrap;
 }
 
-.home-recent > p {
-    margin-top: 0.75rem;
-    font-size: 0.9em;
+.home-recent a:hover span,
+.home-recent-header a:hover,
+.home-recent a:focus-visible span,
+.home-recent-header a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.home-recent a:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+}
+
+@media (max-width: 480px) {
+    .home-recent li a {
+        grid-template-columns: 1fr;
+    }
 }

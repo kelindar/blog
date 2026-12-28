@@ -5,18 +5,22 @@
 {{- $posts = where $posts "PublishDate" "le" now }}
 {{- with first 5 $posts.ByDate.Reverse }}
 <section class="home-recent" aria-labelledby="recent-posts">
-    <h2 id="recent-posts">Recent posts</h2>
+    <div class="home-recent-header">
+        <h2 id="recent-posts">Recent posts</h2>
+        {{- with $.OutputFormats.Get "RSS" }}
+        <a href="{{ .RelPermalink }}">Subscribe via RSS</a>
+        {{- end }}
+    </div>
     <ul>
         {{- range . }}
         <li>
-            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+            <a href="{{ .RelPermalink }}">
+                <span>{{ .Title }}</span>
+                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+            </a>
         </li>
         {{- end }}
     </ul>
-    {{- with $.OutputFormats.Get "RSS" }}
-    <p><a href="{{ .RelPermalink }}">Subscribe via RSS</a></p>
-    {{- end }}
 </section>
 {{- end }}
 {{- end }}
