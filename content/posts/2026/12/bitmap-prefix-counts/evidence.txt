@@ -1,0 +1,49 @@
+Reproduction details
+
+Go 1.27.5, Linux amd64, shared AMD EPYC 7763 host.
+Source: github.com/kelindar/bitmap v1.7.0
+Exact checkout: 39648b77f1e0edf4bd5a5ae8c9da392df2f8c650
+Source: https://github.com/kelindar/bitmap/tree/39648b77f1e0edf4bd5a5ae8c9da392df2f8c650
+
+Copy example.go and bench_test.go into a fresh directory. Use Go 1.27.5.
+
+    go mod init example.com/bitmap-rank
+    go get github.com/kelindar/bitmap@v1.7.0
+    go mod tidy
+    go run .
+    GOMAXPROCS=1 CGO_ENABLED=0 go test -run '^$' -bench=BenchmarkPackedOrder -benchtime=300ms -count=3 -benchmem
+
+The test here used a local replacement to the exact checked-out release above.
+The benchmark fixture covers 65536 IDs and sets every eighth bit, i.e. 8192 set bits.
+Bitmap length 1024 uint64 words (8192 bytes of live slice data, excluding header and any spare capacity).
+Both variants write the same preallocated []uint32 of length 8192 and compare it
+before measuring. Each invocation enumerates set bits one time. The CountTo
+variant also processes 8*sum(0..1023)=4190208 complete prefix words across all
+rank calls, plus up to one partial word per call. The scan variant tracks the
+offset in one pass. These are logical word visits, not CPU instructions.
+Setup allocations excluded. No end-to-end query or resident memory claim.
+The shared CPU showed timing variability; the median of the three reported
+samples was 3992899 ns/op for CountTo and 81021 ns/op for Scan. The ratio is
+specific to this fixture and host.
+
+Observed example output:
+row 63 -> slot 2 -> C
+row 64 -> slot 3 -> D
+row 65 -> slot 4 (absent)
+row 67 -> slot 4 -> E
+[64, 128): 2
+packed IDs: [2 4 63 64 67 130]
+
+Observed Go benchmark output:
+goos: linux
+goarch: amd64
+pkg: example.com/bitmap-rank
+cpu: AMD EPYC 7763 64-Core Processor                
+BenchmarkPackedOrder/CountTo         	      57	   7459211 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPackedOrder/CountTo         	      82	   3992899 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPackedOrder/CountTo         	     100	   3131580 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPackedOrder/Scan            	    2864	    108672 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPackedOrder/Scan            	    6718	     81021 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPackedOrder/Scan            	    5034	     75343 ns/op	       0 B/op	       0 allocs/op
+PASS
+ok  	example.com/bitmap-rank	2.341s
