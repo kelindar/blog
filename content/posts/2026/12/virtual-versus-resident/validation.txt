@@ -1,0 +1,37 @@
+Virtual and resident memory fixture
+-----------------------------------
+Library: github.com/kelindar/process
+Source: 69a29e249ec39e635cd4e42f96c227b6ef2f28d7
+Go module pseudo-version: v0.0.0-20170730150328-69a29e249ec3
+Go 1.27.5 linux/amd64. getconf PAGE_SIZE=4096; getconf CLK_TCK=100.
+Source implements a Linux-specific /proc/<pid>/stat reader. The source retains
+the original Apcera copyright. RSS counters are approximate; totals cover the
+whole process. CPU is not measured in this experiment.
+Fixture makes one anonymous private 32 MiB mmap, writes one byte per page,
+then unmaps. It does not involve Go heap allocation to hold the mapping.
+GC disabled in this short-lived standalone fixture to reduce unrelated changes.
+All three runs were fresh processes. No production workloads are simulated.
+
+Reproduce on Linux with the same page size:
+  go mod init example.com/virtual-resident
+  go get github.com/kelindar/process@69a29e249ec3
+  go build -o procfixture example.go
+  ./procfixture
+Alternatively use the bundled go.mod and go.sum. Build with a simple executable
+name (no spaces) because the old Linux sampler splits the stat line into fields.
+Program checks that VSS grows by at least the mapped size and RSS grows by
+at least half that size after touching. Actual values below are observations,
+not performance guarantees or a promised RSS total.
+Actual output, three fresh processes:
+before    RSS=  +2.090 MiB  VSS=+1198.402 MiB [delta RSS=  +0.000 MiB, VSS=  +0.000 MiB]
+mapped    RSS=  +2.090 MiB  VSS=+1230.402 MiB [delta RSS=  +0.000 MiB, VSS= +32.000 MiB]
+touched   RSS= +34.215 MiB  VSS=+1230.402 MiB [delta RSS= +32.125 MiB, VSS= +32.000 MiB]
+unmapped  RSS=  +2.223 MiB  VSS=+1198.402 MiB [delta RSS=  +0.133 MiB, VSS=  +0.000 MiB]
+before    RSS=  +1.965 MiB  VSS=+1198.152 MiB [delta RSS=  +0.000 MiB, VSS=  +0.000 MiB]
+mapped    RSS=  +1.965 MiB  VSS=+1230.152 MiB [delta RSS=  +0.000 MiB, VSS= +32.000 MiB]
+touched   RSS= +33.965 MiB  VSS=+1230.152 MiB [delta RSS= +32.000 MiB, VSS= +32.000 MiB]
+unmapped  RSS=  +2.059 MiB  VSS=+1198.152 MiB [delta RSS=  +0.094 MiB, VSS=  +0.000 MiB]
+before    RSS=  +2.090 MiB  VSS=+1198.402 MiB [delta RSS=  +0.000 MiB, VSS=  +0.000 MiB]
+mapped    RSS=  +2.090 MiB  VSS=+1230.402 MiB [delta RSS=  +0.000 MiB, VSS= +32.000 MiB]
+touched   RSS= +34.090 MiB  VSS=+1230.402 MiB [delta RSS= +32.000 MiB, VSS= +32.000 MiB]
+unmapped  RSS=  +2.129 MiB  VSS=+1198.402 MiB [delta RSS=  +0.039 MiB, VSS=  +0.000 MiB]
