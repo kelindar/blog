@@ -1,0 +1,27 @@
+=== RUN   TestBlogQueryScope
+=== RUN   TestBlogQueryScope/nil_selection
+    blog_query_scope_test.go:71: count=5, rows=[A B C D E]
+=== RUN   TestBlogQueryScope/empty_selection
+    blog_query_scope_test.go:71: count=0, rows=[]
+=== RUN   TestBlogQueryScope/empty_IDs
+    blog_query_scope_test.go:71: count=0, rows=[]
+=== RUN   TestBlogQueryScope/selected
+    blog_query_scope_test.go:71: count=3, rows=[A B C]
+=== RUN   TestBlogQueryScope/namespace_filter_alone
+    blog_query_scope_test.go:71: count=3, rows=[A C D]
+=== RUN   TestBlogQueryScope/selected_and_open
+    blog_query_scope_test.go:71: count=2, rows=[A C]
+=== RUN   TestBlogQueryScope/missing_tenant
+    blog_query_scope_test.go:71: count=3, rows=[A C F]
+=== NAME  TestBlogQueryScope
+    blog_query_scope_test.go:84: page 2, size 1: [C]
+--- PASS: TestBlogQueryScope (0.02s)
+    --- PASS: TestBlogQueryScope/nil_selection (0.00s)
+    --- PASS: TestBlogQueryScope/empty_selection (0.00s)
+    --- PASS: TestBlogQueryScope/empty_IDs (0.00s)
+    --- PASS: TestBlogQueryScope/selected (0.00s)
+    --- PASS: TestBlogQueryScope/namespace_filter_alone (0.00s)
+    --- PASS: TestBlogQueryScope/selected_and_open (0.00s)
+    --- PASS: TestBlogQueryScope/missing_tenant (0.00s)
+PASS
+ok  	github.com/kelindar/storage	0.080s
