@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="342" viewBox="0 0 780 342" role="img" aria-labelledby="title desc">
+<title id="title">Packed positions from a bitmap</title>
+<desc id="desc">Selected row IDs 2, 4, 63, 64, 65, 67, 130. Row 65 is absent. The other six map to packed offsets 0 through 5. CountTo 64 counts the three set bits before row 64.</desc>
+<rect width="780" height="342" rx="12" fill="#f3f6f8"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#20354a" text-anchor="middle">
+<text x="390" y="34" font-size="20" font-weight="700">From row ID to packed offset</text>
+<text x="390" y="57" font-size="13" fill="#475c70">Only selected row IDs are shown. Gaps contain zeros.</text>
+<g font-size="15" font-weight="600" text-anchor="end"><text x="118" y="111">Row ID</text><text x="118" y="173">Live bit</text><text x="118" y="235">Offset</text></g>
+<g font-size="16">
+<text x="175" y="111">2</text><text x="258" y="111">4</text><text x="341" y="111">63</text><text x="424" y="111">64</text><text x="507" y="111">65</text><text x="590" y="111">67</text><text x="673" y="111">130</text>
+<g fill="#d4edeb" stroke="#8dbbb5"><rect x="140" y="143" width="70" height="45" rx="6"/><rect x="223" y="143" width="70" height="45" rx="6"/><rect x="306" y="143" width="70" height="45" rx="6"/><rect x="389" y="143" width="70" height="45" rx="6"/><rect x="555" y="143" width="70" height="45" rx="6"/><rect x="638" y="143" width="70" height="45" rx="6"/></g>
+<rect x="472" y="143" width="70" height="45" rx="6" fill="#fff" stroke="#acb8c3"/>
+<text x="175" y="172">1</text><text x="258" y="172">1</text><text x="341" y="172">1</text><text x="424" y="172">1</text><text x="507" y="172" fill="#67788b">0</text><text x="590" y="172">1</text><text x="673" y="172">1</text>
+<g stroke="#afbfcd" fill="#e6edf5"><rect x="140" y="205" width="70" height="45" rx="6"/><rect x="223" y="205" width="70" height="45" rx="6"/><rect x="306" y="205" width="70" height="45" rx="6"/><rect x="389" y="205" width="70" height="45" rx="6"/><rect x="555" y="205" width="70" height="45" rx="6"/><rect x="638" y="205" width="70" height="45" rx="6"/></g>
+<text x="175" y="234">0</text><text x="258" y="234">1</text><text x="341" y="234">2</text><text x="424" y="234" font-weight="700">3</text><text x="507" y="234" font-size="13" fill="#67788b">absent</text><text x="590" y="234">4</text><text x="673" y="234">5</text>
+</g>
+<path d="M140 275 V286 H376 V275" stroke="#187971" stroke-width="2" fill="none"/>
+<path d="M391 286 H424 V258" stroke="#187971" stroke-width="2" fill="none"/><path d="M419 265 L424 257 L429 265" stroke="#187971" stroke-width="2" fill="none"/>
+<text x="258" y="312" font-size="15" font-weight="600" fill="#187971">CountTo(64) = 3</text>
+</g>
+</svg>
