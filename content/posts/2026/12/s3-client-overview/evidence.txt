@@ -1,0 +1,22 @@
+Reproduction
+------------
+Go 1.27.5, linux/amd64. Tested with github.com/kelindar/s3 v0.4.5
+(source commit ff444c3a068b26008fa34122afca0405630d3b8f).
+The test used a local checkout of that exact commit to avoid downloading the module again.
+
+Download example.go into an empty directory and run:
+    go mod init example.com/s3-overview
+    go get github.com/kelindar/s3@v0.4.5
+    go run example.go
+
+Output (assertions passed):
+local theme=light, HTTP requests=0
+S3 theme=light, written bytes=17, ETag present=true
+S3 theme=dark, written bytes=16, ETag present=true
+PUT /demo-bucket/settings.json
+GET /demo-bucket/settings.json
+PUT /demo-bucket/settings.json
+GET /demo-bucket/settings.json
+
+The mock is local and uses fake credentials. No AWS calls, latency, cost or
+third-party compatibility were measured.
