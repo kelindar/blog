@@ -1,0 +1,37 @@
+Top-k vector search benchmark
+=============================
+
+Source: kelindar/search revision 1bf24aa76e8069f4d71ff5bc9b2aea560eb5c579
+CPU: AMD EPYC 7763
+Platform: linux/amd64
+Go: 1.27.5
+GOMAXPROCS=1
+CGO_ENABLED=0
+
+Run from this bundle's example directory:
+
+  go get github.com/kelindar/search@1bf24aa76e8069f4d71ff5bc9b2aea560eb5c579
+  CGO_ENABLED=0 GOMAXPROCS=1 go test -v .
+  CGO_ENABLED=0 GOMAXPROCS=1 go test -run '^$' -bench '^BenchmarkTopK$' -benchmem -benchtime=300ms -count=3
+
+TestTopK and Example passed. Benchmark results (ns/op):
+
+  k=5       933392   1208519   1499263   520 B/op      3 allocs/op
+  k=10000   3653990  2490431   4177813   164280 B/op   3 allocs/op
+
+Medians: 1,208,519 ns (1.21 ms), 3,653,990 ns (3.65 ms).
+Larger-to-smaller median ratio: 3.02.
+164280 bytes / 1024 = 160.43 KiB, rounded to 160 KiB.
+
+The benchmark uses the same deterministic synthetic 10,000 x 384
+Q8 index and query. It copies an unchanged query to a preallocated
+buffer before each call because Search normalizes its input. The
+timed part therefore includes query preparation, scoring all 10,000
+vectors, heap maintenance, the final sort and results allocation.
+Index construction is excluded.
+
+Both queries run the same Search implementation. Requesting all
+10,000 results is not a standalone collect-and-sort algorithm or
+an ANN comparison. The number of returned results differs. Allocated
+bytes/op are not resident memory and do not include the stored index.
+No embedding model, external service, or recall benchmark is involved.
