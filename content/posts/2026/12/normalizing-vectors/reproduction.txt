@@ -1,0 +1,23 @@
+# Reproduction
+
+Go 1.27.5, Linux amd64. Search v0.6.0, source commit 1bf24aa76e8069f4d71ff5bc9b2aea560eb5c579. The current main at ec4900d317bc9d780243ddd6033bf1d4b3839319 has byte-identical index.go, go.mod and go.sum.
+Q8 codec dependency github.com/kelindar/floats v0.3.3. No embedding providers or API calls.
+
+Copy example.go into an empty directory, then run:
+
+    go mod init example
+    go get github.com/kelindar/search@v0.6.0
+    go run example.go
+
+Observed output:
+
+large: dot 150, cosine 0.600000
+aligned: dot 5, cosine 1.000000
+opposite: dot -5, cosine -1.000000
+Q8 aligned: 0.999878
+Q8 large: 0.598280
+Q8 opposite: -0.999878
+scaled query: identical scores and order
+slice after Add: [0.6 0.8]
+
+The example checks the returned rank order and equality of scores for the scaled query. The mathematical cosine is computed from the original float slices in float64. The returned Q8 scores depend on the quantization/implementation. This is a deterministic three-document illustration, not a retrieval accuracy or speed benchmark.
