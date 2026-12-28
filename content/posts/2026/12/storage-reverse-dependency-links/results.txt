@@ -1,0 +1,28 @@
+Go 1.27.5 linux/amd64; GOMAXPROCS=2
+Storage and SQLite driver v0.15.0
+SQLite source: https://github.com/kelindar/storage/tree/c58b81f46e5196522ab8278a38c17dec8f476a24/driver/sqlite
+Document mutation: https://github.com/kelindar/storage/blob/c58b81f46e5196522ab8278a38c17dec8f476a24/driver/sqlite/storage_queries.go
+Link replacement/validation and reverse queries: https://github.com/kelindar/storage/blob/c58b81f46e5196522ab8278a38c17dec8f476a24/driver/sqlite/storage_links.go
+
+Reproduce with example_test.go downloaded from the article:
+  git clone https://github.com/kelindar/storage.git
+  cd storage
+  git checkout driver/sqlite/v0.15.0
+  cd driver/sqlite
+  cp /path/to/example_test.go blog_links_test.go
+  GOMAXPROCS=2 go test -run '^TestBlogReverseLinks$' -count=1 -v .
+
+The module requires github.com/kelindar/storage v0.15.0. The ephemeral SQLite
+test creates three dataset records and one report. Each check fetches the
+document and reads reverse links for all three targets, asserting the correct
+source URN/path/dependency kind. A cross-tenant update returns the expected
+validation error and leaves the stored report pointing to February and the
+reverse index unchanged. No PostgreSQL or live application test.
+
+=== RUN   TestBlogReverseLinks
+    blog_links_test.go:65: created: January links=1, February links=0, foreign links=0
+    blog_links_test.go:69: switched: January links=0, February links=1, foreign links=0
+    blog_links_test.go:74: rejected edit rolled back: January links=0, February links=1, foreign links=0
+--- PASS: TestBlogReverseLinks (0.04s)
+PASS
+ok   github.com/kelindar/storage/driver/sqlite  0.078s

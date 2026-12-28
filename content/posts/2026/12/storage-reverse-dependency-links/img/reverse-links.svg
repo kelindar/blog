@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="356" viewBox="0 0 780 356">
+<rect width="780" height="356" rx="16" fill="#f2f5f7"/>
+<g font-family="Arial,sans-serif" fill="#253746">
+<text x="390" y="34" font-size="21" font-weight="bold" text-anchor="middle">The reverse index follows the saved document</text>
+<g text-anchor="middle">
+<rect x="28" y="57" width="346" height="203" rx="9" fill="#fff" stroke="#b5c6d0"/>
+<rect x="406" y="57" width="346" height="203" rx="9" fill="#fff" stroke="#b5c6d0"/>
+<text x="201" y="80" font-size="17" font-weight="bold">Initially</text><text x="579" y="80" font-size="17" font-weight="bold">After switching dataset</text>
+<rect x="118" y="94" width="166" height="45" rx="7" fill="#dceaf6"/><text x="201" y="122" font-size="17" font-weight="bold">Report</text>
+<rect x="496" y="94" width="166" height="45" rx="7" fill="#dceaf6"/><text x="579" y="122" font-size="17" font-weight="bold">Report</text>
+<path d="M201 139 L120 177 m8 -11 -8 11 13 1 M579 139 L660 177 m-13 1 13-1-8-11" stroke="#486a85" stroke-width="2" fill="none"/>
+<rect x="43" y="183" width="147" height="56" rx="7" fill="#d8efec"/><text x="116.5" y="205" font-size="16" font-weight="bold">January</text><text x="116.5" y="226" font-size="14">1 incoming link</text>
+<rect x="207" y="183" width="151" height="56" rx="7" fill="#f0f2f4"/><text x="282.5" y="205" font-size="16">February</text><text x="282.5" y="226" font-size="14">0 incoming links</text>
+<rect x="421" y="183" width="147" height="56" rx="7" fill="#f0f2f4"/><text x="494.5" y="205" font-size="16">January</text><text x="494.5" y="226" font-size="14">0 incoming links</text>
+<rect x="585" y="183" width="151" height="56" rx="7" fill="#d8efec"/><text x="660.5" y="205" font-size="16" font-weight="bold">February</text><text x="660.5" y="226" font-size="14">1 incoming link</text>
+<rect x="127" y="281" width="526" height="55" rx="8" fill="#f7e8df" stroke="#d3ad94"/><text x="390" y="302" font-size="17" font-weight="bold">Rejected cross-tenant edit</text><text x="390" y="323" font-size="14">Rollback preserves the report and February’s incoming link.</text>
+</g></g></svg>
