@@ -1,0 +1,36 @@
+Measurement and source notes
+
+Dispatcher source used in the article:
+https://github.com/kelindar/event/blob/615f1cc28713af378fabdee81df9f055bc843265/event.go
+
+Published measurements (not rerun for this draft):
+https://github.com/kelindar/event/blob/615f1cc28713af378fabdee81df9f055bc843265/README.md#benchmarks
+https://github.com/kelindar/event/blob/615f1cc28713af378fabdee81df9f055bc843265/bench/main.go
+
+One topic and one subscriber: 38.7 ns per counted callback, 25.9 million counted callbacks/sec.
+One topic and 10 subscribers: 13.0 ns per counted callback, 77.1 million counted callbacks/sec.
+The README lists a 13th Gen Intel Core i7-13700K. OS, GOMAXPROCS and exact Go toolchain for the published run are not recorded. The benchmark module specifies Go 1.24.2.
+
+The harness calls event.Emit for each topic, and each subscriber increments an atomic counter. It returns the count using Swap(0). The benchmark library divides elapsed wall-clock time by the accumulated count, using mean time/op across 100 samples (default duration 10ms per sample). See https://github.com/kelindar/bench/blob/v0.2.0/bench.go. There is no explicit end-of-sample drain barrier, so callbacks can cross sample boundaries. These are aggregate throughput figures, not enqueue latency, exact end-to-end latency, or independent per-subscriber rates. The channel comparator uses capacity-one channels; the published comparison does not isolate batching from different buffer depths or the other implementation differences.
+
+To reproduce using a Go toolchain that supports Go 1.24.2 or newer:
+  git clone https://github.com/kelindar/event.git
+  cd event
+  git checkout 615f1cc28713af378fabdee81df9f055bc843265
+  go test ./...
+  cd bench
+  go run .
+
+For the standalone example, save example.go to an empty directory and run:
+  go mod init event-example
+  go get github.com/kelindar/event@615f1cc28713af378fabdee81df9f055bc843265
+  go run .
+
+Verified output with Go 1.27.5 on Linux amd64 (order unspecified):
+  invalidate 42
+  record 42
+
+The numerical examples in the article are arithmetic, not measurements:
+  500,000 events/s * 0.0005s = 250 events per ideal tick interval.
+  (2,000 arrivals/s - 500 processed/s) * 10s = 15,000 unfinished events, assuming constant rates, no initial backlog and no throttling.
+  50,000 values * 8 bytes / 1024 = 390.625 KiB of logical event payload in one incoming queue; excludes the working batch, unused capacity, and referenced memory.

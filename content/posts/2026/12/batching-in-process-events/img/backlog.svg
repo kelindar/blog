@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 355" role="img" aria-labelledby="title desc">
+  <title id="title">Backlog under steady load</title>
+  <desc id="desc">At 2,000 arrivals per second and 500 completions per second, unfinished events rise at 1,500 per second. After ten seconds there are 15,000 unfinished events in an idealized system without throttling.</desc>
+  <rect width="720" height="355" rx="12" fill="#f8fafc"/>
+  <g font-family="system-ui,sans-serif" fill="#172554">
+    <text x="24" y="34" font-size="21" font-weight="600">When arrivals outrun the handler</text>
+    <text x="24" y="60" font-size="15" fill="#334155">Constant rates, no throttling</text>
+    <g transform="translate(84 87)">
+      <g stroke="#cbd5e1" stroke-dasharray="4 4">
+        <path d="M0 0H540 M0 50H540 M0 100H540 M0 150H540"/>
+      </g>
+      <path d="M0 0V200H540" fill="none" stroke="#475569" stroke-width="2"/>
+      <g text-anchor="end" font-size="15" fill="#475569">
+        <text x="-10" y="5">20k</text><text x="-10" y="55">15k</text><text x="-10" y="105">10k</text><text x="-10" y="155">5k</text><text x="-10" y="205">0</text>
+      </g>
+      <path d="M0 200L540 0L540 150Z" fill="#dbeafe"/>
+      <path d="M0 200L540 0" fill="none" stroke="#1d4ed8" stroke-width="4"/>
+      <path d="M0 200L540 150" fill="none" stroke="#047857" stroke-width="4"/>
+      <g font-size="15" text-anchor="middle" fill="#475569"><text x="0" y="224">0s</text><text x="270" y="224">5s</text><text x="540" y="224">10s</text></g>
+      <text x="530" y="20" text-anchor="end" font-size="16" fill="#1d4ed8" font-weight="600">20,000 arrived</text>
+      <text x="530" y="174" text-anchor="end" font-size="16" fill="#047857" font-weight="600">5,000 processed</text>
+      <path d="M551 4V146" stroke="#334155" stroke-width="2"/><path d="M545 4H557 M545 146H557" stroke="#334155" stroke-width="2"/>
+      <text x="360" y="93" font-size="21" font-weight="600" text-anchor="middle" fill="#172554">15,000</text>
+      <text x="360" y="114" font-size="16" text-anchor="middle" fill="#334155">unfinished</text>
+    </g>
+  </g>
+</svg>
