@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 298" role="img" aria-labelledby="title desc">
+  <title id="title">Delete only a lease owned by the attempted owner</title><desc id="desc">Both cases start with worker B owning the catalog lease. Deletion by name alone removes B's row. Deletion by name and A's token affects zero rows and B keeps its lease.</desc>
+  <rect width="720" height="298" rx="12" fill="#f8fafc"/>
+  <g font-family="system-ui,sans-serif" fill="#172554">
+    <text x="24" y="35" font-size="22" font-weight="600">A's cleanup arrives after B acquired the lease</text>
+    <g font-size="17" text-anchor="middle">
+      <rect x="30" y="57" width="306" height="213" rx="10" fill="#fff" stroke="#cbd5e1"/>
+      <rect x="384" y="57" width="306" height="213" rx="10" fill="#fff" stroke="#cbd5e1"/>
+      <text x="183" y="86" font-weight="600">Delete by name only</text>
+      <text x="537" y="86" font-weight="600">Delete by name and owner</text>
+      <rect x="65" y="105" width="236" height="42" rx="6" fill="#dbeafe" stroke="#1d4ed8"/>
+      <rect x="419" y="105" width="236" height="42" rx="6" fill="#dbeafe" stroke="#1d4ed8"/>
+      <text x="183" y="132">catalog · owner B</text>
+      <text x="537" y="132">catalog · owner B</text>
+      <path d="M183 152V173 M537 152V173" stroke="#475569" stroke-width="2"/>
+      <rect x="65" y="180" width="236" height="42" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-dasharray="5 4"/>
+      <text x="183" y="207" fill="#991b1b" font-weight="600">Row deleted</text>
+      <rect x="419" y="180" width="236" height="42" rx="6" fill="#dcfce7" stroke="#047857"/>
+      <text x="537" y="207" fill="#065f46" font-weight="600">catalog · owner B</text>
+      <text x="183" y="247" fill="#991b1b">1 row deleted incorrectly</text>
+      <text x="537" y="247" fill="#065f46">0 rows deleted</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 365" role="img" aria-labelledby="title desc">
+  <title id="title">A committed lease with a lost response</title><desc id="desc">Worker A writes a lease. The database commits it but cancellation prevents the successful result reaching A. Worker B then tries the same resource and sees a lease held by A.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#334155"/></marker></defs>
+  <rect width="720" height="365" rx="12" fill="#f8fafc"/>
+  <g font-family="system-ui,sans-serif" fill="#172554">
+    <text x="24" y="34" font-size="22" font-weight="600">The write happened. The result was lost.</text>
+    <rect x="32" y="55" width="142" height="44" rx="7" fill="#e0f2fe" stroke="#0369a1"/><text x="103" y="83" text-anchor="middle" font-size="17" font-weight="600">Worker A</text>
+    <rect x="289" y="55" width="142" height="44" rx="7" fill="#dbeafe" stroke="#1e40af"/><text x="360" y="83" text-anchor="middle" font-size="17" font-weight="600">Database</text>
+    <rect x="546" y="55" width="142" height="44" rx="7" fill="#e0f2fe" stroke="#0369a1"/><text x="617" y="83" text-anchor="middle" font-size="17" font-weight="600">Worker B</text>
+    <g stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"><path d="M103 99V314 M360 99V314 M617 99V314"/></g>
+    <g font-size="16" text-anchor="middle">
+      <path d="M103 126H358" stroke="#334155" stroke-width="2" marker-end="url(#a)"/><text x="231" y="118">Acquire catalog</text>
+      <rect x="252" y="138" width="216" height="42" rx="6" fill="#dcfce7" stroke="#047857"/>
+      <text x="360" y="164" fill="#065f46" font-weight="600">Committed · owner A</text>
+      <path d="M360 202H227" stroke="#047857" stroke-width="2" stroke-dasharray="5 4"/>
+      <path d="M221 194L237 210 M237 194L221 210" stroke="#b91c1c" stroke-width="3"/>
+      <text x="293" y="194" fill="#065f46">Success</text>
+      <rect x="32" y="219" width="142" height="48" rx="7" fill="#fee2e2" stroke="#b91c1c"/>
+      <text x="103" y="239" fill="#991b1b" font-weight="600">Cancellation</text><text x="103" y="257" fill="#991b1b">No result</text>
+      <path d="M617 247H362" stroke="#334155" stroke-width="2" marker-end="url(#a)"/><text x="488" y="240">Acquire catalog</text>
+      <path d="M360 291H615" stroke="#334155" stroke-width="2" marker-end="url(#a)"/><text x="488" y="282">Already held by A</text>
+      <rect x="190" y="326" width="340" height="30" rx="7" fill="#fff7ed" stroke="#c2410c"/>
+      <text x="360" y="347" fill="#9a3412" font-weight="600">B waits until release or expiry</text>
+    </g>
+  </g>
+</svg>
