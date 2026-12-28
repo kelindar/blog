@@ -14,3 +14,17 @@ CPU at same second: 0.6
 request deltas at same second: 8
 raw: 60 time points, 1000 observations, min 1, max 1000, p95 950.00, 5271 encoded bytes
 compacted: 1 time points, 1000 observations, min 1, max 1000, p95 943.40, 261 encoded bytes
+
+Three additional runs of a freshly built executable:
+CPU at same second: 0.6
+request deltas at same second: 8
+raw: 60 time points, 1000 observations, min 1, max 1000, p95 950.00, 5112 encoded bytes
+compacted: 1 time points, 1000 observations, min 1, max 1000, p95 943.40, 261 encoded bytes
+CPU at same second: 0.6
+request deltas at same second: 8
+raw: 60 time points, 1000 observations, min 1, max 1000, p95 950.00, 5241 encoded bytes
+compacted: 1 time points, 1000 observations, min 1, max 1000, p95 943.40, 261 encoded bytes
+CPU at same second: 0.6
+request deltas at same second: 8
+raw: 60 time points, 1000 observations, min 1, max 1000, p95 950.00, 5469 encoded bytes
+compacted: 1 time points, 1000 observations, min 1, max 1000, p95 943.40, 261 encoded bytes
