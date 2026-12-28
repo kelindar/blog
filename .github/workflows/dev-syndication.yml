@@ -14,16 +14,63 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  syndicate:
+  render:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    outputs:
+      sha: ${{ steps.render.outputs.sha }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
-          persist-credentials: false
+          ref: ${{ github.sha }}
       - run: python -m pip install --disable-pip-version-check PyYAML==6.0.3
       - run: python -m unittest discover -s scripts -p test_dev_syndication.py
+      - name: Install renderer for a draft
+        run: |
+          if [ -f syndication/dev.json ] && [ "$(jq -r '.action' syndication/dev.json)" = draft ]; then
+            if ! command -v inkscape >/dev/null; then
+              sudo apt-get update
+              sudo apt-get install -y --no-install-recommends inkscape
+            fi
+            inkscape --version
+          fi
+      - name: Render and commit selected diagrams
+        id: render
+        shell: bash
+        run: |
+          set -euo pipefail
+          remote_main() { git ls-remote origin refs/heads/main | cut -f1; }
+          test "$(remote_main)" = "$GITHUB_SHA"
+          python scripts/dev_syndication.py --render-diagrams > "$RUNNER_TEMP/dev-pngs"
+          while IFS= read -r path; do
+            [[ "$path" =~ ^content/posts/[0-9]{4}/[0-9]{2}/[a-z0-9-]+/([A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\.png$ ]]
+            git add -- "$path"
+          done < "$RUNNER_TEMP/dev-pngs"
+          if ! git diff --cached --quiet; then
+            git diff --cached --name-only
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Render selected DEV diagrams"
+            git push origin HEAD:refs/heads/main
+          fi
+          sha=$(git rev-parse HEAD)
+          test "$(remote_main)" = "$sha"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+  syndicate:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ needs.render.outputs.sha }}
+          persist-credentials: false
+      - run: python -m pip install --disable-pip-version-check PyYAML==6.0.3
       - run: python scripts/dev_syndication.py
         env:
+          EXPECTED_MAIN_SHA: ${{ needs.render.outputs.sha }}
           DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
