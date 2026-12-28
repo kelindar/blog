@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="390" viewBox="0 0 780 390" role="img" aria-labelledby="title desc">
+<title id="title">Two reservations from the same optimistic version</title><desc id="desc">A and B read three copies at version one. A writes one copy at version two. B's stale version one update is rejected. B refetches version two and cannot reserve two copies.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#475569"/></marker></defs>
+<rect x="0" y="0" width="780" height="390" rx="12" fill="#f8fafc"/>
+<g font-family="Arial, sans-serif" fill="#172334">
+<text x="390" y="32" text-anchor="middle" font-size="22" font-weight="700">Update only the version you read</text>
+<rect x="280" y="48" width="220" height="54" rx="6" fill="#e0eaf5" stroke="#7894b0"/>
+<text x="390" y="70" text-anchor="middle" font-size="17" font-weight="700">Database: v1</text><text x="390" y="90" text-anchor="middle" font-size="16">3 copies</text>
+<path d="M330 102V116H190V135M450 102V116H590V135" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow)" fill="none"/>
+<rect x="40" y="145" width="300" height="63" rx="6" fill="#fff" stroke="#94a3b8"/>
+<text x="190" y="169" text-anchor="middle" font-size="18" font-weight="700">Request A</text><text x="190" y="191" text-anchor="middle" font-size="16">v1: 3 − 2 = 1</text>
+<rect x="440" y="145" width="300" height="63" rx="6" fill="#fff" stroke="#94a3b8"/>
+<text x="590" y="169" text-anchor="middle" font-size="18" font-weight="700">Request B</text><text x="590" y="191" text-anchor="middle" font-size="16">v1: 3 − 2 = 1</text>
+<path d="M190 208V227M590 208V227" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="40" y="237" width="300" height="62" rx="6" fill="#e0f2ed" stroke="#0f766e"/>
+<text x="190" y="261" text-anchor="middle" font-size="17" font-weight="700" fill="#0f766e">Commit succeeds</text><text x="190" y="283" text-anchor="middle" font-size="16">Database v2: 1 copy</text>
+<rect x="440" y="237" width="300" height="62" rx="6" fill="#fee2e2" stroke="#c55b5b"/>
+<text x="590" y="261" text-anchor="middle" font-size="17" font-weight="700" fill="#991b1b">Conflict: v1 ≠ v2</text><text x="590" y="283" text-anchor="middle" font-size="16">No change committed</text>
+<path d="M340 267H432" stroke="#475569" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<path d="M590 299V318" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="440" y="328" width="300" height="42" rx="6" fill="#fff" stroke="#94a3b8"/>
+<text x="590" y="354" text-anchor="middle" font-size="16" font-weight="700">Refetch: 1 copy, cannot reserve 2</text>
+<text x="190" y="333" font-size="16" text-anchor="middle" fill="#0f766e" font-weight="700">One successful reservation</text>
+</g></svg>
