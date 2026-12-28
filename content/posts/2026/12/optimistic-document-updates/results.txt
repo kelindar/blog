@@ -1,0 +1,48 @@
+Reproduction: optimistic document updates
+========================================
+
+Source checkout: https://github.com/kelindar/storage
+Revision: c58b81f46e5196522ab8278a38c17dec8f476a24
+This commit has the SQLite driver v0.15.0 tag. Its root go.mod
+uses the local driver module, so these tests run against the exact
+source checkout, including that driver. Go 1.27.5 linux/amd64,
+GOMAXPROCS=2, ephemeral SQLite database; no external services.
+
+Save example_test.go from the article, then:
+
+git clone https://github.com/kelindar/storage
+cd storage
+git checkout c58b81f46e5196522ab8278a38c17dec8f476a24
+cp /path/to/example_test.go blog_cas_test.go
+GOMAXPROCS=2 go test -v -run '^TestBlogCAS$' .
+
+Actual output:
+
+=== RUN   TestBlogCAS
+=== RUN   TestBlogCAS/stale_update
+    blog_cas_test.go:82: start=3, A=2 reserved, B=conflict, retry=not enough stock, final=1
+=== RUN   TestBlogCAS/retry_after_unrelated_edit
+    blog_cas_test.go:105: callback ran 2 times; title="Notebook (blue)"; available=1
+--- PASS: TestBlogCAS (0.02s)
+    --- PASS: TestBlogCAS/stale_update (0.01s)
+    --- PASS: TestBlogCAS/retry_after_unrelated_edit (0.00s)
+PASS
+ok  github.com/kelindar/storage  0.032s
+
+The first scenario deterministically loads two independent snapshots
+before either update. The first succeeds, the stale second returns
+ErrConflict, and a fresh Patch attempt rejects insufficient stock.
+The second scenario wraps Storage.Update only to inject a real
+competing SQLite update before the first PATCH attempt. It counts
+callback invocations as test instrumentation. The real patch should
+only mutate the supplied object and be safe to run again.
+
+This is not a throughput or concurrency benchmark. Wall times above
+are test output, not performance claims. It verifies the public Go
+API and SQLite driver's actual behavior. PostgreSQL behavior is
+source-described, not locally executed in this example.
+
+Source references:
+https://github.com/kelindar/storage/blob/c58b81f46e5196522ab8278a38c17dec8f476a24/storage.go
+https://github.com/kelindar/storage/blob/c58b81f46e5196522ab8278a38c17dec8f476a24/driver/sqlite/storage_queries.go
+https://github.com/kelindar/storage/blob/c58b81f46e5196522ab8278a38c17dec8f476a24/driver/pgsql/storage_queries.go
