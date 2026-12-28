@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" font-family="Arial,sans-serif">
+<rect width="760" height="350" rx="18" fill="#f2f5f8"/>
+<text x="380" y="34" text-anchor="middle" font-size="21" font-weight="bold" fill="#172b42">Same timestamp, different meaning</text>
+<g fill="#fff" stroke="#b9c6d4"><rect x="20" y="57" width="228" height="255" rx="10"/><rect x="266" y="57" width="228" height="255" rx="10"/><rect x="512" y="57" width="228" height="255" rx="10"/></g>
+<g fill="#172b42" font-size="17" text-anchor="middle">
+<text x="134" y="89" font-weight="bold">Sample</text><text x="134" y="115">CPU utilization</text>
+<text x="380" y="89" font-weight="bold">Counter</text><text x="380" y="115">Requests completed</text>
+<text x="626" y="89" font-weight="bold">Sketch</text><text x="626" y="115">Request durations</text>
+<text x="134" y="164">0.4 then 0.6</text><text x="380" y="164">3 then 5</text><text x="626" y="164">12, 13, 80 ms</text>
+<g fill="#d6eee9"><rect x="43" y="191" width="182" height="62" rx="8"/><rect x="289" y="191" width="182" height="62" rx="8"/><rect x="535" y="191" width="182" height="62" rx="8"/></g>
+<text x="134" y="230" font-size="24" font-weight="bold">0.6</text><text x="380" y="230" font-size="24" font-weight="bold">8</text>
+<g fill="#bed9ec"><rect x="565" y="214" width="28" height="25"/><rect x="611" y="214" width="28" height="25"/><rect x="657" y="214" width="28" height="25"/></g>
+<text x="579" y="233" font-size="13">12</text><text x="625" y="233" font-size="13">13</text><text x="671" y="233" font-size="13">80</text>
+<text x="134" y="280" font-size="15">Latest value</text><text x="380" y="280" font-size="15">Sum of deltas</text><text x="626" y="280" font-size="15">Distribution</text>
+</g>
+</svg>
