@@ -1,0 +1,18 @@
+# Reproduction
+
+Go 1.27.5, Linux amd64. Search v0.6.0 source commit 1bf24aa76e8069f4d71ff5bc9b2aea560eb5c579. As of the run, main ec4900d317bc9d780243ddd6033bf1d4b3839319 has identical index.go, index_codec.go and go.mod. This example uses the core Search module only, with no embedding providers or network calls.
+
+In an empty directory, save example.go and run:
+
+    go mod init example
+    go get github.com/kelindar/search@v0.6.0
+    go run example.go
+
+Observed output:
+
+snapshot: 84 bytes, version 2
+84 truncated prefixes rejected; original index preserved
+version gate: unsupported version: 1
+complete retry: 84 bytes, 2 rows, best match second
+
+A one-row two-dimensional original index stays byte-identical after every proper prefix of the new 84-byte three-dimensional snapshot, including the empty prefix. The example checks that each prefix returns an error and the original query still returns "original". It also checks rejection of a deliberately modified version byte (this isn't a genuine version 1 file). The complete retry checks the exact byte representation, new row count, and a three-dimensional query returning "second". No claims about arbitrary bit corruption, file replacement atomicity, checksums, or concurrency are made. WriteTo/ReadFrom use the uncompressed binary format.
