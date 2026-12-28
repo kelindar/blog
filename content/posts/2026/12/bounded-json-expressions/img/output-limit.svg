@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="320" viewBox="0 0 780 320" role="img" aria-label="An accepted JSON input and small expression pass evaluation, but an oversized result is rejected">
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6" fill="#526779"/></marker></defs>
+  <rect x="1" y="1" width="778" height="318" rx="12" fill="#f4f7fa" stroke="#d9e0e9"/>
+  <g font-family="Arial, sans-serif" fill="#142538">
+    <text x="24" y="38" font-size="23" font-weight="bold">A small expression can make a large result</text>
+    <rect x="24" y="66" width="219" height="120" rx="8" fill="#e6f4ef" stroke="#74ab98"/>
+    <text x="40" y="95" font-size="19" font-weight="bold">Input</text>
+    <text x="40" y="128" font-size="23" fill="#137969">131,084 bytes</text>
+    <text x="40" y="156" font-size="18">Below 256 KiB limit</text>
+    <path d="M250 126H272" stroke="#526779" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <rect x="283" y="66" width="210" height="120" rx="8" fill="#e8edf5" stroke="#a3b7d4"/>
+    <text x="299" y="95" font-size="19" font-weight="bold">Evaluate</text>
+    <text x="299" y="128" font-size="20">repeat(value, 2)</text>
+    <text x="299" y="156" font-size="18" fill="#536675">Duplicate the string</text>
+    <path d="M500 126H522" stroke="#526779" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <rect x="533" y="66" width="223" height="120" rx="8" fill="#f6e9e5" stroke="#c18a78"/>
+    <text x="549" y="95" font-size="19" font-weight="bold">Result size</text>
+    <text x="549" y="128" font-size="23" fill="#a24732">262,146 bytes</text>
+    <text x="549" y="156" font-size="18">Exceeds 256 KiB limit</text>
+    <path d="M645 191V216" stroke="#526779" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <rect x="283" y="227" width="473" height="66" rx="8" fill="#fff" stroke="#c18a78"/>
+    <text x="299" y="255" font-size="20" fill="#a24732" font-weight="bold">limit_exceeded</text>
+    <text x="299" y="280" font-size="18">Return a typed error, not a partial result.</text>
+  </g>
+</svg>
