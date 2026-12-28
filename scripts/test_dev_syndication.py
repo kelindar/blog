@@ -1,5 +1,11 @@
 import copy
+import io
+import struct
 import unittest
+import zlib
+from contextlib import redirect_stdout
+from pathlib import Path
+from unittest.mock import patch
 from datetime import datetime, timezone
 
 import dev_syndication as dev
@@ -13,7 +19,7 @@ draft: false
 ---
 
 A [local article](/posts/2021/06/column/), [example](example.go),
-![diagram](img/local.svg) and [repo](https://github.com/kelindar/table).
+![diagram](img/local.svg), [SVG source](img/local.svg) and [repo](https://github.com/kelindar/table).
 [ref]: evidence.txt
 
 \x60\x60\x60go
@@ -24,14 +30,30 @@ Inline code: \x60[x](not-a-link)\x60.
 """
 
 
+SVG = b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><rect width="1" height="1"/></svg>'
+
+
+def png(pixel=0):
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 2, 2, 8, 0, 0, 0, 0))
+            + chunk(b"IDAT", zlib.compress(bytes([0, pixel, pixel, 0, pixel, pixel])))
+            + chunk(b"IEND", b""))
+
+
 class PrepareTest(unittest.TestCase):
     def test_links_and_disclosure(self):
-        article, urls = dev.prepare(SOURCE, PATH, ["go"], NOW)
+        sources = {}
+        article, urls = dev.prepare(SOURCE, PATH, ["go"], NOW, sources)
         base = "https://kelindar.dev/posts/2026/12/example/"
         self.assertEqual(article["canonical_url"], base)
-        for path in ("example.go", "img/local.svg", "evidence.txt"):
+        for path in ("example.go", "img/local.svg", "img/local.dev.png", "evidence.txt"):
             self.assertIn(base + path, article["body_markdown"])
             self.assertIn(base + path, urls)
+        self.assertIn(f"![diagram]({base}img/local.dev.png)", article["body_markdown"])
+        self.assertIn(f"[SVG source]({base}img/local.svg)", article["body_markdown"])
+        self.assertEqual(sources, {base + "img/local.dev.png": base + "img/local.svg"})
         self.assertIn("https://kelindar.dev/posts/2021/06/column/", urls)
         self.assertIn("https://github.com/kelindar/table", article["body_markdown"])
         self.assertIn('literal := "[x](not-a-link)"', article["body_markdown"])
@@ -54,7 +76,9 @@ class PrepareTest(unittest.TestCase):
                              (SOURCE, "content/posts/2026/12/../index.md"),
                              (SOURCE.replace("draft: false", "draft: false\nurl: /elsewhere/"), PATH),
                              (SOURCE + "\n<img src=\"relative.png\">\n", PATH),
-                             (SOURCE + "\n{{< figure src=\"relative.png\" >}}\n", PATH)):
+                             (SOURCE + "\n{{< figure src=\"relative.png\" >}}\n", PATH),
+                             (SOURCE + "\n![external](https://other.example/img.svg)\n", PATH),
+                             (SOURCE + "\n![ref][diagram]\n[diagram]: img/reference.svg\n", PATH)):
             with self.subTest(path=path), self.assertRaises(ValueError):
                 dev.prepare(source, path, ["go"], NOW)
 
@@ -64,13 +88,64 @@ class PrepareTest(unittest.TestCase):
 
         def fetch(url):
             seen.append(url)
+            if url.endswith(".png"):
+                return png()
             return f'<link rel="canonical" href="{article["canonical_url"]}"><meta property="og:title" content="{article["title"]}">'.encode()
 
-        dev.verify_live(article, urls, fetch)
+        png_url = article["canonical_url"] + "img/local.dev.png"
+        dev.verify_live(article, urls, fetch, {png_url: (SVG, png())})
+        for invalid in (b"<html>404</html>", png(255), png()[:-4]):
+            with self.assertRaises(ValueError):
+                dev.verify_live(article, urls, lambda url: invalid if url == png_url else fetch(url),
+                                {png_url: (SVG, png())})
         self.assertEqual(set(seen), urls | {article["canonical_url"]})
         for html in (b"<html>not published</html>", b'<link rel="canonical" href="https://elsewhere.com/">'):
             with self.assertRaises(ValueError):
                 dev.verify_live(article, urls, lambda _: html)
+
+
+class DiagramTest(unittest.TestCase):
+    def test_render_only_sibling_png_and_reuse_existing(self):
+        sources = {}
+        article, _ = dev.prepare(SOURCE, PATH, ["go"], NOW, sources)
+        bundle = Path(PATH).parent
+        svg_path = bundle / "img/local.svg"
+        png_path = bundle / "img/local.dev.png"
+        ordinary = bundle / "img/local.png"
+        files = {svg_path: SVG, ordinary: b"existing blog image"}
+        out = io.StringIO()
+        with patch.object(dev.Path, "read_bytes", lambda path: files[path]), \
+             patch.object(dev.Path, "exists", lambda path: path in files), \
+             patch.object(dev.Path, "write_bytes", lambda path, data: files.update({path: data})), \
+             patch.object(dev, "render_diagram", return_value=png()) as render, redirect_stdout(out):
+            assets = dev.diagram_assets(bundle, article["canonical_url"], sources, render=True)
+            self.assertEqual(out.getvalue(), str(png_path) + "\n")
+            self.assertEqual(files[svg_path], SVG)
+            self.assertEqual(files[ordinary], b"existing blog image")
+            self.assertEqual(files[png_path], png())
+            self.assertEqual(assets[article["canonical_url"] + "img/local.dev.png"], (SVG, png()))
+            out.truncate(0)
+            out.seek(0)
+            dev.diagram_assets(bundle, article["canonical_url"], sources, render=True)
+            self.assertEqual(out.getvalue(), "")
+            render.reset_mock()
+            dev.diagram_assets(bundle, article["canonical_url"], sources, render=False)
+            render.assert_not_called()
+
+    def test_dimensions_and_asset_hash(self):
+        self.assertEqual(dev.svg_dimensions(SVG), (2, 2))
+        self.assertEqual(dev.png_dimensions(png()), (2, 2))
+        article, _ = dev.prepare(SOURCE, PATH, ["go"], NOW)
+        url = article["canonical_url"] + "img/local.dev.png"
+        sha = dev.payload_sha(article, {url: (SVG, png())})
+        self.assertNotEqual(sha, dev.payload_sha(article, {url: (SVG + b" ", png())}))
+        self.assertNotEqual(sha, dev.payload_sha(article, {url: (SVG, png(255))}))
+        with patch.object(dev.subprocess, "run") as execute:
+            execute.return_value.stdout = png()
+            self.assertEqual(dev.render_diagram(SVG, (2, 2)), png())
+            self.assertIn("--export-width=2", execute.call_args.args[0])
+            with self.assertRaises(ValueError):
+                dev.render_diagram(SVG, (4, 4))
 
 
 class Fake:
@@ -166,6 +241,16 @@ class ReconcileTest(unittest.TestCase):
         fake.rows[0]["body_markdown"] += "Changed after preview."
         with self.assertRaises(ValueError):
             self.publish(fake, row)
+        self.assertEqual(len(fake.writes), 1)
+
+    def test_changed_diagram_cannot_publish_old_preview(self):
+        fake = Fake()
+        row, _ = self.draft(fake)
+        url = self.article["canonical_url"] + "img/local.dev.png"
+        sha = dev.payload_sha(self.article, {url: (SVG, png())})
+        with self.assertRaises(ValueError):
+            dev.reconcile(fake, "roman", self.article, "publish", row["id"], sha,
+                          {url: (SVG, png(255))})
         self.assertEqual(len(fake.writes), 1)
 
     def test_authenticated_list_requires_complete_body_and_tags(self):
