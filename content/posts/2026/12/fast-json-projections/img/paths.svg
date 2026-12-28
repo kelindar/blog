@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 304" role="img" aria-labelledby="title desc">
+<title id="title">Two paths for evaluation</title><desc id="desc">Both paths validate JSON. The general VM path runs expression bytecode and normalizes and marshals the output. The specialized projection instead extracts selected paths and appends JSON directly, then validates output.</desc><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#334155"/></marker></defs><rect width="720" height="304" rx="12" fill="#f8fafc"/>
+<g font-family="system-ui,sans-serif" fill="#172554"><text x="24" y="35" font-size="21" font-weight="600">The compiler can choose a simpler route</text>
+<rect x="24" y="54" width="672" height="34" rx="6" fill="#e2e8f0" stroke="#64748b"/><text x="360" y="76" text-anchor="middle" font-size="16">Validate input JSON</text>
+<text x="180" y="118" text-anchor="middle" font-size="17" font-weight="600">General expression</text><text x="540" y="118" text-anchor="middle" font-size="17" font-weight="600">Simple projection</text>
+<path d="M180 88V99 M540 88V99" stroke="#334155" stroke-width="2"/>
+<rect x="24" y="129" width="312" height="38" rx="7" fill="#dbeafe" stroke="#1d4ed8"/><text x="180" y="154" font-size="16" text-anchor="middle">Run VM program</text><rect x="384" y="129" width="312" height="38" rx="7" fill="#dcfce7" stroke="#047857"/><text x="540" y="154" font-size="16" text-anchor="middle">Look up JSON paths</text>
+<path d="M180 167V183 M540 167V183" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<rect x="24" y="185" width="312" height="40" rx="7" fill="#dbeafe" stroke="#1d4ed8"/><text x="180" y="210" font-size="16" text-anchor="middle">Normalize and marshal value</text><rect x="384" y="185" width="312" height="40" rx="7" fill="#dcfce7" stroke="#047857"/><text x="540" y="210" font-size="16" text-anchor="middle">Append JSON directly</text>
+<path d="M180 225V249 M540 225V249" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<rect x="24" y="251" width="672" height="34" rx="6" fill="#e2e8f0" stroke="#64748b"/><text x="360" y="273" text-anchor="middle" font-size="16">Validate output JSON</text>
+</g></svg>

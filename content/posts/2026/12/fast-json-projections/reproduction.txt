@@ -1,0 +1,112 @@
+Source and reproduction notes
+
+kelindar/expr v0.1.1 (latest non-prerelease release at drafting)
+c0fedfd1f2a915c5225f3f18f94b0a47c9b33c28
+
+https://github.com/kelindar/expr/blob/v0.1.1/expr.go
+https://github.com/kelindar/expr/blob/v0.1.1/json.go
+https://github.com/kelindar/expr/blob/v0.1.1/internal/fixtures/expr/json.yaml
+https://github.com/kelindar/expr/blob/v0.1.1/json_test.go
+
+The program compiles a simple map projection with a nested path and trim,
+asserts its exact JSON output, checks a missing path becomes null,
+compiles a separate concatenation (which cannot use the fast path), and
+checks a missing trim input reports an error. The projection keys are
+sorted at compile time. The runtime still validates bounds and structure.
+The sample input is 109 minified UTF-8 bytes; projection result is 41 bytes.
+These lengths compare different JSON shapes, not compression or a timing.
+
+To reproduce, copy example.go and bench_test.go to a new directory:
+  go mod init json-projection-example
+  go get github.com/kelindar/expr@v0.1.1
+  go run .
+  GOMAXPROCS=1 CGO_ENABLED=0 go test -run '^
+
+Go 1.27.0 is the module minimum. The exact sample and benchmark ran
+successfully with Go 1.27.5, Linux amd64, AMD EPYC 7763, GOMAXPROCS=1
+and CGO_ENABLED=0. All five sample lines and benchmark output assertions
+matched; the benchmark reported PASS.
+
+Observed output:
+  {"id":17,"name":"Ada","source":"catalog"}
+  {"id":null,"name":"Ada","source":"catalog"}
+  {"label":"Ada (draft)"}
+  Missing trim input: error
+  Input: 109 bytes; projection: 41 bytes
+
+The benchmark uses the same compiled program and same 109-byte input,
+one execution per operation, and checks byte-for-byte matching output
+before timing. Compile time is outside both loops. Program.JSON uses
+the optimized projection path. Program.Eval returns a Go value via
+the VM and validates it (including encoded output validation); the
+benchmark then marshals that value with deterministic key order using
+Go's encoding/json/v2. This measures public API routes that both produce
+JSON. Differences include VM evaluation, normalization, validation and
+serialization, rather than the isolated cost of one CPU instruction or
+JSON field lookup. It is a tiny fixture, not a benchmark of every
+expression or of a production workload. 
+
+Raw measured metrics (three runs of each benchmark):
+Path             Run   ns/op  B/op  allocs/op
+JSON               1    3415   184          4
+JSON               2    3054   184          4
+JSON               3    3402   184          4
+EvalAndMarshal     1    7633  1264         29
+EvalAndMarshal     2    8460  1264         29
+EvalAndMarshal     3    7956  1264         29
+
+Medians: JSON 3402 ns/op (3.4 us), EvalAndMarshal 7956 ns/op (8.0 us).
+7956 / 3402 = 2.34, and 1264 / 184 = 6.87. Allocation counts are bytes
+allocated during a call, not retained memory. The comparison applies only to
+this 109-byte fixture, these public API routes and this environment.
+
+ -bench '^BenchmarkProjection
+
+Go 1.27.0 is the module minimum. The sample and benchmark have been
+source-reviewed against the actual version but have not yet been executed.
+
+Expected output:
+  {"id":17,"name":"Ada","source":"catalog"}
+  {"id":null,"name":"Ada","source":"catalog"}
+  {"label":"Ada (draft)"}
+  Missing trim input: error
+  Input: 109 bytes; projection: 41 bytes
+
+The benchmark uses the same compiled program and same 109-byte input,
+one execution per operation, and checks byte-for-byte matching output
+before timing. Compile time is outside both loops. Program.JSON uses
+the optimized projection path. Program.Eval returns a Go value via
+the VM and validates it (including encoded output validation); the
+benchmark then marshals that value with deterministic key order using
+Go's encoding/json/v2. This measures public API routes that both produce
+JSON. Differences include VM evaluation, normalization, validation and
+serialization, rather than the isolated cost of one CPU instruction or
+JSON field lookup. It is a tiny fixture, not a benchmark of every
+expression or of a production workload. No times or allocations are
+claimed until an actual run is recorded.
+
+ -benchmem -benchtime=500ms -count=3
+
+Go 1.27.0 is the module minimum. The sample and benchmark have been
+source-reviewed against the actual version but have not yet been executed.
+
+Expected output:
+  {"id":17,"name":"Ada","source":"catalog"}
+  {"id":null,"name":"Ada","source":"catalog"}
+  {"label":"Ada (draft)"}
+  Missing trim input: error
+  Input: 109 bytes; projection: 41 bytes
+
+The benchmark uses the same compiled program and same 109-byte input,
+one execution per operation, and checks byte-for-byte matching output
+before timing. Compile time is outside both loops. Program.JSON uses
+the optimized projection path. Program.Eval returns a Go value via
+the VM and validates it (including encoded output validation); the
+benchmark then marshals that value with deterministic key order using
+Go's encoding/json/v2. This measures public API routes that both produce
+JSON. Differences include VM evaluation, normalization, validation and
+serialization, rather than the isolated cost of one CPU instruction or
+JSON field lookup. It is a tiny fixture, not a benchmark of every
+expression or of a production workload. No times or allocations are
+claimed until an actual run is recorded.
+
