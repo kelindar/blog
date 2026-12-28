@@ -1,0 +1,20 @@
+Go 1.27.5, Linux/amd64.
+github.com/kelindar/binary source commit 75326bb60d91994adfd5cbb16d431e9a1d16c2bb
+(tested via local checkout; commit immediately after v1.2.3).
+
+Download example.go into an empty directory:
+  go mod init example.com/binary-flags
+  go get github.com/kelindar/binary@75326bb60d91994adfd5cbb16d431e9a1d16c2bb
+  go run example.go
+
+Actual output, all assertions passed:
+plain: 01 00 01 00 00 00 00 01 (8 bytes)
+MarshalBinary: 01 85 (2 bytes)
+GetBinaryCodec: 85 (1 byte)
+nested record: 85 07 (2 bytes)
+invalid packed length and truncated stream rejected
+
+Source: scanner.go checks GetBinaryCodec first, then BinaryMarshaler;
+the default boolean primitive codec writes a byte.
+All round trips and exact bytes checked. Byte counts are wire lengths,
+not heap allocations or timing measurements.
