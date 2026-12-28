@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 320" role="img" aria-labelledby="title desc">
+  <title id="title">Evaluating a coupon at two different times</title>
+  <desc id="desc">A coupon is valid from 10:00 to 11:00 UTC. An order at 10:30 is valid; running the same rule at 11:30 returns false. Replaying it at 10:30 returns true again.</desc>
+  <rect width="780" height="320" rx="12" fill="#f4f6f8"/>
+  <g font-family="system-ui, sans-serif" fill="#1e293b">
+    <text x="390" y="32" text-anchor="middle" font-weight="700" font-size="19">The same coupon, two evaluation times</text>
+    <rect x="130" y="64" width="360" height="31" rx="5" fill="#e0f2ef" stroke="#087f8c"/>
+    <text x="310" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#07656a">Coupon valid</text>
+    <path d="M64 113 H720" stroke="#8394a9" stroke-width="2.5" fill="none"/>
+    <circle cx="130" cy="113" r="5" fill="#087f8c"/>
+    <circle cx="490" cy="113" r="5" fill="#f4f6f8" stroke="#087f8c" stroke-width="2"/>
+    <circle cx="310" cy="113" r="7" fill="#087f8c"/>
+    <circle cx="670" cy="113" r="7" fill="#345581"/>
+    <g font-size="13" text-anchor="middle">
+      <text x="130" y="137">10:00</text>
+      <text x="310" y="137" font-weight="700">10:30</text>
+      <text x="490" y="137">11:00</text>
+      <text x="670" y="137" font-weight="700">11:30</text>
+    </g>
+    <text x="720" y="137" text-anchor="end" font-size="11" fill="#516275">UTC</text>
+    <path d="M310 148 V172 H196 V184" fill="none" stroke="#087f8c" stroke-width="2"/>
+    <path d="M670 148 V172 H584 V184" fill="none" stroke="#345581" stroke-width="2"/>
+    <rect x="41" y="184" width="310" height="91" rx="8" fill="#fff" stroke="#8cbeb9"/>
+    <rect x="429" y="184" width="310" height="91" rx="8" fill="#fff" stroke="#a6b8ca"/>
+    <text x="196" y="208" text-anchor="middle" font-weight="700" font-size="14">Order time</text>
+    <text x="196" y="230" text-anchor="middle" font-size="13" fill="#516275">Evaluate at 10:30</text>
+    <text x="196" y="257" text-anchor="middle" font-size="20" font-weight="700" fill="#087f8c">true</text>
+    <text x="584" y="208" text-anchor="middle" font-weight="700" font-size="14">Later worker</text>
+    <text x="584" y="230" text-anchor="middle" font-size="13" fill="#516275">Evaluate at 11:30</text>
+    <text x="584" y="257" text-anchor="middle" font-size="20" font-weight="700" fill="#345581">false</text>
+    <text x="390" y="301" text-anchor="middle" font-size="14" fill="#516275">Replay with the original 10:30 instant to get the same decision.</text>
+  </g>
+</svg>
