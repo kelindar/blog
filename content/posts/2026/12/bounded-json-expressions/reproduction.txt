@@ -1,0 +1,22 @@
+# Reproduction
+
+Go 1.27.5, Linux amd64. Package github.com/kelindar/expr v0.1.1, source commit c0fedfd1f2a915c5225f3f18f94b0a47c9b33c28. No external API calls. The module uses upstream Expr v1.17.8.
+
+Copy example.go into an empty directory and run:
+
+    go mod init example
+    go get github.com/kelindar/expr@v0.1.1
+    go run example.go
+
+Observed output:
+
+input 131083 bytes: string, encoded result 262144 bytes
+input 131084 bytes: error, limit_exceeded, expression: output exceeds 262144 bytes
+this.price > 10: boolean false
+this.price > 10: invalid_input
+this.: compile_error
+repeat("x", 1000001): limit_exceeded
+
+The example uses ASCII x characters, so character count equals byte count in the string. Encoded JSON adds two quotes. Input encoding includes the JSON object and property name, adding 12 bytes. At 131071 repetitions, repeating twice gives 262142 characters plus two quotes (exactly 262144 bytes). One more input character produces a 262146-byte JSON string, exceeding the output contract. Checks assert the successful size, expected failure code, actual false result and proper classification of invalid input, incomplete source and VM memory-budget failure.
+
+Limits are defined in expr.go and limits.go at the pinned source. Evaluate uses contract.go for its typed failure envelope. This is a boundary behavior example, not a performance or isolation benchmark.
