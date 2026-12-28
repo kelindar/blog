@@ -1,0 +1,45 @@
+# DEV syndication
+
+This workflow only syndicates a single selected, already-published educational article.
+It never scans the archive or automatically publishes a new blog post.
+
+1. Sign in to DEV and create a dedicated API key in [Extensions](https://dev.to/settings/extensions).
+   Store it in this repository's [Actions secrets](https://github.com/kelindar/blog/settings/secrets/actions)
+   as `DEVTO_API_KEY`. Never put the key in the manifest, source, or logs.
+2. Select a human-reviewed article appropriate for [DEV's AI-assisted article guidelines](https://dev.to/guidelines-for-ai-assisted-articles-on-dev).
+   Do not use DEV for product promotion or bulk backlink campaigns.
+3. Create or update `syndication/dev.json` on main:
+
+```json
+{
+  "action": "draft",
+  "article": "content/posts/2026/12/s3-backed-tables/index.md",
+  "username": "REPLACE_WITH_YOUR_DEV_USERNAME",
+  "tags": ["go", "database", "architecture", "performance"]
+}
+```
+
+The workflow verifies the live canonical URL and linked local assets, then checks
+the authenticated account and searches its existing articles before creating or updating
+a draft. It adds an AI drafting disclosure and keeps the blog's URL canonical.
+It prints the DEV article ID, URL, and preview SHA in the job log.
+
+Open the draft in the DEV dashboard and check the entire rendered article, including
+SVG diagrams, links, code, tables, tags, canonical URL and disclosure. Only after
+the preview and article have been approved, change `action` to `publish` and include
+`preview_id` (the DEV article ID as an integer) and `preview_sha` from the draft run.
+Publishing requires the matching draft, source payload and approved preview hash.
+The workflow refuses to alter or unpublish a published DEV article.
+
+Set `action` to `none` to disable the manifest. A missing manifest is a no-op.
+The workflow runs only when the manifest changes on main, or when manually dispatched
+on main. A retry first checks for the canonical URL again; inspect the dashboard if a
+write cannot be verified.
+
+Local checks (no DEV key required):
+
+```sh
+python -m pip install PyYAML==6.0.3
+python -m unittest discover -s scripts -p test_dev_syndication.py
+python scripts/dev_syndication.py --dry-run
+```
