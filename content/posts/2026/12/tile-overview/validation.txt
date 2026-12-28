@@ -1,0 +1,21 @@
+Tile overview fixture
+---------------------
+Library: github.com/kelindar/tile v1.7.0
+Release source: c3a5eaf85efd7cba577946b838ac60f802a6e33f
+Go 1.27.5 linux/amd64
+Fixture: 9x9 dense grid, uint32 tile values, planted bit 0 and watered bit 1.
+Four planted plots at (2,2),(3,3),(4,4),(7,7). Set watered bit on (3,3), add
+two distinct string object IDs. Count whole grid and selected half-open
+rectangle [2,6)x[2,5), check value and object set at (3,3).
+324 bytes = 81 tiles x 4 raw value bytes; excludes all headers, locks,
+metadata, object sets and other allocations. Not a memory benchmark.
+
+Reproduce in an empty directory with Go >=1.25:
+  go mod init example.com/tile-overview
+  go get github.com/kelindar/tile@v1.7.0
+  go run example.go
+Alternatively use this bundle's go.mod and go.sum. The executable checks all
+counts and exact object IDs. Actual output:
+Grid: 81 tiles, 324 bytes of uint32 values alone
+Plot (3,3): value=11, objects=[basil-2 label-2]
+Selected area: 12 tiles, 3 planted, 1 watered
