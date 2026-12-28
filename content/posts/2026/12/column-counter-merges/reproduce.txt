@@ -1,0 +1,66 @@
+REPRODUCTION NOTES
+
+Public source pin: kelindar/column b35d478cda58087266d177b265bc8b29859c721e.
+Its module declares Go 1.19. Use a scratch directory with example.go:
+
+go mod init example
+go get github.com/kelindar/column@b35d478cda58087266d177b265bc8b29859c721e
+go run .
+
+Verified output (Go 1.27.5, Linux amd64):
+read and set: views=101, index matches=0
+merge: views=108, index matches=1
+rollback: views=108, index matches=1
+
+The example uses an explicit barrier so that all eight QueryAt callbacks
+have read the initial value (100) and staged writes before any callback
+returns. It checks every read, callback error, final value and index count.
+The store's read lock protects each callback, but is released before
+commit. The first scenario queues eight puts with the value 101. The
+second queues eight increments of 1, which are applied in serial commit
+order to the current value, regardless of the earlier reads. Both use
+the same row, so only one chunk is involved. The third scenario queues a
+decrement of one and returns an error, which should discard the operation.
+The results are deterministic arithmetic/correctness checks, not timings.
+The example ran successfully against the pinned source with Go 1.27.5 on
+Linux amd64, returning all three lines above and passing its assertions.
+
+Source references at the pinned revision:
+
+Collection.QueryAt and Collection.Query (callback, rollback, then commit):
+https://github.com/kelindar/column/blob/b35d478cda58087266d177b265bc8b29859c721e/collection.go
+
+Txn.QueryAt (shard RLock while callback runs, then unlock), rangeWrite
+(exclusive shard latch and independent chunks):
+https://github.com/kelindar/column/blob/b35d478cda58087266d177b265bc8b29859c721e/txn_lock.go
+
+Row.Int64/SetInt64/MergeInt64:
+https://github.com/kelindar/column/blob/b35d478cda58087266d177b265bc8b29859c721e/txn_row.go
+
+ForInt64/rwInt64.Set/ Merge (buffer operation) and int64 Apply:
+https://github.com/kelindar/column/blob/b35d478cda58087266d177b265bc8b29859c721e/column_numbers.go
+
+Numeric default merge (value + delta):
+https://github.com/kelindar/column/blob/b35d478cda58087266d177b265bc8b29859c721e/column_numeric.go
+
+Reader.SwapInt64 and writeSwap (replace delta in buffer and set Put):
+https://github.com/kelindar/column/blob/b35d478cda58087266d177b265bc8b29859c721e/commit/reader.go
+
+Txn.commitUpdates (base column first, then computed columns against
+the updated operation buffer), rollback and chunk-by-chunk commit:
+https://github.com/kelindar/column/blob/b35d478cda58087266d177b265bc8b29859c721e/txn.go
+
+columnIndex.Apply (index predicate applied to final Put operations):
+https://github.com/kelindar/column/blob/b35d478cda58087266d177b265bc8b29859c721e/column_index.go
+
+WithMerge and column constructor options:
+https://github.com/kelindar/column/blob/b35d478cda58087266d177b265bc8b29859c721e/column.go
+
+Existing repository tests, including TestIndexWithAtomicAdd and
+TestUpdateWithRollback:
+https://github.com/kelindar/column/blob/b35d478cda58087266d177b265bc8b29859c721e/txn_test.go
+
+No multi-chunk transaction atomicity, durable storage, serializable isolation
+or conditional stock/inventory check is claimed. The worked values are
+small signed integers; addition can overflow its numeric type and custom
+merge functions have their own semantics.
