@@ -88,11 +88,27 @@ class Fake:
         self.writes.append((method, path, payload))
         assert method in ("POST", "PUT")
         article = copy.deepcopy(payload["article"])
-        article["id"] = 1000 if method == "POST" else int(path.rsplit("/", 1)[-1])
-        article["url"] = "https://dev.to/roman/example-123"
-        article["tag_list"] = article.pop("tags")
-        self.rows = [r for r in self.rows if r["id"] != article["id"]] + [article]
-        return {"id": article["id"]}
+        assert isinstance(article["tags"], list)
+        assert article["ai_disclosure_level"] == "some_ai"
+        row = {
+            "type_of": "article",
+            "id": 1000 if method == "POST" else int(path.rsplit("/", 1)[-1]),
+            "title": article["title"],
+            "body_markdown": article["body_markdown"],
+            "published": article["published"],
+            "canonical_url": article["canonical_url"],
+            "tag_list": article["tags"],
+            "url": "https://dev.to/roman/example-123",
+            "user": {"username": self.username},
+        }
+        self.rows = [r for r in self.rows if r["id"] != row["id"]] + [row]
+        # Unlike /articles/me/all, the create/update detail does not have published
+        # and uses a string tag_list, plus a separate array of tags.
+        detail = {key: value for key, value in row.items() if key != "published"}
+        detail["tags"] = row["tag_list"]
+        detail["tag_list"] = ", ".join(row["tag_list"])
+        detail["ai_disclosure_level"] = article["ai_disclosure_level"]
+        return detail
 
 
 class ReconcileTest(unittest.TestCase):
@@ -148,6 +164,25 @@ class ReconcileTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             dev.reconcile(fake, "roman", self.article, "publish", row["id"], "wrong")
         fake.rows[0]["body_markdown"] += "Changed after preview."
+        with self.assertRaises(ValueError):
+            self.publish(fake, row)
+        self.assertEqual(len(fake.writes), 1)
+
+    def test_authenticated_list_requires_complete_body_and_tags(self):
+        self.article["tags"] = ["go", "database"]
+        fake = Fake()
+        row, _ = self.draft(fake)
+        fake.rows[0]["tag_list"] = ["database", "go"]
+        self.draft(fake)
+        self.assertEqual(len(fake.writes), 1)
+        fake.rows[0]["tag_list"] = "database, go"
+        with self.assertRaises(ValueError):
+            self.publish(fake, row)
+        fake.rows[0]["tag_list"] = ["go", "database"]
+        fake.rows[0]["body_markdown"] = "---\npublished: false\n---\n" + self.article["body_markdown"]
+        with self.assertRaises(ValueError):
+            self.publish(fake, row)
+        fake.rows[0]["body_markdown"] = None
         with self.assertRaises(ValueError):
             self.publish(fake, row)
         self.assertEqual(len(fake.writes), 1)
