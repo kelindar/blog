@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="320" viewBox="0 0 660 320" role="img" aria-label="Go application calls a Lua pricing rule, which calls a Go module and returns 1000 cents">
+<rect width="660" height="320" rx="12" fill="#f2f6f8"/>
+<g font-family="sans-serif" fill="#203748" text-anchor="middle">
+<text x="330" y="35" font-size="21" font-weight="bold">A small rule inside a Go application</text>
+<rect x="35" y="70" width="180" height="82" rx="8" fill="#e1eaf4" stroke="#597a97"/>
+<text x="125" y="101" font-size="17" font-weight="bold">Go application</text><text x="125" y="126" font-size="15">member = true</text>
+<rect x="405" y="70" width="220" height="82" rx="8" fill="#e0f1ec" stroke="#4c8c7d"/>
+<text x="515" y="101" font-size="17" font-weight="bold">Lua rule</text><text x="515" y="126" font-size="15">price − 200 cents</text>
+<rect x="405" y="226" width="220" height="65" rx="8" fill="#e1eaf4" stroke="#597a97"/>
+<text x="515" y="251" font-size="17" font-weight="bold">Go book module</text><text x="515" y="275" font-size="15">price = 1,200 cents</text>
+<path d="M215 91H399l-9 -5m9 5l-9 5 M405 132H221l9 -5m-9 5l9 5 M480 152V220l-5 -10m5 10l5 -10 M555 226V158l-5 10m5 -10l5 10" fill="none" stroke="#386b84" stroke-width="2"/>
+<text x="310" y="82" font-size="14">Run(true)</text><text x="310" y="153" font-size="14">1,000 cents</text><text x="432" y="192" font-size="14">lookup</text><text x="585" y="192" font-size="14">price</text>
+</g></svg>
