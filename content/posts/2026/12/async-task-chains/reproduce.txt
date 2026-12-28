@@ -1,0 +1,15 @@
+Source: github.com/kelindar/async v1.6.0
+Exact revision: 30daab84e442de73b3c0450f40660a10ccde6475
+Go 1.27.5, linux/amd64 (the go.mod minimum is Go 1.24).
+
+From this directory:
+    go build -buildvcs=false -o /tmp/async-chain-example .
+    for run in $(seq 1 10); do /tmp/async-chain-example; done
+
+The pipeline is only an in-memory fixture. It checks exact callback order, result and propagated error identity, not database persistence. The branch experiment uses channels to hold the first continuation while observing the root's state and completion channel and the second continuation's state, then releases the callback, verifies all outcomes, and verifies the error when registering a continuation after the root has finished.
+
+Race check:
+    go build -buildvcs=false -race -o /tmp/async-chain-race .
+    /tmp/async-chain-race
+
+See output.txt for the ten separate runs and one race-instrumented run.
