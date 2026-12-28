@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="title">
+  <title id="title">Requested interval of 35 milliseconds versus scheduler ticks of 30 milliseconds</title>
+  <rect width="760" height="300" rx="14" fill="#f0f3f6"/>
+  <g font-family="Arial,sans-serif" fill="#263445">
+    <text x="380" y="32" font-size="21" font-weight="bold" text-anchor="middle">A 35 ms interval on a 10 ms clock</text>
+    <text x="25" y="66" font-size="16" font-weight="bold">Requested logical time</text>
+    <path d="M135 103H690" stroke="#bac6d5" stroke-width="2"/>
+    <g stroke="#64748b" stroke-width="2" fill="#fff"><circle cx="246" cy="103" r="7"/><circle cx="440.25" cy="103" r="7"/><circle cx="634.5" cy="103" r="7"/></g>
+    <g font-size="15" text-anchor="middle"><text x="246" y="132">20 ms</text><text x="440.25" y="132">55 ms</text><text x="634.5" y="132">90 ms</text></g>
+    <text x="25" y="160" font-size="16" font-weight="bold">Actual callbacks</text>
+    <path d="M135 195H690" stroke="#bac6d5" stroke-width="2"/>
+    <g stroke="#a8cfc7" stroke-width="1"><path d="M135 187v16M190.5 187v16M246 187v16M301.5 187v16M357 187v16M412.5 187v16M468 187v16M523.5 187v16M579 187v16M634.5 187v16M690 187v16"/></g>
+    <g fill="#176557"><circle cx="246" cy="195" r="7"/><circle cx="412.5" cy="195" r="7"/><circle cx="579" cy="195" r="7"/></g>
+    <g font-size="15" text-anchor="middle" fill="#176557"><text x="246" y="224">20 ms</text><text x="412.5" y="224">50 ms</text><text x="579" y="224">80 ms</text></g>
+    <path d="M634.5 141V195H579" stroke="#a25c2b" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/>
+    <text x="606" y="182" font-size="14" text-anchor="middle" fill="#925222">10 ms</text>
+    <text x="380" y="269" font-size="15" fill="#546577" text-anchor="middle">After callback 3 returns false, no further callback is scheduled.</text>
+  </g>
+</svg>
