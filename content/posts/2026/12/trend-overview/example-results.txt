@@ -1,0 +1,16 @@
+Go 1.27.5, linux/amd64
+Trend v0.3.0 (2b55cd258ce77b9f9c50b35661d512432c0515c3).
+The test used a local replacement of the exact public release checkout;
+its compression dependency is github.com/klauspost/compress v1.17.9.
+The byte store is a minimal single-threaded map fixture, not a production adapter.
+
+To reproduce in a clean directory, copy example.go, then:
+  go mod init example
+  go get github.com/kelindar/trend@v0.3.0
+  go run .
+
+Observed output:
+CPU at same second: 0.6
+request deltas at same second: 8
+raw: 60 time points, 1000 observations, min 1, max 1000, p95 950.00, 5271 encoded bytes
+compacted: 1 time points, 1000 observations, min 1, max 1000, p95 943.40, 261 encoded bytes
