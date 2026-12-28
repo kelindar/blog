@@ -1,0 +1,24 @@
+Verified with Go 1.27.5 on Linux/amd64, using github.com/kelindar/timeline
+v1.5.0 (commit b5a3a30f15b7cc18930118e4756518e3cc1fe425, also current main).
+
+Reproduce in an empty directory with example.go:
+
+    go mod init example
+    go get github.com/kelindar/timeline@v1.5.0
+    go run .
+
+Observed output:
+
+Requested interval: 35ms
+Actual logical times: [20ms 50ms 80ms]
+Reported elapsed: [20ms 30ms 30ms]
+Callbacks after 200ms: 3
+
+The program seeks the scheduler to the Unix epoch, schedules a recurring
+callback for logical time 20ms with requested interval 35ms, returns false
+on callback three, and processes ticks 0 through 20 (inclusive). It asserts
+the exact three callback timestamps and elapsed values, and that no further
+callback executes. This is a deterministic logical clock example, not a
+measurement of wall-clock timing, latency, or scheduling precision.
+
+Repeated each program five additional times; all outputs matched exactly.
