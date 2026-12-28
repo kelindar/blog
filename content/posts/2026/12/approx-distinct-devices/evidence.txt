@@ -1,0 +1,24 @@
+Go 1.27.5, Linux/amd64.
+github.com/kelindar/approx v0.3.0, exact source commit
+667224bf7a07b62af55e43be95d8b21bcc976e3c (tested via local checkout).
+github.com/axiomhq/hyperloglog v0.2.0 and github.com/zeebo/xxh3 v1.0.2
+are the versions selected by approx.
+
+Download example.go into an empty directory:
+  go mod init example.com/approx-distinct
+  go get github.com/kelindar/approx@v0.3.0 github.com/axiomhq/hyperloglog@v0.2.0 github.com/zeebo/xxh3@v1.0.2
+  go run example.go
+
+Actual output, all assertions passed:
+trial=1 exact=1000 events=2000 TopK=1000 then 1000 all-hashes=1000
+trial=1 exact=100000 events=200000 TopK=99399 then 99983 all-hashes=99988
+trial=2 exact=1000 events=2000 TopK=1000 then 1000 all-hashes=1000
+trial=2 exact=100000 events=200000 TopK=99189 then 99969 all-hashes=99988
+trial=3 exact=1000 events=2000 TopK=1000 then 1000 all-hashes=1000
+trial=3 exact=100000 events=200000 TopK=99111 then 99962 all-hashes=99988
+
+TopK uses probabilistic counters, so its estimate varies across runs.
+Direct HyperLogLog received every hash on both passes; duplicate hashes
+did not change its estimate. No latency, memory allocation, or general
+statistical error bounds were measured.
+Source path: topk.go (Update, tryInsert, Cardinality); cms.go (UpdateHash).

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-labelledby="title desc">
+<title id="title">Two paths for counting distinct device IDs</title><desc id="desc">Direct HyperLogLog receives every hash. TopK sends a hash to its HyperLogLog only when a Count-Min counter changes, so some new hashes can be skipped.</desc>
+<rect width="760" height="340" rx="12" fill="#f3f6f8"/>
+<g font-family="Arial, sans-serif" text-anchor="middle" fill="#173149">
+<text x="380" y="32" font-size="22" font-weight="700">Does every hash reach the sketch?</text>
+<rect x="280" y="48" width="200" height="45" rx="8" fill="#fff" stroke="#9eb0bd"/>
+<text x="380" y="76" font-size="17" font-weight="700">Hash of device ID</text>
+<path d="M380 93 V112 H190 V136 M380 112 H570 V136" stroke="#7890a2" stroke-width="2" fill="none"/>
+<rect x="41" y="136" width="298" height="61" rx="8" fill="#cee9e6" stroke="#248178"/>
+<text x="190" y="161" font-size="17" font-weight="700">Direct HyperLogLog</text><text x="190" y="183" font-size="14">Every hash is inserted</text>
+<rect x="421" y="136" width="298" height="61" rx="8" fill="#fff" stroke="#9eb0bd"/>
+<text x="570" y="161" font-size="17" font-weight="700">TopK: Count-Min sketch</text><text x="570" y="183" font-size="14">Do any counters change?</text>
+<path d="M190 197 V253 M514 197 V253 M636 197 V219 H686 V253" stroke="#7890a2" stroke-width="2" fill="none"/>
+<text x="496" y="224" font-size="13" fill="#23766e">yes</text><text x="666" y="214" font-size="13" fill="#9f4d32">no</text>
+<rect x="75" y="253" width="230" height="54" rx="8" fill="#cee9e6" stroke="#248178"/><text x="190" y="276" font-size="17" font-weight="700">Distinct estimate</text><text x="190" y="294" font-size="13">All observed hashes</text>
+<rect x="421" y="253" width="186" height="54" rx="8" fill="#cee9e6" stroke="#248178"/><text x="514" y="276" font-size="16" font-weight="700">HyperLogLog</text><text x="514" y="294" font-size="13">Forwarded hashes</text>
+<rect x="627" y="253" width="116" height="54" rx="8" fill="#f4e5de" stroke="#be8a72"/><text x="685" y="276" font-size="16" font-weight="700">Skipped</text><text x="685" y="294" font-size="13">No update</text>
+</g></svg>
