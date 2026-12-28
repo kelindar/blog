@@ -1,0 +1,23 @@
+Go 1.27.5 linux/amd64
+Source: https://github.com/kelindar/iostream/tree/67719eb0e4e9d776391a09e05dd0deaa698b5eb5
+Writer: https://github.com/kelindar/iostream/blob/67719eb0e4e9d776391a09e05dd0deaa698b5eb5/writer.go
+Reader: https://github.com/kelindar/iostream/blob/67719eb0e4e9d776391a09e05dd0deaa698b5eb5/reader.go
+
+Reproduce:
+  git clone https://github.com/kelindar/iostream.git
+  cd iostream
+  git checkout 67719eb0e4e9d776391a09e05dd0deaa698b5eb5
+  cp /path/to/example_test.go blog_overview_test.go
+  go test -run '^TestBlogStreamOverview$' -count=1 -v .
+
+The two identical messages are written to a counted in-memory buffer directly
+and then through bufio.Writer. Counts are underlying Write calls, not packet
+counts or syscalls. Both writer offsets and reader offsets are checked.
+
+=== RUN   TestBlogStreamOverview
+payload=15 bytes (012a00026869012b000568656c6c6f), raw writes=8, buffered writes=1
+id=42 text="hi" offset=6
+id=43 text="hello" offset=15
+--- PASS: TestBlogStreamOverview (0.00s)
+PASS
+ok   github.com/kelindar/iostream  1.444s

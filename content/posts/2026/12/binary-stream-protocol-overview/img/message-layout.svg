@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="310" viewBox="0 0 780 310">
+<rect width="780" height="310" rx="16" fill="#f2f5f7"/>
+<g font-family="Arial,sans-serif" fill="#253746">
+<text x="390" y="35" font-size="21" font-weight="bold" text-anchor="middle">Two messages, one stream</text>
+<rect x="32" y="57" width="260" height="146" rx="9" fill="#fff" stroke="#b5c6d0"/>
+<rect x="310" y="57" width="438" height="146" rx="9" fill="#fff" stroke="#b5c6d0"/>
+<g text-anchor="middle">
+<text x="162" y="82" font-size="17" font-weight="bold">Message 42 · 6 bytes</text>
+<text x="529" y="82" font-size="17" font-weight="bold">Message 43 · 9 bytes</text>
+<g font-size="14">
+<rect x="44" y="101" width="43" height="68" rx="5" fill="#dceaf6"/><text x="65.5" y="125">Type</text><text x="65.5" y="150" font-weight="bold">1</text>
+<rect x="91" y="101" width="63" height="68" rx="5" fill="#dceaf6"/><text x="122.5" y="125">ID</text><text x="122.5" y="150" font-weight="bold">42</text>
+<rect x="158" y="101" width="57" height="68" rx="5" fill="#d8efec"/><text x="186.5" y="125">Length</text><text x="186.5" y="150" font-weight="bold">2</text>
+<rect x="219" y="101" width="60" height="68" rx="5" fill="#d8efec"/><text x="249" y="125">Text</text><text x="249" y="150" font-weight="bold">hi</text>
+<rect x="322" y="101" width="43" height="68" rx="5" fill="#dceaf6"/><text x="343.5" y="125">Type</text><text x="343.5" y="150" font-weight="bold">1</text>
+<rect x="369" y="101" width="63" height="68" rx="5" fill="#dceaf6"/><text x="400.5" y="125">ID</text><text x="400.5" y="150" font-weight="bold">43</text>
+<rect x="436" y="101" width="57" height="68" rx="5" fill="#d8efec"/><text x="464.5" y="125">Length</text><text x="464.5" y="150" font-weight="bold">5</text>
+<rect x="497" y="101" width="239" height="68" rx="5" fill="#d8efec"/><text x="616.5" y="125">Text</text><text x="616.5" y="150" font-weight="bold">hello</text>
+</g>
+<text x="162" y="190" font-size="14" fill="#526878">1 + 2 + 1 + 2 bytes</text>
+<text x="529" y="190" font-size="14" fill="#526878">1 + 2 + 1 + 5 bytes</text>
+</g>
+<path d="M32 225 H748 M32 216 V234 M301 216 V234 M748 216 V234" fill="none" stroke="#486a85" stroke-width="2"/>
+<g font-size="15" font-weight="bold"><text x="32" y="253">Offset 0</text><text x="301" y="253" text-anchor="middle">Offset 6</text><text x="748" y="253" text-anchor="end">Offset 15</text></g>
+<text x="390" y="286" font-size="16" text-anchor="middle">The string length tells the reader where the next message begins.</text>
+</g></svg>
