@@ -1,0 +1,25 @@
+Floats v0.3.3 source commit 0960d705ca76586eb75f1f059d38f50309f34746.
+
+From this directory, with Go 1.27.5:
+GOMAXPROCS=4 go run -p 4 -mod=readonly .
+
+Observed output:
+go version go1.27.5 linux/amd64
+delta=0.0009765625 identity=0            direct=3.0517578e-05
+delta=0.0078125    identity=0            direct=0.001953125 
+delta=0.25         identity=0            direct=2           
+delta=1            identity=32           direct=32          
+delta=2            identity=128          direct=128         
+
+Pure Go check:
+GOMAXPROCS=4 go run -p 4 -tags noasm -mod=readonly .
+
+Observed output:
+go version go1.27.5 linux/amd64
+delta=0.0009765625 identity=32           direct=3.0517578e-05
+delta=0.0078125    identity=0            direct=0.001953125 
+delta=0.25         identity=0            direct=2           
+delta=1            identity=32           direct=32          
+delta=2            identity=128          direct=128         
+
+The stored FP16 values and float32 query coordinates are exactly representable in this experiment. The direct distance is compared to 32*difference². The dot identity combines three float32 terms and demonstrates sensitivity to rounding; different CPU paths may yield different rounded dot products. No performance claims.
