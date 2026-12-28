@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 367" role="img" aria-labelledby="title desc">
+  <title id="title">Apply tenant, grants and status together</title>
+  <desc id="desc">A and B are in the selected team namespace; C alone is selected in shared. D and E are not selected. F is in another tenant. Open status leaves A and C.</desc>
+  <rect width="760" height="367" rx="12" fill="#f3f6f8"/>
+  <g font-family="system-ui,sans-serif" fill="#203848">
+    <text x="24" y="34" font-size="21" font-weight="700">Apply tenant, grants and status together</text>
+    <rect x="24" y="56" width="532" height="246" rx="9" fill="white" stroke="#aabdc8" stroke-width="1.4"/>
+    <text x="42" y="82" font-size="15" font-weight="700">Tenant: acme</text>
+    <rect x="40" y="95" width="162" height="189" rx="6" fill="#e8f4ef" stroke="#74aa95"/>
+    <text x="52" y="117" font-size="16" font-weight="700" fill="#295a4d">team</text>
+    <text x="52" y="135" font-size="12" fill="#295a4d">whole namespace</text>
+    <rect x="52" y="147" width="138" height="52" rx="5" fill="#c6e8d8" stroke="#74aa95"/>
+    <text x="65" y="169" font-size="18" font-weight="700">A</text><text x="65" y="188" font-size="13">open • matches</text>
+    <rect x="52" y="213" width="138" height="52" rx="5" fill="#fff" stroke="#a6b6bf"/>
+    <text x="65" y="235" font-size="18" font-weight="700">B</text><text x="65" y="254" font-size="13" fill="#637984">closed</text>
+    <rect x="210" y="95" width="162" height="189" rx="6" fill="#f8fafb" stroke="#bacbd4"/>
+    <text x="222" y="117" font-size="16" font-weight="700">shared</text>
+    <text x="222" y="135" font-size="12" fill="#52707d">one shared ID</text>
+    <rect x="222" y="147" width="138" height="52" rx="5" fill="#c6e8d8" stroke="#74aa95"/>
+    <text x="235" y="169" font-size="18" font-weight="700">C</text><text x="235" y="188" font-size="13">open • matches</text>
+    <rect x="222" y="213" width="138" height="52" rx="5" fill="#fff" stroke="#a6b6bf"/>
+    <text x="235" y="235" font-size="18" font-weight="700">D</text><text x="235" y="254" font-size="13" fill="#637984">not shared</text>
+    <rect x="380" y="95" width="160" height="189" rx="6" fill="#f8fafb" stroke="#bacbd4"/>
+    <text x="392" y="117" font-size="16" font-weight="700">other</text>
+    <text x="392" y="135" font-size="12" fill="#52707d">no grant</text>
+    <rect x="392" y="147" width="136" height="52" rx="5" fill="#fff" stroke="#a6b6bf"/>
+    <text x="405" y="169" font-size="18" font-weight="700">E</text><text x="405" y="188" font-size="13" fill="#637984">not selected</text>
+    <rect x="568" y="56" width="168" height="246" rx="9" fill="#f8fafb" stroke="#bacbd4" stroke-dasharray="6 4"/>
+    <text x="582" y="82" font-size="15" font-weight="700">Tenant: other</text>
+    <rect x="582" y="95" width="140" height="189" rx="6" fill="white" stroke="#bacbd4"/>
+    <text x="594" y="117" font-size="16" font-weight="700">team</text>
+    <text x="594" y="135" font-size="12" fill="#52707d">outside tenant</text>
+    <rect x="594" y="147" width="116" height="52" rx="5" fill="#fff" stroke="#a6b6bf"/>
+    <text x="607" y="169" font-size="18" font-weight="700">F</text><text x="607" y="188" font-size="13" fill="#637984">wrong tenant</text>
+    <rect x="24" y="317" width="712" height="33" rx="5" fill="#e3f4ed" stroke="#81b7a3"/>
+    <text x="40" y="339" font-size="16" font-weight="700" fill="#295a4d">Matching documents: A, C</text>
+  </g>
+</svg>
