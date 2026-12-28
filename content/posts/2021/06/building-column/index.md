@@ -117,3 +117,4 @@ done:
 	RET
 ```
 
+Related: [Building an In-Memory Database Backed by S3](/posts/2026/12/s3-backed-tables/) explores local replicas and concurrent writes through S3.
