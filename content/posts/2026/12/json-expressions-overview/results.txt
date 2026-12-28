@@ -1,0 +1,23 @@
+Go 1.27.5 linux/amd64
+Source: https://github.com/kelindar/expr/tree/c0fedfd1f2a915c5225f3f18f94b0a47c9b33c28
+Compiler and evaluator: https://github.com/kelindar/expr/blob/c0fedfd1f2a915c5225f3f18f94b0a47c9b33c28/expr.go
+Result contract: https://github.com/kelindar/expr/blob/c0fedfd1f2a915c5225f3f18f94b0a47c9b33c28/contract.go
+Reproduce (with example_test.go downloaded from this article):
+  git clone https://github.com/kelindar/expr.git
+  cd expr
+  git checkout c0fedfd1f2a915c5225f3f18f94b0a47c9b33c28
+  cp /path/to/example_test.go blog_overview_test.go
+  go test -run '^TestBlogOverview$' -count=1 -v .
+
+The four boolean evaluations use the same compiled program and context. The total calculation is separate and uses Evaluate. No elapsed-time claim.
+
+=== RUN   TestBlogOverview
+{"total":120,"country":"AE"} -> true
+{"total":60,"country":"AE"} -> false
+{"total":120,"country":"OM"} -> false
+{"total":100,"country":"AE"} -> true
+total: type=integer out=55 (int64)
+invalid JSON rejected
+--- PASS: TestBlogOverview (0.01s)
+PASS
+ok   github.com/kelindar/expr  0.047s
