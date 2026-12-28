@@ -21,7 +21,8 @@ It never scans the archive or automatically publishes a new blog post.
 
 The workflow verifies the live canonical URL and linked local assets, then checks
 the authenticated account and searches its existing articles before creating or updating
-a draft. It adds an AI drafting disclosure and keeps the blog's URL canonical.
+a draft. It adds a plain AI drafting disclosure and the structured DEV disclosure when supported, and keeps the blog's URL canonical.
+The API uses [Forem's current request and authenticated-list formats](https://github.com/forem/forem/blob/5a4a0396db7736b76b88175615eb209d2ea6f9cd/spec/requests/api/v1/docs/articles_spec.rb#L43-L79): tags as an array, and the optional structured disclosure `some_ai`.
 It prints the DEV article ID, URL, and preview SHA in the job log.
 
 Open the draft in the DEV dashboard and check the entire rendered article, including
