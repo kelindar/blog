@@ -1,0 +1,27 @@
+Go 1.27.5 linux/amd64; GOMAXPROCS=2
+Source: https://github.com/kelindar/process/tree/69a29e249ec39e635cd4e42f96c227b6ef2f28d7
+Linux implementation: https://github.com/kelindar/process/blob/69a29e249ec39e635cd4e42f96c227b6ef2f28d7/process_linux.go
+Darwin implementation: https://github.com/kelindar/process/blob/69a29e249ec39e635cd4e42f96c227b6ef2f28d7/process_darwin.go
+Windows implementation: https://github.com/kelindar/process/blob/69a29e249ec39e635cd4e42f96c227b6ef2f28d7/process_windows.go
+
+Reproduce on Linux (the historic source has no go.mod):
+  git clone https://github.com/kelindar/process.git
+  cd process
+  git checkout 69a29e249ec39e635cd4e42f96c227b6ef2f28d7
+  go mod init github.com/kelindar/process
+  cp /path/to/example_test.go blog_overview_test.go
+  GOMAXPROCS=2 go test -run '^TestBlogProcessOverview$' -count=1 -v .
+
+The test waits 2.2 s, samples CPU, performs local integer arithmetic in one
+goroutine for 3.3 s, samples CPU, waits 2.2 s and samples again. It checks
+finite nonnegative CPU and positive memory fields, and that the busy sample
+exceeds the idle samples. Results are one observation, not a benchmark; actual
+values depend on scheduling and sample timing. Other OSes were not executed.
+
+=== RUN   TestBlogProcessOverview
+idle CPU=1.0%
+busy CPU=94.0%
+idle again CPU=0.0%
+--- PASS: TestBlogProcessOverview (7.72s)
+PASS
+ok   github.com/kelindar/process  7.836s

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="330" viewBox="0 0 780 330">
+<rect width="780" height="330" rx="16" fill="#f2f5f7"/>
+<g font-family="Arial,sans-serif" fill="#253746">
+<text x="390" y="34" font-size="21" font-weight="bold" text-anchor="middle">CPU utilization is a rate</text>
+<rect x="34" y="57" width="254" height="93" rx="8" fill="#fff" stroke="#b5c6d0"/>
+<rect x="492" y="57" width="254" height="93" rx="8" fill="#fff" stroke="#b5c6d0"/>
+<g text-anchor="middle"><text x="161" y="82" font-size="16" font-weight="bold">Sample A</text><text x="161" y="109" font-size="25" font-weight="bold" fill="#315b7b">0.5 s</text><text x="161" y="132" font-size="14">Accumulated CPU time</text>
+<text x="619" y="82" font-size="16" font-weight="bold">Sample B</text><text x="619" y="109" font-size="25" font-weight="bold" fill="#315b7b">1.3 s</text><text x="619" y="132" font-size="14">Accumulated CPU time</text>
+<text x="390" y="90" font-size="16" font-weight="bold">1 second</text><text x="390" y="130" font-size="14">Elapsed time</text></g>
+<path d="M300 105 H480 m-8 -6 8 6-8 6" fill="none" stroke="#486a85" stroke-width="2"/>
+<path d="M161 151 V178 H390 M619 151 V178 H390 V195 m-6-8 6 8 6-8" fill="none" stroke="#486a85" stroke-width="2"/>
+<rect x="160" y="202" width="460" height="84" rx="8" fill="#d8efec" stroke="#9ac5bd"/>
+<text x="390" y="230" font-size="19" text-anchor="middle">CPU time gained: 1.3 − 0.5 = 0.8 s</text>
+<text x="390" y="263" font-size="25" font-weight="bold" text-anchor="middle">0.8 / 1.0 = 80%</text>
+<text x="390" y="310" font-size="15" text-anchor="middle" fill="#526878">Illustrative samples; percentage relative to one CPU.</text>
+</g></svg>
