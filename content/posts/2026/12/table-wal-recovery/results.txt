@@ -1,0 +1,60 @@
+Reproduction: local crash recovery
+==================================
+
+Source checkout: https://github.com/kelindar/table
+Revision: 838de1fe8a719246384f0077f0f8559d2a1f294e
+Go 1.27.5 linux/amd64, GOMAXPROCS=2.
+The mock S3 server is local and lives outside the killed subprocess.
+No actual S3 requests were made over the internet.
+
+Save example_test.go from the article, then:
+
+git clone https://github.com/kelindar/table
+cd table
+git checkout 838de1fe8a719246384f0077f0f8559d2a1f294e
+cp /path/to/example_test.go blog_recovery_test.go
+GOMAXPROCS=2 go test -v -run '^TestBlogRecovery$' .
+GOMAXPROCS=2 go test -v -run '^Test(GroupCrash|ReceiptCancellation|WALBackpressure|WALDestination)$' .
+
+Actual output from the article's test:
+
+=== RUN   TestBlogRecovery
+=== RUN   TestBlogRecovery/wal=false
+    blog_recovery_test.go:119: WAL=false: accepted 1; S3 before restart 0; S3 after recovery 0
+=== RUN   TestBlogRecovery/wal=true
+    blog_recovery_test.go:119: WAL=true: accepted 1; S3 before restart 0; S3 after recovery 1
+--- PASS: TestBlogRecovery (0.08s)
+    --- PASS: TestBlogRecovery/wal=false (0.04s)
+    --- PASS: TestBlogRecovery/wal=true (0.04s)
+PASS
+ok  github.com/kelindar/table  0.097s
+
+Actual upstream regression output:
+
+=== RUN   TestReceiptCancellation
+--- PASS: TestReceiptCancellation (0.04s)
+=== RUN   TestWALBackpressure
+--- PASS: TestWALBackpressure (0.01s)
+=== RUN   TestGroupCrash
+=== RUN   TestGroupCrash/local
+    wal_test.go:868: verified 668 acknowledgments, 0 completed receipts
+=== RUN   TestGroupCrash/uploading
+    wal_test.go:868: verified 520 acknowledgments, 38 completed receipts
+--- PASS: TestGroupCrash (0.15s)
+    --- PASS: TestGroupCrash/local (0.06s)
+    --- PASS: TestGroupCrash/uploading (0.09s)
+=== RUN   TestWALDestination
+--- PASS: TestWALDestination (0.02s)
+PASS
+ok  github.com/kelindar/table  0.234s
+
+The concurrent test kills after receiving at least 512 acknowledged
+writes; the number acknowledged when the kill takes effect may vary.
+Both tests exercise process termination only, not disk loss or power
+failure. Wall times are test-run statistics, not latency benchmarks.
+
+Source references:
+https://github.com/kelindar/table/blob/838de1fe8a719246384f0077f0f8559d2a1f294e/mutation.go
+https://github.com/kelindar/table/blob/838de1fe8a719246384f0077f0f8559d2a1f294e/wal.go
+https://github.com/kelindar/table/blob/838de1fe8a719246384f0077f0f8559d2a1f294e/wal_test.go
+https://github.com/kelindar/table/blob/838de1fe8a719246384f0077f0f8559d2a1f294e/receipt.go
