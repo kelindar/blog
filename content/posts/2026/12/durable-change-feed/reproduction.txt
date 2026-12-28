@@ -1,0 +1,50 @@
+Source and reproduction notes
+
+Core Storage v0.15.0 and matching SQLite driver v0.15.0. The SQLite
+and PostgreSQL driver tags resolve to c58b81f46e5196522ab8278a38c17dec8f476a24.
+
+https://github.com/kelindar/storage/blob/driver/sqlite/v0.15.0/driver/sqlite/changes.go
+https://github.com/kelindar/storage/blob/driver/sqlite/v0.15.0/driver/sqlite/changes_test.go
+https://github.com/kelindar/storage/blob/driver/pgsql/v0.15.0/driver/pgsql/changes.go
+https://github.com/kelindar/storage/blob/v0.15.0/expire.go
+https://github.com/kelindar/storage/blob/v0.15.0/types.go
+
+The drivers append change records to the same transaction as resource
+insert/update/delete. Persistent cursor key = consumer name plus kind.
+The order is (created_at, seq), not database commit order. Timestamp is
+application wall-clock time and a sequence distinguishes equal times.
+A late-committing change behind a saved cursor need not be recovered.
+The driver polls once per second when no changes are available, and
+retries failed callbacks after that delay. Batch size is at most 256.
+1,000 changes / 256 -> 3 full batches of 256 and 1 of 232. No latency
+measurement or claim about how much data the database reads.
+
+The default storage.Store sweeper, when started, prunes history older
+than seven days. History that has already been pruned is not recovered.
+The wake-up feed is at-least-once for available changes, and callbacks
+can run more than once; it is not a permanent, exactly-once audit log.
+Batches are borrowed and should not be retained or modified after the callback.
+
+To reproduce, copy example.go to a fresh directory and run:
+  go mod init change-feed-example
+  go get github.com/kelindar/storage@v0.15.0 github.com/kelindar/storage/driver/sqlite@v0.15.0
+  go run .
+
+The release modules specify Go 1.27.0. The exact sample passed with
+Go 1.27.5 on Linux amd64. All three output lines and assertions matched.
+
+Observed output:
+  Initial callback: create, update, delete
+  Retried callback: create, update, delete
+  After reopening: create
+
+The program uses a temporary SQLite database, starts a real named consumer
+and deliberately fails its first callback. It copies the action strings
+out of the borrowed batch. A separate test-only SQL connection polls the
+driver's internal cursor until the expected last sequence is saved, before
+cancelling the context and waiting for the consumer to exit. The raw SQL
+is solely to make the test deterministic; applications normally use the
+public Changes API without directly reading driver internals. After
+reopening, a new mutation is added and the same consumer resumes. Both
+number and order of actions are asserted. No PostgreSQL instance is used.
+
