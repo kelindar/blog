@@ -1,0 +1,104 @@
+Verified with Go 1.27.5 on Linux/amd64, AMD EPYC 7763, shared virtual host.
+Source: github.com/kelindar/smutex v1.0.0 (7e3a1167c310738da8c93804b637c4628ff970ef).
+The implementation of smutex.go is byte-for-byte unchanged at main 437e34e076846886f65bc1c328444ccc3f3fb55f, the local source used for verification.
+
+Reproduce in an empty directory with bench_test.go:
+    go mod init example
+    go get github.com/kelindar/smutex@v1.0.0
+    GOMAXPROCS=4 go test -run TestSizes -v
+    GOMAXPROCS=4 go test -run '^$' -bench BenchmarkIndependentLocks -benchtime=400ms -count=5
+
+For the second experiment we built the test binary, restricted it to the
+guest's virtual CPUs 0 to 3, and ran one repetition of each sub-benchmark per
+round. Adjust CPU indices to match your host's allowed CPU list:
+
+    GOMAXPROCS=4 go test -c -o bench.test
+    for i in 1 2 3 4 5; do
+        GOMAXPROCS=4 taskset -c 0-3 ./bench.test -test.run '^$' -test.bench BenchmarkIndependentLocks -test.benchtime=300ms -test.count=1
+    done
+
+Four B.RunParallel workers each use a distinct lock, so no goroutine
+intentionally contends on the same logical lock. Adjacent packed and
+separated packed cases use the exact same sync.RWMutex implementation.
+Padded locks use the public smutex.SMutex128 API. The loop only acquires and
+releases its write lock; elapsed time per operation is aggregate throughput,
+not individual lock latency. Each operation recorded 0 B/op, 0 allocs/op.
+
+The timed runs on this shared host are noisy. The second interleaved run
+is reported in the article, but the first is retained here. The results
+don't establish a repeatable padding speedup. Virtual CPU affinity is not
+a guarantee about physical-core placement.
+
+Observed sizes:
+=== RUN   TestSizes
+RWMutex=24 bytes, 128 packed=3072 bytes, SMutex128=8192 bytes
+--- PASS: TestSizes (0.00s)
+PASS
+ok  	article/padding	0.058s
+
+
+First experiment:
+goos: linux
+goarch: amd64
+pkg: article/padding
+cpu: AMD EPYC 7763 64-Core Processor                
+BenchmarkIndependentLocks/packed-near-4         	 6183639	        69.17 ns/op	       0 B/op	       0 allocs/op
+BenchmarkIndependentLocks/packed-near-4         	17701026	        58.42 ns/op	       0 B/op	       0 allocs/op
+BenchmarkIndependentLocks/packed-near-4         	20162734	        37.64 ns/op	       0 B/op	       0 allocs/op
+BenchmarkIndependentLocks/packed-near-4         	12897823	        36.72 ns/op	       0 B/op	       0 allocs/op
+BenchmarkIndependentLocks/packed-near-4         	20792708	        38.98 ns/op	       0 B/op	       0 allocs/op
+BenchmarkIndependentLocks/packed-far-4          	27829340	        43.23 ns/op	       0 B/op	       0 allocs/op
+BenchmarkIndependentLocks/packed-far-4          	 4443240	       157.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkIndependentLocks/packed-far-4          	 9646468	       119.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkIndependentLocks/packed-far-4          	19520541	        28.84 ns/op	       0 B/op	       0 allocs/op
+BenchmarkIndependentLocks/packed-far-4          	33584828	        23.05 ns/op	       0 B/op	       0 allocs/op
+BenchmarkIndependentLocks/padded-near-4         	20019625	        30.11 ns/op	       0 B/op	       0 allocs/op
+BenchmarkIndependentLocks/padded-near-4         	12365269	        35.39 ns/op	       0 B/op	       0 allocs/op
+BenchmarkIndependentLocks/padded-near-4         	 8529811	        86.81 ns/op	       0 B/op	       0 allocs/op
+BenchmarkIndependentLocks/padded-near-4         	 3961430	       144.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkIndependentLocks/padded-near-4         	 7347292	        82.52 ns/op	       0 B/op	       0 allocs/op
+PASS
+ok  	article/padding	29.665s
+
+
+Second experiment:
+goos: linux
+goarch: amd64
+pkg: article/padding
+cpu: AMD EPYC 7763 64-Core Processor                
+BenchmarkIndependentLocks/packed-near-4         	19579827	        17.16 ns/op	       0 B/op	       0 allocs/op
+BenchmarkIndependentLocks/packed-far-4          	59822764	        11.06 ns/op	       0 B/op	       0 allocs/op
+BenchmarkIndependentLocks/padded-near-4         	35649512	        16.45 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: article/padding
+cpu: AMD EPYC 7763 64-Core Processor                
+BenchmarkIndependentLocks/packed-near-4         	19060152	        17.32 ns/op	       0 B/op	       0 allocs/op
+BenchmarkIndependentLocks/packed-far-4          	75892453	         5.311 ns/op	       0 B/op	       0 allocs/op
+BenchmarkIndependentLocks/padded-near-4         	56361384	        15.65 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: article/padding
+cpu: AMD EPYC 7763 64-Core Processor                
+BenchmarkIndependentLocks/packed-near-4         	19463084	        19.73 ns/op	       0 B/op	       0 allocs/op
+BenchmarkIndependentLocks/packed-far-4          	42660022	        18.46 ns/op	       0 B/op	       0 allocs/op
+BenchmarkIndependentLocks/padded-near-4         	20493770	        15.69 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: article/padding
+cpu: AMD EPYC 7763 64-Core Processor                
+BenchmarkIndependentLocks/packed-near-4         	20822280	        19.50 ns/op	       0 B/op	       0 allocs/op
+BenchmarkIndependentLocks/packed-far-4          	84327820	         9.130 ns/op	       0 B/op	       0 allocs/op
+BenchmarkIndependentLocks/padded-near-4         	21629412	        29.23 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: article/padding
+cpu: AMD EPYC 7763 64-Core Processor                
+BenchmarkIndependentLocks/packed-near-4         	17886264	        17.27 ns/op	       0 B/op	       0 allocs/op
+BenchmarkIndependentLocks/packed-far-4          	15750630	        20.14 ns/op	       0 B/op	       0 allocs/op
+BenchmarkIndependentLocks/padded-near-4         	11897013	        25.31 ns/op	       0 B/op	       0 allocs/op
+PASS

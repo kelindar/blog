@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" role="img" aria-labelledby="title">
+<title id="title">Adjacent locks share cache lines in a packed array; padding separates lock objects</title>
+<rect width="760" height="310" rx="14" fill="#f0f3f6"/>
+<g font-family="Arial,sans-serif" fill="#263445">
+<text x="380" y="36" font-size="22" font-weight="bold" text-anchor="middle">Independent locks, different memory layouts</text>
+<text x="28" y="74" font-size="17" font-weight="bold">Packed (24 bytes per lock)</text>
+<g fill="#ffffff" stroke="#bac6d5">
+<rect x="28" y="91" width="192" height="54" rx="5"/><rect x="220" y="91" width="192" height="54" rx="5"/><rect x="412" y="91" width="192" height="54" rx="5"/>
+</g>
+<g fill="#f4e5d5" stroke="#d4b597">
+<rect x="28" y="91" width="72" height="54" rx="4"/><rect x="100" y="91" width="72" height="54" rx="4"/><rect x="172" y="91" width="72" height="54" rx="4"/><rect x="244" y="91" width="72" height="54" rx="4"/>
+</g>
+<g font-size="16" text-anchor="middle"><text x="64" y="124">Lock 0</text><text x="136" y="124">Lock 1</text><text x="208" y="124">Lock 2</text><text x="280" y="124">Lock 3</text></g>
+<g stroke="#64748b" stroke-dasharray="4 4" stroke-width="2"><path d="M28 86V152"/><path d="M220 86V152"/><path d="M412 86V152"/><path d="M604 86V152"/></g>
+<text x="124" y="170" font-size="15" text-anchor="middle" fill="#546577">64-byte cache line</text><text x="316" y="170" font-size="15" text-anchor="middle" fill="#546577">Next line</text>
+<text x="28" y="207" font-size="17" font-weight="bold">Padded (64 bytes per slot)</text>
+<g fill="#e0efea" stroke="#a8cfc7">
+<rect x="28" y="223" width="72" height="44" rx="4"/><rect x="220" y="223" width="72" height="44" rx="4"/><rect x="412" y="223" width="72" height="44" rx="4"/>
+</g>
+<g fill="#fff" stroke="#bac6d5"><rect x="100" y="223" width="120" height="44"/><rect x="292" y="223" width="120" height="44"/><rect x="484" y="223" width="120" height="44"/></g>
+<g font-size="16" text-anchor="middle"><text x="64" y="251">Lock 0</text><text x="256" y="251">Lock 1</text><text x="448" y="251">Lock 2</text><text x="160" y="251" fill="#64748b">40 B padding</text><text x="352" y="251" fill="#64748b">40 B padding</text><text x="544" y="251" fill="#64748b">40 B padding</text></g>
+<g stroke="#64748b" stroke-dasharray="4 4" stroke-width="2"><path d="M28 218V275"/><path d="M220 218V275"/><path d="M412 218V275"/><path d="M604 218V275"/></g>
+<text x="380" y="294" font-size="15" fill="#546577" text-anchor="middle">Illustrative alignment; addresses need not start on a cache-line boundary.</text>
+</g></svg>
