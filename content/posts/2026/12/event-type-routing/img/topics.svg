@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" font-family="Arial,sans-serif">
+<rect width="760" height="310" rx="16" fill="#f2f5f8"/>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker></defs>
+<text x="380" y="33" text-anchor="middle" font-size="21" font-weight="bold" fill="#172b42">Same Go type, different topic IDs</text>
+<g stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arrow)">
+<path d="M224 110H268"/><path d="M224 211H268"/><path d="M476 110H529"/><path d="M476 211H529"/>
+</g>
+<g font-size="16" text-anchor="middle" fill="#172b42">
+<rect x="20" y="70" width="204" height="80" rx="8" fill="#e1e8f2"/>
+<text x="122" y="98" font-weight="bold">Change</text><text x="122" y="125">Topic: 10, Price: 11</text>
+<rect x="20" y="171" width="204" height="80" rx="8" fill="#e1e8f2"/>
+<text x="122" y="199" font-weight="bold">Change</text><text x="122" y="226">Topic: 20, Price: 21</text>
+<rect x="268" y="70" width="208" height="181" rx="10" stroke="#9aadc1" fill="#fff"/>
+<text x="372" y="92" font-size="14" font-weight="bold">Dispatcher registry</text>
+<rect x="286" y="102" width="172" height="45" rx="6" fill="#d6eee9"/><text x="372" y="130">10 → group[Change]</text>
+<rect x="286" y="190" width="172" height="45" rx="6" fill="#d9e5f5"/><text x="372" y="218">20 → group[Change]</text>
+<rect x="529" y="70" width="211" height="80" rx="8" fill="#d6eee9"/>
+<text x="634" y="98" font-weight="bold">Warehouse A</text><text x="634" y="125">receives 11</text>
+<rect x="529" y="171" width="211" height="80" rx="8" fill="#d9e5f5"/>
+<text x="634" y="199" font-weight="bold">Warehouse B</text><text x="634" y="226">receives 21</text>
+</g>
+<text x="380" y="284" text-anchor="middle" font-size="15" fill="#42576c">The ID chooses the group. The Go type determines the payload.</text>
+</svg>
