@@ -1,0 +1,11 @@
+{
+  "action": "draft",
+  "article": "content/posts/2026/12/s3-backed-tables/index.md",
+  "username": "kelindar",
+  "tags": [
+    "go",
+    "database",
+    "architecture",
+    "performance"
+  ]
+}
