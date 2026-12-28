@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="306" viewBox="0 0 780 306">
+  <rect width="780" height="306" rx="12" fill="#f2f6f8"/>
+  <g font-family="Arial,sans-serif" fill="#253746">
+    <text x="390" y="31" text-anchor="middle" font-size="23" font-weight="bold">The same mapping, before and after a write</text>
+    <g font-size="17" font-weight="bold">
+      <text x="31" y="76">After mmap</text><text x="31" y="185">After touching</text>
+    </g>
+    <g font-size="15" fill="#566a78">
+      <text x="31" y="99">32 MiB mapped</text><text x="31" y="121">0 MiB RSS increase</text>
+      <text x="31" y="208">32 MiB mapped</text><text x="31" y="230">≈32 MiB RSS increase</text>
+    </g>
+    <g stroke="#94aebb" stroke-width="1.5">
+      <rect x="252" y="62" width="479" height="72" rx="7" fill="#fff"/>
+      <rect x="252" y="171" width="479" height="72" rx="7" fill="#d6eae6"/>
+      <path d="M312 62 V134 M372 62 V134 M432 62 V134 M492 62 V134 M552 62 V134 M612 62 V134 M672 62 V134" stroke-dasharray="4 4"/>
+      <path d="M312 171 V243 M372 171 V243 M432 171 V243 M492 171 V243 M552 171 V243 M612 171 V243 M672 171 V243"/>
+    </g>
+    <g font-size="16" text-anchor="middle" font-weight="bold">
+      <text x="492" y="104">Virtual address range</text>
+      <text x="492" y="213">Pages backed by resident memory</text>
+    </g>
+    <path d="M492 140 v23" fill="none" stroke="#668a91" stroke-width="2"/>
+    <path d="M486 156 l6 7 6 -7" fill="none" stroke="#668a91" stroke-width="2"/>
+    <text x="390" y="280" text-anchor="middle" font-size="15" fill="#566a78">Diagram represents groups of pages, not eight individual pages.</text>
+  </g>
+</svg>
