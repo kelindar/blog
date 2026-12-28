@@ -1,0 +1,42 @@
+Table local-cursor example
+Source: https://github.com/kelindar/table/tree/0511dc57684efd13a4657d2320d531d9568fdea2
+Go 1.27.5, Linux amd64. Mock S3, no AWS account or credentials required.
+This is a deterministic semantics test, not a latency benchmark.
+1,024 initial rows, one resident block; flush the seed before capturing the cursor.
+Fixed one-hour background flush and refresh periods; pause cursor after first row.
+Changes admitted in a separate goroutine: delete 512, update 512, insert 256.
+Drain old cursor and scan live table, then explicitly flush accepted writes.
+The bitmap size refers only to 16 uint64 words (128 B), not the total memory used.
+Store.Stats counts S3 client operations; underlying client retries are not counted separately.
+
+Reproduce:
+1. Clone https://github.com/kelindar/table.git and checkout
+   0511dc57684efd13a4657d2320d531d9568fdea2 in the clone.
+2. Copy this bundle's example/blog_snapshot_test.go into the root of the clone.
+3. From the root run with Go 1.27 or later:
+   go test -count=3 -v -run '^TestBlogSnapshot$' .
+   go test -run '^(TestCursorChanges|TestSnapshotChurn)$' .
+The test is in package table to check that a resident block was built and
+measure its visibility bitmap. It only mutates and reads through public APIs.
+
+Raw output (all three repetitions):
+=== RUN   TestBlogSnapshot
+    blog_snapshot_test.go:118: old cursor: 1024 original IDs at price 10; new scan: 512 at price 20, 256 at price 30; writer completed while cursor paused
+    blog_snapshot_test.go:119: resident block visibility: 16 uint64 words for 1,024 slots = 128 bytes (bitmap only)
+    blog_snapshot_test.go:120: Store.Stats delta: GET=0 LIST=0 PUT=0 DELETE=0 (before explicit final flush)
+--- PASS: TestBlogSnapshot (0.10s)
+=== RUN   TestBlogSnapshot
+    blog_snapshot_test.go:118: old cursor: 1024 original IDs at price 10; new scan: 512 at price 20, 256 at price 30; writer completed while cursor paused
+    blog_snapshot_test.go:119: resident block visibility: 16 uint64 words for 1,024 slots = 128 bytes (bitmap only)
+    blog_snapshot_test.go:120: Store.Stats delta: GET=0 LIST=0 PUT=0 DELETE=0 (before explicit final flush)
+--- PASS: TestBlogSnapshot (0.04s)
+=== RUN   TestBlogSnapshot
+    blog_snapshot_test.go:118: old cursor: 1024 original IDs at price 10; new scan: 512 at price 20, 256 at price 30; writer completed while cursor paused
+    blog_snapshot_test.go:119: resident block visibility: 16 uint64 words for 1,024 slots = 128 bytes (bitmap only)
+    blog_snapshot_test.go:120: Store.Stats delta: GET=0 LIST=0 PUT=0 DELETE=0 (before explicit final flush)
+--- PASS: TestBlogSnapshot (0.04s)
+PASS
+ok  	github.com/kelindar/table	0.201s
+
+Existing cursor/immutable block regressions:
+ok  	github.com/kelindar/table	0.234s

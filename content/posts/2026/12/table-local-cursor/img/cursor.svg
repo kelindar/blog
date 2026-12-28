@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 390" role="img" aria-labelledby="title desc">
+  <title id="title">One immutable block, two local views</title>
+  <desc id="desc">The earlier reader sees all four original book rows. The writer hides the slots for A and B and writes B and E in a new collection. A new scan sees its own visibility bitmap and recent rows.</desc>
+  <rect width="780" height="390" rx="12" fill="#f7f8fa"/>
+  <g font-family="system-ui,sans-serif" fill="#202b3a">
+    <text x="390" y="31" font-size="18" font-weight="700" text-anchor="middle">One immutable block, two views</text>
+    <text x="24" y="75" font-size="13" font-weight="600">Immutable block</text>
+    <g font-size="14" text-anchor="middle">
+      <rect x="207" y="53" width="124" height="49" rx="5" fill="#fff" stroke="#9aacc0"/><text x="269" y="74" font-weight="600">A</text><text x="269" y="92">10</text>
+      <rect x="344" y="53" width="124" height="49" rx="5" fill="#fff" stroke="#9aacc0"/><text x="406" y="74" font-weight="600">B</text><text x="406" y="92">10</text>
+      <rect x="481" y="53" width="124" height="49" rx="5" fill="#fff" stroke="#9aacc0"/><text x="543" y="74" font-weight="600">C</text><text x="543" y="92">10</text>
+      <rect x="618" y="53" width="124" height="49" rx="5" fill="#fff" stroke="#9aacc0"/><text x="680" y="74" font-weight="600">D</text><text x="680" y="92">10</text>
+    </g>
+    <path d="M23 118H756" stroke="#d7e0e4"/>
+    <text x="24" y="146" font-size="14" font-weight="700">Old cursor</text><text x="24" y="164" font-size="12" fill="#526170">Captured visibility</text>
+    <g font-size="16" font-weight="700" text-anchor="middle" fill="#116c70">
+      <rect x="207" y="133" width="124" height="37" rx="5" fill="#dff1ee"/><text x="269" y="157">1</text>
+      <rect x="344" y="133" width="124" height="37" rx="5" fill="#dff1ee"/><text x="406" y="157">1</text>
+      <rect x="481" y="133" width="124" height="37" rx="5" fill="#dff1ee"/><text x="543" y="157">1</text>
+      <rect x="618" y="133" width="124" height="37" rx="5" fill="#dff1ee"/><text x="680" y="157">1</text>
+    </g>
+    <text x="207" y="191" font-size="13" fill="#116c70">Reads A=10, B=10, C=10, D=10</text>
+    <path d="M23 210H756" stroke="#d7e0e4"/>
+    <text x="24" y="238" font-size="14" font-weight="700">New scan</text><text x="24" y="257" font-size="12" fill="#526170">Live visibility</text>
+    <g font-size="16" font-weight="700" text-anchor="middle">
+      <rect x="207" y="225" width="124" height="37" rx="5" fill="#e5e9ed"/><text x="269" y="249" fill="#596876">0</text>
+      <rect x="344" y="225" width="124" height="37" rx="5" fill="#e5e9ed"/><text x="406" y="249" fill="#596876">0</text>
+      <rect x="481" y="225" width="124" height="37" rx="5" fill="#dff1ee"/><text x="543" y="249" fill="#116c70">1</text>
+      <rect x="618" y="225" width="124" height="37" rx="5" fill="#dff1ee"/><text x="680" y="249" fill="#116c70">1</text>
+    </g>
+    <text x="24" y="296" font-size="13" fill="#526170">Recent rows</text>
+    <rect x="207" y="276" width="124" height="38" rx="5" fill="#e5eefc" stroke="#8ca6c5"/><text x="269" y="300" text-anchor="middle" font-size="14" font-weight="600">B = 20</text>
+    <rect x="344" y="276" width="124" height="38" rx="5" fill="#e5eefc" stroke="#8ca6c5"/><text x="406" y="300" text-anchor="middle" font-size="14" font-weight="600">E = 30</text>
+    <text x="207" y="339" font-size="13" fill="#116c70">Reads B=20, C=10, D=10, E=30</text>
+    <text x="24" y="367" font-size="12" fill="#526170">Rows shown in illustrative order; actual scan order is unspecified.</text>
+  </g>
+</svg>
