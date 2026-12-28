@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 285" role="img" aria-labelledby="title desc">
+  <title id="title">An action plan stops after 100 actions even when the goal is farther away</title>
+  <desc id="desc">60 packing steps and 40 shipping steps make 100 actions. Another 20 shipping actions would be needed to achieve the goal of 60 packed and 60 shipped.</desc>
+  <rect width="720" height="285" rx="14" fill="#f4f6f8"/>
+  <g font-family="Arial, sans-serif" fill="#172934">
+    <text x="26" y="36" font-size="19" font-weight="bold">120 actions needed, 100 returned</text>
+    <rect x="38" y="96" width="322" height="40" rx="4" fill="#137e88"/>
+    <rect x="360" y="96" width="215" height="40" fill="#587fa1"/>
+    <rect x="575" y="96" width="107" height="40" rx="4" fill="#e1e6eb" stroke="#a4b4c0" stroke-dasharray="5 4"/>
+    <text x="199" y="121" text-anchor="middle" font-size="15" fill="white" font-weight="bold">60 packing steps</text>
+    <text x="467" y="121" text-anchor="middle" font-size="15" fill="white" font-weight="bold">40 shipping steps</text>
+    <text x="628" y="120" text-anchor="middle" font-size="14">20 remaining</text>
+    <path d="M575 76 V151" stroke="#a04a25" stroke-width="2"/>
+    <text x="566" y="70" text-anchor="end" font-size="15" fill="#a04a25" font-weight="bold">Planner stops here</text>
+    <text x="38" y="166" font-size="14">0 packed, 0 shipped</text>
+    <text x="360" y="166" text-anchor="end" font-size="14">60 packed, 0 shipped</text>
+    <text x="682" y="194" text-anchor="end" font-size="14">60 packed, 60 shipped (goal)</text>
+    <path d="M575 151 V208 H493" fill="none" stroke="#a04a25" stroke-width="2"/>
+    <rect x="289" y="205" width="204" height="54" rx="6" fill="#fff" stroke="#a04a25"/>
+    <text x="391" y="226" text-anchor="middle" font-size="15" font-weight="bold">60 packed, 40 shipped</text>
+    <text x="391" y="246" text-anchor="middle" font-size="14" fill="#a04a25">Goal not reached</text>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+Source: https://github.com/kelindar/goap/tree/5f6d4a92e1a9d7229a8fb7eec35990abcb4f2f47
+Go 1.27.5, linux/amd64.
+Copy example.go into an empty directory, then run:
+
+git clone https://github.com/kelindar/goap.git ../goap
+git -C ../goap checkout 5f6d4a92e1a9d7229a8fb7eec35990abcb4f2f47
+go mod init goap-example
+go mod edit -require github.com/kelindar/goap@v0.0.0
+go mod edit -replace github.com/kelindar/goap=../goap
+cp ../goap/go.sum .
+go run -mod=mod .
+
+Output (all expected step counts, final goal matches and error states checked in the program):
+reachable: steps=90 err=<nil> final={packed=60, shipped=30} reached=true err=<nil>
+conditional goal: steps=90 err=<nil> final={packed=60, shipped=30} reached=true err=<nil>
+depth-limited: steps=100 err=<nil> final={packed=60, shipped=40} reached=false err=<nil>
+no actions: steps=0 err=no plan could be found to reach the goal
