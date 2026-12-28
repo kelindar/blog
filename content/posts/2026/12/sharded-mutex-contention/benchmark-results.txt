@@ -1,0 +1,47 @@
+Verified on Linux/amd64 with Go 1.27.5, AMD EPYC 7763 (shared machine).
+Library: github.com/kelindar/smutex v1.0.0, release 7e3a1167c310738da8c93804b637c4628ff970ef.
+The mutex implementation is unchanged at current main 437e34e076846886f65bc1c328444ccc3f3fb55f.
+
+Reproduce in an empty directory with example.go and bench_test.go:
+
+    go mod init example
+    go get github.com/kelindar/smutex@v1.0.0
+    go run .
+    GOMAXPROCS=4 go test -run '^$' -bench BenchmarkMutex -benchtime=350ms -count=3
+
+Observed example output:
+
+Key 2 acquired while key 1 is locked
+Key 129 has not acquired
+Key 129 acquired after releasing key 1
+RWMutex=24 bytes, SMutex128=8192 bytes
+
+Benchmark setup: four B.RunParallel workers, each increments its own padded
+counter in the same 512-element array. Distinct-shard keys are 0,1,2,3;
+collision keys are 0,128,256,384. In the single-mutex baseline all keys share
+one RWMutex. The sharded case calls SMutex128.Lock/Unlock with its key.
+Padded 64-byte counters reduce false sharing between counters themselves.
+Benchmarks measure combined elapsed time per increment, not individual
+goroutine latency. All 12 measured runs report 0 B/op and 0 allocs/op. The
+host was shared with other compilations, so timings are noisy and the
+comparison is limited to this synthetic workload.
+
+Raw Go benchmark output:
+goos: linux
+goarch: amd64
+pkg: article/smutex
+cpu: AMD EPYC 7763 64-Core Processor                
+BenchmarkMutex/distinct/single-4         	 2112496	       226.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMutex/distinct/single-4         	 2413820	       162.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMutex/distinct/single-4         	 4256832	       372.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMutex/distinct/sharded-4        	 4710932	       149.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMutex/distinct/sharded-4        	 4195119	        98.54 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMutex/distinct/sharded-4        	 9949082	        43.64 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMutex/collision/single-4        	 1000000	       414.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMutex/collision/single-4        	 2698293	       341.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMutex/collision/single-4        	 2080230	       220.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMutex/collision/sharded-4       	 2133826	       357.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMutex/collision/sharded-4       	 3124464	       332.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMutex/collision/sharded-4       	 3728366	       160.7 ns/op	       0 B/op	       0 allocs/op
+PASS
+ok  	article/smutex	18.027s
