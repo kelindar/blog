@@ -1,0 +1,49 @@
+# Actor history range-read experiment
+
+Tales source: https://github.com/kelindar/tales/tree/88d35503a2258e99d38a727173ed9b4a31efc37a
+Go: go1.27.5 linux/amd64.
+Platform: Linux x86_64, using the S3 in-process mock from github.com/kelindar/s3/mock.
+This is an exact deterministic count, not a time benchmark.
+
+Reproduction:
+    git clone https://github.com/kelindar/tales
+    cd tales
+    git checkout 88d35503a2258e99d38a727173ed9b4a31efc37a
+    cp /path/to/article_actor_history_test.go .
+    go test -run '^TestArticleActorHistory$' -v -count=3 .
+
+The test is a deterministic adaptation of Tales' own TestSelectiveBlocks in
+query_blocks_test.go, using its measuredClient, testService and event
+collection helpers. 120 frames each contain 60,000 bytes of seeded random
+payload plus framing. All events have actor 1; positions 0 and 119 also have
+actor 2. All timestamps are the same, to isolate the actor predicate. A new
+reader scans the committed chunk before compaction, immediately after
+compaction, and after cleanup. The test checks result counts and exact
+contents, the range counts, and deletion of the old writer chunk after cleanup.
+
+measuredClient counts DownloadRange calls and sums their requested lengths.
+It excludes other requests such as listing writers and reading manifests
+or compaction metadata. All calls in these successful queries returned
+the requested range. It is not a measurement of HTTP headers, S3 billing,
+wall-clock performance, or arbitrary compression ratios. The counts
+include bitmap ranges as well as selected compressed data ranges.
+
+Output (all three runs identical; elapsed time intentionally omitted):
+stage | actors | events | ranges | requested bytes
+writer | 1 | 120 | 2 | 7202269
+writer | 1,2 | 2 | 4 | 480408
+writer | 1,3 | 0 | 0 | 0
+compact | 1 | 120 | 2 | 7202269
+compact | 1,2 | 2 | 4 | 480408
+compact | 1,3 | 0 | 0 | 0
+cleaned | 1 | 120 | 2 | 7202269
+cleaned | 1,2 | 2 | 4 | 480408
+cleaned | 1,3 | 0 | 0 | 0
+PASS (3/3)
+
+The sparse/dense byte ratio is 480408 / 7202269 = 6.67%. The rounded
+decimal values in the article are 480 KB and 7.20 MB. Each 256 KiB
+uncompressed block holds up to four of these large records. The two
+selected event positions occupy separated blocks. Smaller or more
+compressible payloads and a different distribution of events would
+change the byte ratio.
