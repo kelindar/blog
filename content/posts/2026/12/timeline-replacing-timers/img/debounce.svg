@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Arial,sans-serif">
+<rect width="760" height="330" rx="16" fill="#f2f5f8"/>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker></defs>
+<text x="380" y="34" text-anchor="middle" font-size="21" font-weight="bold" fill="#172b42">Wait until the edits stop</text>
+<g fill="#42576c" font-size="15"><text x="20" y="93">Edits</text><text x="20" y="220">Callbacks</text></g>
+<g stroke="#aab9c9" stroke-width="2"><path d="M112 96H702"/><path d="M112 224H702"/></g>
+<g stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arrow)">
+<path d="M120 102Q250 130 410 215"/><path d="M265 102Q395 130 555 215"/><path d="M410 102Q540 130 700 215"/>
+</g>
+<g fill="#172b42" text-anchor="middle" font-size="15">
+<g fill="#d9e5f5" stroke="#64748b"><circle cx="120" cy="96" r="7"/><circle cx="265" cy="96" r="7"/><circle cx="410" cy="96" r="7"/></g>
+<text x="120" y="74">Edit 1</text><text x="265" y="74">Edit 2</text><text x="410" y="74">Edit 3</text>
+<g fill="#f5d9d4"><rect x="365" y="214" width="90" height="50" rx="7"/><rect x="510" y="214" width="90" height="50" rx="7"/></g>
+<rect x="655" y="214" width="90" height="50" rx="7" fill="#d6eee9"/>
+<text x="410" y="234">Stale</text><text x="410" y="251" font-size="13">No save</text>
+<text x="555" y="234">Stale</text><text x="555" y="251" font-size="13">No save</text>
+<text x="700" y="234" font-weight="bold">Current</text><text x="700" y="251" font-size="13">Save</text>
+<text x="120" y="294">0ms</text><text x="265" y="294">20ms</text><text x="410" y="294">40ms</text><text x="555" y="294">60ms</text><text x="700" y="294">80ms</text>
+</g></svg>
