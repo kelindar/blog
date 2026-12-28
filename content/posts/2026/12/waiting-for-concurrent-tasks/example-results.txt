@@ -1,0 +1,26 @@
+Verified with Go 1.27.5 on Linux/amd64, using github.com/kelindar/async v1.6.0
+(commit 30daab84e442de73b3c0450f40660a10ccde6475, also current main).
+
+Reproduce in an empty directory with example.go:
+
+    go mod init example
+    go get github.com/kelindar/async@v1.6.0
+    go run .
+
+Observed output:
+
+limit=2 peak=2 succeeded=4 failed=2 batchReportsError=false joinedPrice=true joinedStock=true
+limit=0 peak=6 succeeded=4 failed=2 batchReportsError=true joinedPrice=true joinedStock=true
+
+The six callbacks synchronize with channels. Each increments an active
+counter on entry and decrements it on exit; a CAS loop records peak active
+callbacks. The main goroutine waits until two or six callbacks respectively
+have entered and confirms that the batch is not done before releasing
+them. This is a deterministic coordination example, not a timing benchmark.
+
+Task indices 1 and 4 return distinct sentinel errors. The example confirms
+both task errors via errors.Is on async.WaitAll(tasks...), after all tasks
+have run. Fork/join also returns both via batch.Wait(), whereas the bounded
+worker awaiter returns nil. Neither batch is cancelled.
+
+Repeated each program five additional times; all outputs matched exactly.
