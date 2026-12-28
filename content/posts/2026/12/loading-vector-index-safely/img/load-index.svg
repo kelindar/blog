@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="340" viewBox="0 0 780 340" role="img" aria-label="Load replacement index into temporary rows, discard on error, or replace the old index when successful">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6" fill="#526779"/></marker>
+  </defs>
+  <rect x="1" y="1" width="778" height="338" rx="12" fill="#f4f7fa" stroke="#d9e0e9"/>
+  <g font-family="Arial, sans-serif" fill="#142538">
+    <text x="24" y="38" font-size="23" font-weight="bold">Read the replacement before swapping it in</text>
+    <rect x="24" y="66" width="224" height="100" rx="8" fill="#e6f4ef" stroke="#74ab98"/>
+    <text x="40" y="95" font-size="19" font-weight="bold">Current index</text>
+    <text x="40" y="127" font-size="19">2 dimensions</text>
+    <text x="40" y="151" font-size="18" fill="#137969">original</text>
+    <rect x="284" y="66" width="230" height="100" rx="8" fill="#e8edf5" stroke="#a3b7d4"/>
+    <text x="300" y="95" font-size="19" font-weight="bold">Temporary rows</text>
+    <text x="300" y="127" font-size="19">3 dimensions</text>
+    <text x="300" y="151" font-size="18" fill="#3265a5">first, second</text>
+    <rect x="550" y="66" width="206" height="100" rx="8" fill="#fff" stroke="#a3b7d4"/>
+    <text x="566" y="95" font-size="19" font-weight="bold">Read snapshot</text>
+    <text x="566" y="127" font-size="18">Header, vectors,</text>
+    <text x="566" y="151" font-size="18">stored values</text>
+    <path d="M543 116H521" stroke="#526779" stroke-width="2.5" marker-end="url(#arr)"/>
+    <path d="M399 173V201H196V219M399 201H579V219" stroke="#526779" stroke-width="2.5" fill="none" marker-end="url(#arr)"/>
+    <rect x="24" y="227" width="340" height="86" rx="8" fill="#f6e9e5" stroke="#c18a78"/>
+    <text x="40" y="255" font-size="20" font-weight="bold" fill="#a24732">Read error</text>
+    <text x="40" y="285" font-size="19">Keep original index intact.</text>
+    <rect x="396" y="227" width="360" height="86" rx="8" fill="#e6f4ef" stroke="#74ab98"/>
+    <text x="412" y="255" font-size="20" font-weight="bold" fill="#137969">Every row read successfully</text>
+    <text x="412" y="285" font-size="19">Replace rows and dimensions.</text>
+  </g>
+</svg>
