@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="410" viewBox="0 0 780 410" role="img" aria-labelledby="title desc">
+<title id="title">S3 flat keys projected as directory entries</title>
+<desc id="desc">A request with prefix reports slash and delimiter slash groups two November object keys under 2026-11, one December key under 2026-12, and returns index.json as a direct object. reports-old is excluded.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#567085"/></marker></defs>
+<rect width="780" height="410" rx="12" fill="#f3f6f8"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#20354a">
+<text x="24" y="38" font-size="21" font-weight="700">Flat object keys</text>
+<text x="475" y="38" font-size="21" font-weight="700">One directory listing</text>
+<g font-family="DejaVu Sans Mono, monospace" font-size="13.5">
+<rect x="24" y="60" width="400" height="38" rx="5" fill="#d4edeb" stroke="#97c2be"/><text x="35" y="84">reports/2026-11/events.csv</text>
+<rect x="24" y="108" width="400" height="38" rx="5" fill="#d4edeb" stroke="#97c2be"/><text x="35" y="132">reports/2026-11/summary.json</text>
+<rect x="24" y="168" width="400" height="38" rx="5" fill="#dce7f2" stroke="#acbfce"/><text x="35" y="192">reports/2026-12/summary.json</text>
+<rect x="24" y="226" width="400" height="38" rx="5" fill="#fff" stroke="#aabcc9"/><text x="35" y="250">reports/index.json</text>
+<rect x="24" y="285" width="400" height="38" rx="5" fill="#eef0f1" stroke="#c7cfd6"/><text x="35" y="309" fill="#65788a">reports-old/archive.json</text>
+</g>
+<g stroke="#567085" stroke-width="1.8" fill="none" marker-end="url(#arrow)">
+<path d="M425 79 H441 V102 H467"/><path d="M425 127 H441 V102 H467"/><path d="M425 187 H467"/><path d="M425 245 H467"/>
+</g>
+<rect x="475" y="75" width="280" height="55" rx="7" fill="#d4edeb" stroke="#97c2be"/>
+<text x="490" y="98" font-size="17" font-weight="600">2026-11/</text><text x="490" y="117" font-size="13" fill="#476e72">CommonPrefix (directory)</text>
+<rect x="475" y="160" width="280" height="55" rx="7" fill="#dce7f2" stroke="#acbfce"/>
+<text x="490" y="183" font-size="17" font-weight="600">2026-12/</text><text x="490" y="202" font-size="13" fill="#4e667c">CommonPrefix (directory)</text>
+<rect x="475" y="220" width="280" height="55" rx="7" fill="#fff" stroke="#aabcc9"/>
+<text x="490" y="243" font-size="17" font-weight="600">index.json</text><text x="490" y="262" font-size="13" fill="#4e667c">Contents (file)</text>
+<text x="475" y="309" font-size="13" fill="#65788a">Excluded: reports-old/</text>
+<rect x="24" y="350" width="731" height="41" rx="6" fill="#e6edf5" stroke="#b2c1d0"/>
+<text x="390" y="376" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="600">ListObjectsV2: prefix=reports/   delimiter=/</text>
+</g>
+</svg>

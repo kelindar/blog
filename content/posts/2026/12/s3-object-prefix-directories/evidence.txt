@@ -1,0 +1,38 @@
+Reproduction details
+
+Go 1.27.5, Linux amd64.
+Source: github.com/kelindar/s3 v0.4.5
+Exact checkout: ff444c3a068b26008fa34122afca0405630d3b8f
+Source: https://github.com/kelindar/s3/tree/ff444c3a068b26008fa34122afca0405630d3b8f
+
+Copy example.go into a fresh directory. Use Go 1.27.5.
+
+    go mod init example.com/s3-prefix
+    go get github.com/kelindar/s3@v0.4.5
+    go mod tidy
+    go run .
+
+The tested run used a local module replacement to the exact checkout above.
+The mock S3 server binds to localhost; all credentials and objects are fixtures.
+No cloud account, network latency measurement, production request charge, or
+provider-specific behavior is inferred. LIST requests are HTTP GETs with
+list-type=2. A failed initial object GET for the path reports is followed
+by a prefix existence check with max-keys=1 and then by listings.
+The fixture fits within a single listing page for each directory.
+The displayed prefix and delimiter are decoded from actual mock request logs.
+
+Observed output:
+local: [2026-11/ 2026-12/ index.json]
+S3:    [2026-11/ 2026-12/ index.json]
+HTTP requests: 1
+  LIST prefix="reports/" delimiter="/" max-keys=""
+walked files: [reports/2026-11/events.csv reports/2026-11/summary.json reports/2026-12/summary.json reports/index.json]
+HTTP requests: 5
+  GET demo-bucket/reports
+  LIST prefix="reports/" delimiter="/" max-keys="1"
+  LIST prefix="reports/" delimiter="/" max-keys=""
+  LIST prefix="reports/2026-11/" delimiter="/" max-keys=""
+  LIST prefix="reports/2026-12/" delimiter="/" max-keys=""
+read: []
+HTTP requests: 1
+  GET demo-bucket/reports/index.json
