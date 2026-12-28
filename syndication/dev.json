@@ -1,5 +1,5 @@
 {
-  "action": "draft",
+  "action": "publish",
   "article": "content/posts/2026/12/s3-backed-tables/index.md",
   "username": "kelindar",
   "tags": [
@@ -7,6 +7,7 @@
     "database",
     "architecture",
     "performance"
-  ]
+  ],
+  "preview_id": 5393080,
+  "preview_sha": "504336082f9df0ef12fce282dae8b62b9e166d7144210b7a413e4640e34fddc8"
 }
-
