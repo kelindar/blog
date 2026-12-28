@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" font-family="Arial,sans-serif">
+ <rect width="760" height="340" rx="18" fill="#f2f5f8"/>
+ <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker></defs>
+ <text x="380" y="35" text-anchor="middle" font-size="21" font-weight="bold" fill="#172b42">Only replace the configuration after validation</text>
+ <g stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arrow)"><path d="M171 100H209V135H245"/><path d="M171 180H209V135H245"/><path d="M380 135H435"/><path d="M570 135H596"/><path d="M502 182V240H596"/></g>
+ <g font-size="16" text-anchor="middle" fill="#172b42">
+ <rect x="20" y="74" width="151" height="52" rx="8" fill="#e1e8f2"/><text x="96" y="106">Local file</text>
+ <rect x="20" y="154" width="151" height="52" rx="8" fill="#e1e8f2"/><text x="96" y="186">HTTP / S3</text>
+ <rect x="245" y="88" width="135" height="94" rx="8" fill="#fff" stroke="#a5b4c5"/><text x="313" y="122" font-weight="bold">Loader</text><text x="313" y="149">bytes</text>
+ <rect x="435" y="88" width="135" height="94" rx="8" fill="#fff" stroke="#a5b4c5"/><text x="502" y="122" font-weight="bold">Decode</text><text x="502" y="149">and validate</text>
+ <rect x="596" y="88" width="145" height="94" rx="8" fill="#d6eee9"/><text x="669" y="120" font-weight="bold">Valid</text><text x="669" y="147">replace config</text>
+ <rect x="596" y="207" width="145" height="68" rx="8" fill="#f8e0db"/><text x="669" y="234" font-weight="bold">Invalid</text><text x="669" y="255">keep old config</text></g>
+ <text x="380" y="314" text-anchor="middle" font-size="15" fill="#42576c">The application owns the configuration; the loader only retrieves bytes.</text>
+</svg>
