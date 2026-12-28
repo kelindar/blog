@@ -1,0 +1,21 @@
+Go 1.27.5, Linux/amd64
+github.com/kelindar/timeline v1.5.0 (b5a3a30f15b7cc18930118e4756518e3cc1fe425).
+Verified against the exact public tagged source with a local module replacement.
+
+Reproduce in a clean directory by copying example.go and running:
+
+  go mod init example
+  go get github.com/kelindar/timeline@v1.5.0
+  go run .
+
+Five consecutive successful runs (counts, not throughput or latency):
+edits: 3, callbacks: 3, stale: 2, saves: 1, saved at 80 ms
+after cancellation: callbacks: 4, stale: 3, saves: 1
+edits: 3, callbacks: 3, stale: 2, saves: 1, saved at 80 ms
+after cancellation: callbacks: 4, stale: 3, saves: 1
+edits: 3, callbacks: 3, stale: 2, saves: 1, saved at 80 ms
+after cancellation: callbacks: 4, stale: 3, saves: 1
+edits: 3, callbacks: 3, stale: 2, saves: 1, saved at 80 ms
+after cancellation: callbacks: 4, stale: 3, saves: 1
+edits: 3, callbacks: 3, stale: 2, saves: 1, saved at 80 ms
+after cancellation: callbacks: 4, stale: 3, saves: 1
