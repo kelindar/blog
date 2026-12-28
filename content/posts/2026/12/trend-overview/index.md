@@ -61,9 +61,9 @@ I used a single-threaded in-memory byte store and recorded 1,000 latency observa
 | Time points | 60 | 1 |
 | Observations | 1,000 | 1,000 |
 | p95 latency | 950 ms | 943.4 ms |
-| Encoded series | 5,271 bytes | 261 bytes |
+| Encoded series | 5,112–5,469 bytes | 261 bytes |
 
-In this example the encoded series became about 20 times smaller, and the p95 was 6.6 milliseconds lower.
+Across four runs the encoded series became about 20 times smaller, and the p95 was 6.6 milliseconds lower.
 
 The same number of observations is represented in both cases. We lose the per-second detail when we compact, and the percentile can move a little. The encoded size shown here is just the bytes of this particular series stored by Trend, not the memory or disk usage of a database. Different distributions and timestamp patterns will compress differently.
 
