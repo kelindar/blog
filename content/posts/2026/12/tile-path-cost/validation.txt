@@ -1,0 +1,10 @@
+Source: github.com/kelindar/tile v1.7.0 commit c3a5eaf85efd7cba577946b838ac60f802a6e33f
+Go: 1.27.5 linux/amd64
+Download example.go, go.mod and go.sum into one directory; run go run .
+Observed output:
+uniform: steps=5 cost=5 path=[0,2 1,2 2,2 3,2 4,2 5,2]
+weighted: steps=7 cost=7 path=[0,2 0,1 1,1 2,1 3,1 4,1 5,1 5,2]
+direct route under weighted rule: 4*4+1 = 17
+full barrier: no path
+
+go test ./... compiled successfully [no test files]; go run checks endpoints, move counts, adjacency, cost of each entered tile and unreachable destination. The small fixture and numeric costs are illustrative, not speed benchmarks. The actual path is depicted in the SVG.

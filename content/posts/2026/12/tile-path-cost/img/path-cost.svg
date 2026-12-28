@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="340" viewBox="0 0 660 340" role="img" aria-label="Two six by six maps, uniform route across mud and weighted route around mud">
+<rect width="660" height="340" rx="12" fill="#f2f6f8"/>
+<g font-family="sans-serif" fill="#203748" text-anchor="middle">
+<text x="330" y="31" font-size="21" font-weight="bold">Two routes through the same terrain</text>
+<defs><g id="grid">
+<rect width="228" height="228" fill="#fff" stroke="#8193a1"/>
+<rect x="38" y="76" width="152" height="38" fill="#eed1a0"/>
+<rect y="114" width="228" height="38" fill="#9daab2"/>
+<path d="M38 0V228M76 0V228M114 0V228M152 0V228M190 0V228M0 38H228M0 76H228M0 114H228M0 152H228M0 190H228" stroke="#8193a1" fill="none"/>
+</g></defs>
+<text x="182" y="60" font-size="17" font-weight="bold">Uniform: 5 moves</text>
+<text x="478" y="60" font-size="17" font-weight="bold">Weighted: 7 moves</text>
+<use href="#grid" x="68" y="73"/><use href="#grid" x="364" y="73"/>
+<path d="M87 168H277" stroke="#286b91" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<path d="M383 168V130H573V168" stroke="#286b91" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<g fill="#286b91"><circle cx="87" cy="168" r="10"/><circle cx="277" cy="168" r="10"/><circle cx="383" cy="168" r="10"/><circle cx="573" cy="168" r="10"/></g>
+<g fill="white" font-size="12" font-weight="bold"><text x="87" y="172">S</text><text x="277" y="172">E</text><text x="383" y="172">S</text><text x="573" y="172">E</text></g>
+<rect x="91" y="313" width="16" height="16" fill="#eed1a0" stroke="#8193a1"/><text x="145" y="326" font-size="14">Mud</text><rect x="220" y="313" width="16" height="16" fill="#9daab2" stroke="#8193a1"/><text x="275" y="326" font-size="14">Wall</text><rect x="345" y="313" width="16" height="16" fill="white" stroke="#8193a1"/><text x="415" y="326" font-size="14">Dry ground</text><path d="M503 321H526" stroke="#286b91" stroke-width="5"/><text x="563" y="326" font-size="14">Route</text>
+</g></svg>
