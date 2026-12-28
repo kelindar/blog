@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" role="img" aria-labelledby="title">
+  <title id="title">Independent keys can use separate locks or collide on the same lock</title>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#64748b"/></marker></defs>
+  <rect width="760" height="280" rx="15" fill="#f0f3f6"/>
+  <g font-family="Arial,sans-serif" fill="#263445">
+    <text x="380" y="35" font-size="22" font-weight="bold" text-anchor="middle">Key modulo 128 chooses the lock</text>
+    <g fill="#fff" stroke="#bac6d5"><rect x="25" y="64" width="128" height="48" rx="7"/><rect x="25" y="129" width="128" height="48" rx="7"/><rect x="25" y="194" width="128" height="48" rx="7"/></g>
+    <text x="89" y="94" font-size="17" font-weight="bold" text-anchor="middle">Key 1</text><text x="89" y="159" font-size="17" font-weight="bold" text-anchor="middle">Key 129</text><text x="89" y="224" font-size="17" font-weight="bold" text-anchor="middle">Key 2</text>
+    <path d="M153 88H236" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M153 153H188V112H236" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M153 218H236" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="239" y="59" width="236" height="74" rx="7" fill="#f4e5d5" stroke="#d4b597"/>
+    <text x="357" y="87" font-size="17" font-weight="bold" text-anchor="middle" fill="#925222">RWMutex 1</text>
+    <text x="357" y="113" font-size="15" text-anchor="middle">1 % 128 = 129 % 128 = 1</text>
+    <rect x="239" y="188" width="236" height="61" rx="7" fill="#e0efea" stroke="#a8cfc7"/>
+    <text x="357" y="211" font-size="17" font-weight="bold" text-anchor="middle" fill="#176557">RWMutex 2</text>
+    <text x="357" y="234" font-size="15" text-anchor="middle">2 % 128 = 2</text>
+    <path d="M475 96H501" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/><path d="M475 218H501" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="505" y="59" width="230" height="74" rx="7" fill="#fff" stroke="#d4b597"/>
+    <text x="620" y="88" font-size="16" font-weight="bold" text-anchor="middle">Contend for one lock</text>
+    <text x="620" y="112" font-size="15" text-anchor="middle">Cannot write at once</text>
+    <rect x="505" y="188" width="230" height="61" rx="7" fill="#fff" stroke="#a8cfc7"/>
+    <text x="620" y="211" font-size="16" font-weight="bold" text-anchor="middle">Independent lock</text>
+    <text x="620" y="234" font-size="15" text-anchor="middle">Can proceed while 1 is held</text>
+  </g>
+</svg>
