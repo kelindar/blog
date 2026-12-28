@@ -1,0 +1,70 @@
+Roaring first free ID fixture
+Source: https://github.com/kelindar/roaring
+Revision: 27f3cfd6612a22f37017efd2c119df73e520c60f
+Toolchain: go version go1.27.5 linux/amd64
+
+Reproduce:
+  git clone https://github.com/kelindar/roaring
+  cd roaring
+  git checkout 27f3cfd6612a22f37017efd2c119df73e520c60f
+  cp /path/to/example_test.go blog_minzero_test.go
+  go test -run '^TestBlogFirstFreeID$' -bench '^BenchmarkBlogFirstFreeID$' -benchtime=50ms -count=3 -v .
+
+Relevant implementation:
+  roaring.go (MinZero)
+  container_array.go (arrMinZero)
+  container_bitmap.go (bmpMinZero)
+  container_run.go (runMinZero)
+  container.go (minZero)
+
+Membership probes count calls of Contains when traversing the range
+one number at a time. These are not counts of implementation internals
+or CPU cycles. Benchmark fixture builds and optimizes the bitmap
+before measuring either method. Both methods find 65,536.
+
+Actual test and benchmark output:
+=== RUN   TestBlogFirstFreeID
+    blog_minzero_test.go:38: empty: first free=0, individual membership probes=1
+    blog_minzero_test.go:40: sparse: first free=0, individual membership probes=1
+    blog_minzero_test.go:43: small gap: first free=2, individual membership probes=3
+    blog_minzero_test.go:46: entire container and one distant ID: first free=65536, individual membership probes=65537
+    blog_minzero_test.go:48: reclaimed ID: first free=17, individual membership probes=18
+    blog_minzero_test.go:50: reused ID: first free=65536, individual membership probes=65537
+    blog_minzero_test.go:52: partial second container: first free=65537, individual membership probes=65538
+    blog_minzero_test.go:63: dense with a gap: first free=20000, individual membership probes=20001
+--- PASS: TestBlogFirstFreeID (0.07s)
+=== RUN   TestBlogFirstFreeID
+    blog_minzero_test.go:38: empty: first free=0, individual membership probes=1
+    blog_minzero_test.go:40: sparse: first free=0, individual membership probes=1
+    blog_minzero_test.go:43: small gap: first free=2, individual membership probes=3
+    blog_minzero_test.go:46: entire container and one distant ID: first free=65536, individual membership probes=65537
+    blog_minzero_test.go:48: reclaimed ID: first free=17, individual membership probes=18
+    blog_minzero_test.go:50: reused ID: first free=65536, individual membership probes=65537
+    blog_minzero_test.go:52: partial second container: first free=65537, individual membership probes=65538
+    blog_minzero_test.go:63: dense with a gap: first free=20000, individual membership probes=20001
+--- PASS: TestBlogFirstFreeID (0.10s)
+=== RUN   TestBlogFirstFreeID
+    blog_minzero_test.go:38: empty: first free=0, individual membership probes=1
+    blog_minzero_test.go:40: sparse: first free=0, individual membership probes=1
+    blog_minzero_test.go:43: small gap: first free=2, individual membership probes=3
+    blog_minzero_test.go:46: entire container and one distant ID: first free=65536, individual membership probes=65537
+    blog_minzero_test.go:48: reclaimed ID: first free=17, individual membership probes=18
+    blog_minzero_test.go:50: reused ID: first free=65536, individual membership probes=65537
+    blog_minzero_test.go:52: partial second container: first free=65537, individual membership probes=65538
+    blog_minzero_test.go:63: dense with a gap: first free=20000, individual membership probes=20001
+--- PASS: TestBlogFirstFreeID (0.07s)
+goos: linux
+goarch: amd64
+pkg: github.com/kelindar/roaring
+cpu: AMD EPYC 7763 64-Core Processor                
+BenchmarkBlogFirstFreeID
+BenchmarkBlogFirstFreeID/MinZero
+BenchmarkBlogFirstFreeID/MinZero-9         	  669344	       351.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkBlogFirstFreeID/MinZero-9         	  698022	       476.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkBlogFirstFreeID/MinZero-9         	 1567918	        33.97 ns/op	       0 B/op	       0 allocs/op
+BenchmarkBlogFirstFreeID/Contains_loop
+BenchmarkBlogFirstFreeID/Contains_loop-9   	      33	   2499385 ns/op	       0 B/op	       0 allocs/op
+BenchmarkBlogFirstFreeID/Contains_loop-9   	      66	   2384627 ns/op	       0 B/op	       0 allocs/op
+BenchmarkBlogFirstFreeID/Contains_loop-9   	      42	   1578695 ns/op	       0 B/op	       0 allocs/op
+PASS
+ok  	github.com/kelindar/roaring	3.646s
