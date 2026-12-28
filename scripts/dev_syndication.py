@@ -56,7 +56,7 @@ def rewrite_links(body, canonical, raster_sources=None):
             require(url.startswith(canonical) and not target.fragment and not target.query,
                     "SVG images need a sibling PNG in this post bundle")
             original = url
-            url = target._replace(path=target.path[:-4] + ".png").geturl()
+            url = target._replace(path=target.path[:-4] + ".dev.png").geturl()
             if raster_sources is not None:
                 raster_sources[url] = original
         if url.startswith(BLOG) and (image or not parts.scheme and not parts.netloc):
@@ -208,7 +208,7 @@ def diagram_assets(bundle, canonical, raster_sources, render=False):
                 and re.fullmatch(r"(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\.svg", relative.as_posix()),
                 "Unsupported SVG path")
         svg_path = bundle / relative
-        png_path = svg_path.with_suffix(".png")
+        png_path = svg_path.with_suffix(".dev.png")
         require(svg_path.resolve().is_relative_to(bundle.resolve())
                 and png_path.resolve().is_relative_to(bundle.resolve())
                 and not svg_path.is_symlink() and not png_path.is_symlink(),
