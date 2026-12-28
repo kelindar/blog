@@ -1,0 +1,51 @@
+Reproduction notes
+
+This bundle uses the original generated amd64 files from kelindar/gocc
+revision 7a1c582a3535ec7c40e7471e1f60bdc214538ae3. The generated files
+and C source have not been altered. The Go test and benchmark fixture
+are new. The source data is synthetic, not a production workload.
+
+To run the tests with the generated files, copy the example directory
+to a fresh directory on an amd64 machine with Go 1.27 or newer.
+No Clang compiler is required for these commands:
+
+  cd example
+  CGO_ENABLED=0 go test -v .
+  CGO_ENABLED=0 go test -run '^$' -bench 'Benchmark(Go|SSE)$' -benchmem -benchtime=300ms -count=3
+
+The baseline generates SSE2-compatible code on amd64. The AVX2 version
+is included but its tests require the explicit avx2 build tag and
+hardware supporting both AVX2 and FMA. Don't run that build tag on
+unsupported hardware. Check OS-enabled CPU features before running:
+
+  CGO_ENABLED=0 go test -tags avx2 -v .
+  CGO_ENABLED=0 go test -tags avx2 -run '^$' -bench 'Benchmark(Go|SSE|AVX2)$' -benchmem -benchtime=300ms -count=3
+
+Both benchmarks use preallocated, separate input and output buffers.
+The test fixture checks against the Go calculation after timing and
+reports MB/s using the logical count of output bytes processed, not
+total memory traffic. Timing includes the Go calls and Go wrappers; this
+is a small isolated kernel benchmark, not an application benchmark or
+a comparison with cgo.
+
+To regenerate the source (optional), install Go 1.27+, Clang and
+llvm-objdump or objdump. From the example directory:
+
+  go install github.com/kelindar/gocc/cmd/gocc@7a1c582a3535ec7c40e7471e1f60bdc214538ae3
+  gocc csrc/test_simd_mul.c -p simd -a amd64 -O3 --suffix _amd64_sse --function-suffix _sse
+  gocc csrc/test_simd_mul.c -p simd -a avx2 -O3 --suffix _amd64_avx2 --function-suffix _avx2
+
+The checked-in source was generated with Clang 17.0.6. Different
+compiler versions may emit different code. Regeneration is a separate
+check from compiling the existing assembly with the Go toolchain.
+
+Source references:
+  https://github.com/kelindar/gocc/tree/7a1c582a3535ec7c40e7471e1f60bdc214538ae3/example
+  https://github.com/kelindar/gocc/blob/7a1c582a3535ec7c40e7471e1f60bdc214538ae3/example/simd/test_simd_mul_amd64_avx2.s
+
+The 128-element main loop claim in the article is directly visible in
+label LBB0_8 of the AVX2 assembly: four 32-byte loads from both inputs,
+four 32-byte stores and "SUBQ $-0x80, R10", advancing by 128.
+This is a work-per-block calculation, not a benchmark result.
+
+Validation: both CGO_ENABLED=0 go test -v . and CGO_ENABLED=0 go test -tags avx2 -v . passed on Go 1.27.5/Linux amd64, AMD EPYC 7763 with AVX2/FMA. The SSE and AVX2 tests verified all 13 lengths from 0 through 10,000, including vector tails. The C and four generated source/assembly files were byte-identical to the cited upstream revision. Clang regeneration was not attempted.

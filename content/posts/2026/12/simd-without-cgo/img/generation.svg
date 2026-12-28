@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" role="img" aria-labelledby="title desc">
+<title id="title">Generate once, build with Go</title><desc id="desc">Clang and gocc convert C source into a generated Go declaration and Go assembly at generation time. The normal Go build uses these files with Go code.</desc>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#526f82"/></marker></defs>
+<rect width="780" height="300" rx="12" fill="#f7f8fa"/>
+<g font-family="system-ui,sans-serif" fill="#202b3a"><text x="390" y="29" font-size="18" font-weight="700" text-anchor="middle">Generate once, build with Go</text>
+<rect x="22" y="48" width="736" height="109" rx="8" fill="#edf1f5" stroke="#b8c6d2"/><text x="38" y="70" font-size="13" font-weight="700">Generation</text>
+<rect x="35" y="84" width="150" height="60" rx="6" fill="#fff" stroke="#a5b6c5"/><text x="110" y="109" font-size="15" font-weight="600" text-anchor="middle">C function</text><text x="110" y="128" font-size="12" text-anchor="middle">scalar loop</text>
+<rect x="258" y="84" width="237" height="60" rx="6" fill="#fff" stroke="#a5b6c5"/><text x="377" y="109" font-size="15" font-weight="600" text-anchor="middle">Clang + gocc</text><text x="377" y="128" font-size="12" text-anchor="middle">optimize, translate, adapt ABI</text>
+<rect x="568" y="84" width="177" height="60" rx="6" fill="#e3f3f1" stroke="#84bdb8"/><text x="657" y="109" font-size="15" font-weight="600" text-anchor="middle">Generated files</text><text x="657" y="128" font-size="12" text-anchor="middle">.go + .s</text>
+<path d="M185 114H254 M495 114H564" stroke="#526f82" stroke-width="2" marker-end="url(#a)" fill="none"/>
+<rect x="22" y="192" width="736" height="89" rx="8" fill="#e8eef7" stroke="#a5b6c5"/><text x="38" y="215" font-size="13" font-weight="700">Application build</text>
+<rect x="190" y="221" width="145" height="45" rx="6" fill="white" stroke="#9aacbd"/><text x="263" y="249" font-size="15" text-anchor="middle">go build</text>
+<rect x="35" y="221" width="110" height="45" rx="6" fill="#fff" stroke="#a5b6c5"/><text x="90" y="249" font-size="13" text-anchor="middle">Go code</text>
+<rect x="405" y="221" width="138" height="45" rx="6" fill="white" stroke="#9aacbd"/><text x="474" y="249" font-size="14" text-anchor="middle">Go binary</text>
+<path d="M145 243H186 M335 243H401 M657 145V174H262V217" stroke="#526f82" stroke-width="2" marker-end="url(#a)" fill="none"/>
+<text x="650" y="235" text-anchor="middle" font-size="12" fill="#526170">No Clang or cgo</text><text x="650" y="251" text-anchor="middle" font-size="12" fill="#526170">needed here</text></g>
+</svg>
