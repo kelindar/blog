@@ -1,0 +1,27 @@
+Moving tile viewport fixture
+----------------------------
+Library: github.com/kelindar/tile v1.7.0
+Release source: c3a5eaf85efd7cba577946b838ac60f802a6e33f
+Go 1.27.5 linux/amd64
+Fixture: 12x9 in-memory grid and initial half-open [1,6)x[1,5) view;
+slide horizontally by +2 to [3,8)x[1,5).
+Counts unique callback coordinates and actual invocations, verifies all eight
+entered points; then performs three writes and checks that only the visible point
+produces a notification, including an outside point sharing a subscribed page.
+After Close, confirms no new update is enqueued.
+Single goroutine with a small number of notifications. No network, rendering or
+throughput benchmark; counts measure visible callbacks, not internal tile visits.
+
+Reproduce in an empty directory with example.go and Go >=1.25:
+  go mod init example.com/tile-viewport
+  go get github.com/kelindar/tile@v1.7.0
+  go run example.go
+
+Alternatively use the article bundle's go.mod and go.sum and run go run .
+The program exits with failure if any expected coordinate or count differs.
+Actual output:
+Initial view: 20 distinct tiles, 20 callbacks
+Slide two tiles right: 8 new tile callbacks
+Full view scan: 20 tiles
+Three writes: one update, (7,2) 0 -> 11
+After Close: zero new updates
