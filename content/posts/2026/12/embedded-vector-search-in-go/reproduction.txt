@@ -1,0 +1,15 @@
+Search v0.6.0 (1bf24aa76e8069f4d71ff5bc9b2aea560eb5c579), Floats v0.3.3 (0960d705ca76586eb75f1f059d38f50309f34746)
+
+From this directory, with Go 1.27 or later:
+
+GOMAXPROCS=1 go run -mod=readonly .
+
+Observed output:
+go version go1.27.5 linux/amd64
+x86_64
+model name	: AMD EPYC 7763 64-Core Processor
+Best: cat
+1024 rows: float32=524288 bytes Q8=139264 bytes, overlap=158/160, mean search=51.488µs
+4096 rows: float32=2097152 bytes Q8=557056 bytes, overlap=159/160, mean search=393.502µs
+
+Search overlap compares result IDs with the original normalized float32 values using a float64 accumulation. Q8 payload is calculated from the source layout (34 bytes per complete 32-value block). Timings are illustrative only, one shared machine and 16 queries; not a controlled latency benchmark.
