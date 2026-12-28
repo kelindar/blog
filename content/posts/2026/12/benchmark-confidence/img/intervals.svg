@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 348" role="img" aria-labelledby="title desc">
+  <title id="title">Same median, different certainty</title>
+  <desc id="desc">A dot is the estimated timing ratio and a horizontal bar is its confidence interval. The blue band is the reciprocal 5 percent practical tolerance, from 95.24 to 105 percent. Stable 94 percent clears the faster boundary, noisy 94 percent crosses both boundaries, stable 98 percent is similar, and stable 108 percent clears the slower boundary.</desc>
+  <rect width="820" height="348" rx="12" fill="#f3f6f8"/>
+  <g font-family="Inter, Arial, sans-serif" fill="#243447">
+    <text x="28" y="37" font-size="23" font-weight="700">Same median, different certainty</text>
+    <text x="28" y="62" font-size="15" fill="#536274">95% confidence interval for new time / old time</text>
+    <rect x="392.1" y="97" width="85.9" height="201" fill="#dce9f4"/>
+    <path d="M392.1 97V298M478 97V298" stroke="#8295aa" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <path d="M434 97V298" stroke="#8295aa" stroke-width="1"/>
+    <g font-size="13" font-weight="600" text-anchor="middle">
+      <text x="275" y="88">Faster zone</text>
+      <text x="435" y="88" font-size="12">Tolerance</text>
+      <text x="577" y="88">Slower zone</text>
+    </g>
+    <g stroke="#d2dbe4" stroke-width="1">
+      <path d="M170 148H680M170 197H680M170 246H680"/>
+    </g>
+    <g font-size="16" font-weight="600">
+      <text x="28" y="131">Stable 94%</text>
+      <text x="28" y="180">Noisy 94%</text>
+      <text x="28" y="229">Stable 98%</text>
+      <text x="28" y="278">Stable 108%</text>
+    </g>
+    <g stroke-width="2.2" stroke-linecap="round">
+      <path d="M377.8 119V131M377.8 125H384.6M384.6 119V131" stroke="#087970"/>
+      <circle cx="381.2" cy="125" r="2.5" fill="#087970"/>
+      <path d="M210 168V180M210 174H649.1M649.1 168V180" stroke="#9a6d18"/>
+      <circle cx="381.2" cy="174" r="3.5" fill="#9a6d18"/>
+      <path d="M412.9 217V229M412.9 223H419.9M419.9 217V229" stroke="#446483"/>
+      <circle cx="416.4" cy="223" r="2.5" fill="#446483"/>
+      <path d="M500.7 266V278M500.7 272H508.1M508.1 266V278" stroke="#ac4643"/>
+      <circle cx="504.4" cy="272" r="2.5" fill="#ac4643"/>
+    </g>
+    <g font-size="16" font-weight="600">
+      <text x="699" y="131" fill="#087970">Faster</text>
+      <text x="699" y="180" fill="#875d15">Uncertain</text>
+      <text x="699" y="229" fill="#446483">Similar</text>
+      <text x="699" y="278" fill="#ac4643">Slower</text>
+    </g>
+    <path d="M170 298H680" stroke="#8295aa" stroke-width="1.5"/>
+    <g font-size="13" text-anchor="middle" fill="#536274">
+      <text x="258" y="320">80%</text>
+      <text x="346" y="320">90%</text>
+      <text x="434" y="320">100%</text>
+      <text x="522" y="320">110%</text>
+      <text x="610" y="320">120%</text>
+    </g>
+  </g>
+</svg>
