@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="306" viewBox="0 0 800 306" role="img">
+  <title>Finding the first missing container</title>
+  <rect width="800" height="306" rx="14" fill="#f2f6f8"/>
+  <g font-family="Arial, sans-serif" fill="#23394b">
+    <text x="400" y="36" font-size="22" font-weight="700" text-anchor="middle">Skip a full container, find a gap</text>
+    <g font-size="16" text-anchor="middle" font-weight="700">
+      <text x="151" y="76">Container 0</text><text x="400" y="76">Container 1</text><text x="649" y="76">Container 2</text>
+    </g>
+    <rect x="35" y="92" width="232" height="84" rx="7" fill="#cde8e5" stroke="#8cbcb6" stroke-width="1.5"/>
+    <rect x="284" y="92" width="232" height="84" rx="7" fill="#fff" stroke="#8ca1af" stroke-width="2" stroke-dasharray="7 5"/>
+    <rect x="533" y="92" width="232" height="84" rx="7" fill="#dfe8ef" stroke="#aebfca" stroke-width="1.5"/>
+    <g font-size="20" font-weight="700" text-anchor="middle">
+      <text x="151" y="130">65,536 IDs in use</text><text x="400" y="130">Not allocated</text><text x="649" y="130">1 ID in use</text>
+    </g>
+    <g font-size="15" text-anchor="middle" fill="#44596b">
+      <text x="151" y="157">0 to 65,535</text><text x="400" y="157">65,536 to 131,071</text><text x="649" y="157">131,072 to 196,607</text>
+    </g>
+    <path d="M284 176v35h103" fill="none" stroke="#21756d" stroke-width="2.5"/>
+    <circle cx="284" cy="176" r="5" fill="#21756d"/>
+    <rect x="387" y="192" width="237" height="42" rx="7" fill="#d8eeed" stroke="#779e9b"/>
+    <text x="505" y="220" font-size="19" font-weight="700" text-anchor="middle" fill="#21756d">First free ID: 65,536</text>
+    <text x="400" y="272" text-anchor="middle" font-size="17" fill="#536a79">The first absent key gives a whole range of free IDs.</text>
+  </g>
+</svg>
