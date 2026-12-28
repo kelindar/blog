@@ -1,0 +1,10 @@
+Source: https://github.com/kelindar/storage
+Revision: c58b81f46e5196522ab8278a38c17dec8f476a24
+Go: 1.27.5
+
+Clone the source and switch to that revision. Copy the article's example_test.go into the checkout root as blog_blob_recovery_test.go (keep both go.mod and the local SQLite driver as they are).
+
+Run:
+    go test -run '^TestBlogBlobRecovery$' -count=1 -v .
+
+This is a deterministic test, not a performance benchmark.
