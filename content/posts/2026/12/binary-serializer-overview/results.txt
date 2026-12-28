@@ -1,0 +1,19 @@
+Go 1.27.5 linux/amd64
+Source: https://github.com/kelindar/binary/tree/75326bb60d91994adfd5cbb16d431e9a1d16c2bb
+Codec scanning: https://github.com/kelindar/binary/blob/75326bb60d91994adfd5cbb16d431e9a1d16c2bb/scanner.go
+Reproduce (with example_test.go downloaded from this article):
+  git clone https://github.com/kelindar/binary.git
+  cd binary
+  git checkout 75326bb60d91994adfd5cbb16d431e9a1d16c2bb
+  cp /path/to/example_test.go blog_overview_test.go
+  go test -run '^TestBlogOverview$' -count=1 -v .
+
+Both encoding/json and binary use the same concrete struct with default field names and no custom JSON tags. Both decode to the original value. Raw payload sizes, without compression or transport framing. No elapsed-time claim.
+
+=== RUN   TestBlogOverview
+binary=11 bytes (2a04726f6f6d0103151617)
+JSON=60 bytes ({"ID":42,"Sensor":"room","Active":true,"Samples":[21,22,23]})
+reordered fields: Left="b" Right="a"
+--- PASS: TestBlogOverview (0.00s)
+PASS
+ok   github.com/kelindar/binary  0.103s

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="324" viewBox="0 0 780 324">
+<rect width="780" height="324" rx="16" fill="#f2f5f7"/>
+<g font-family="Arial, sans-serif" fill="#253746">
+<text x="390" y="31" font-size="21" font-weight="bold" text-anchor="middle">The type supplies the field layout</text>
+<rect x="32" y="56" width="716" height="76" rx="8" fill="#fff" stroke="#b5c6d0"/>
+<text x="52" y="80" font-size="15" font-weight="bold">Go struct</text>
+<g font-size="16" text-anchor="middle"><text x="144" y="112">ID uint32</text><text x="295" y="112">Sensor string</text><text x="461" y="112">Active bool</text><text x="636" y="112">Samples []uint16</text></g>
+<path d="M390 136 V164" stroke="#486a85" stroke-width="2"/><path d="m384 158 6 8 6-8" fill="none" stroke="#486a85" stroke-width="2"/>
+<text x="52" y="166" font-size="15" font-weight="bold">Encoded values, in order</text>
+<g text-anchor="middle" font-size="17">
+<rect x="32" y="183" width="126" height="58" rx="6" fill="#dceaf6"/><text x="95" y="208" font-weight="bold">42</text><text x="95" y="229" font-size="14">ID</text>
+<rect x="162" y="183" width="205" height="58" rx="6" fill="#d8efec"/><text x="264" y="208" font-weight="bold">4 | room</text><text x="264" y="229" font-size="14">Length + string</text>
+<rect x="371" y="183" width="126" height="58" rx="6" fill="#dceaf6"/><text x="434" y="208" font-weight="bold">true</text><text x="434" y="229" font-size="14">Boolean</text>
+<rect x="501" y="183" width="247" height="58" rx="6" fill="#d8efec"/><text x="624" y="208" font-weight="bold">3 | 21 | 22 | 23</text><text x="624" y="229" font-size="14">Count + values</text>
+</g>
+<text x="390" y="275" text-anchor="middle" font-size="16" font-weight="bold">Receiver decodes using the same Go field layout.</text>
+<text x="390" y="297" text-anchor="middle" font-size="14" fill="#526878">Field names and types shown above are not sent in the payload.</text></g></svg>
