@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 295" role="img" aria-labelledby="title">
+  <title id="title">Adding eight 32-bit values in a 256-bit vector</title>
+  <rect width="760" height="295" rx="14" fill="#f0f3f6"/>
+  <g font-family="Arial,sans-serif" fill="#263445">
+    <text x="380" y="34" font-size="21" font-weight="bold" text-anchor="middle">Eight 32-bit values in one 256-bit register</text>
+    <g fill="#e0efea" stroke="#a8cfc7">
+      <rect x="158" y="65" width="70" height="41" rx="4"/><rect x="230" y="65" width="70" height="41" rx="4"/><rect x="302" y="65" width="70" height="41" rx="4"/><rect x="374" y="65" width="70" height="41" rx="4"/><rect x="446" y="65" width="70" height="41" rx="4"/><rect x="518" y="65" width="70" height="41" rx="4"/><rect x="590" y="65" width="70" height="41" rx="4"/><rect x="662" y="65" width="70" height="41" rx="4"/>
+    </g>
+    <g fill="#fff" stroke="#bac6d5">
+      <rect x="158" y="124" width="70" height="41" rx="4"/><rect x="230" y="124" width="70" height="41" rx="4"/><rect x="302" y="124" width="70" height="41" rx="4"/><rect x="374" y="124" width="70" height="41" rx="4"/><rect x="446" y="124" width="70" height="41" rx="4"/><rect x="518" y="124" width="70" height="41" rx="4"/><rect x="590" y="124" width="70" height="41" rx="4"/><rect x="662" y="124" width="70" height="41" rx="4"/>
+    </g>
+    <g fill="#dce7f6" stroke="#adc0d8">
+      <rect x="158" y="205" width="70" height="41" rx="4"/><rect x="230" y="205" width="70" height="41" rx="4"/><rect x="302" y="205" width="70" height="41" rx="4"/><rect x="374" y="205" width="70" height="41" rx="4"/><rect x="446" y="205" width="70" height="41" rx="4"/><rect x="518" y="205" width="70" height="41" rx="4"/><rect x="590" y="205" width="70" height="41" rx="4"/><rect x="662" y="205" width="70" height="41" rx="4"/>
+    </g>
+    <g font-size="17" font-weight="bold"><text x="25" y="90">a</text><text x="25" y="149">b</text><text x="25" y="230">a + b</text></g>
+    <g font-size="17" text-anchor="middle">
+      <text x="193" y="90">1</text><text x="265" y="90">2</text><text x="337" y="90">3</text><text x="409" y="90">4</text><text x="481" y="90">5</text><text x="553" y="90">6</text><text x="625" y="90">7</text><text x="697" y="90">8</text>
+      <text x="193" y="149">10</text><text x="265" y="149">20</text><text x="337" y="149">30</text><text x="409" y="149">40</text><text x="481" y="149">50</text><text x="553" y="149">60</text><text x="625" y="149">70</text><text x="697" y="149">80</text>
+      <text x="193" y="230">11</text><text x="265" y="230">22</text><text x="337" y="230">33</text><text x="409" y="230">44</text><text x="481" y="230">55</text><text x="553" y="230">66</text><text x="625" y="230">77</text><text x="697" y="230">88</text>
+    </g>
+    <path d="M158 182H732" stroke="#64748b" stroke-width="2"/>
+    <text x="380" y="276" font-size="15" text-anchor="middle" fill="#546577">Each lane does the same operation on a different pair of values.</text>
+  </g>
+</svg>
