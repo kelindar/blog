@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-labelledby="title">
+  <title id="title">Six tasks run with a concurrency limit of two or all together</title>
+  <rect width="760" height="320" rx="14" fill="#f0f3f6"/>
+  <g font-family="Arial,sans-serif" fill="#263445">
+    <text x="380" y="33" font-size="21" font-weight="bold" text-anchor="middle">Same six jobs, two ways to run them</text>
+    <text x="25" y="70" font-size="16" font-weight="bold">Concurrency limit = 2</text>
+    <text x="25" y="110" font-size="15" fill="#176557">Running</text>
+    <g fill="#e0efea" stroke="#a8cfc7">
+      <rect x="154" y="86" width="75" height="37" rx="5"/><rect x="240" y="86" width="75" height="37" rx="5"/>
+    </g>
+    <text x="191.5" y="110" text-anchor="middle" font-size="16">0</text>
+    <text x="277.5" y="110" text-anchor="middle" font-size="16">1</text>
+    <text x="344" y="110" font-size="15" fill="#546577">Waiting</text>
+    <g fill="#fff" stroke="#bac6d5">
+      <rect x="418" y="86" width="67" height="37" rx="5"/><rect x="494" y="86" width="67" height="37" rx="5"/><rect x="570" y="86" width="67" height="37" rx="5"/><rect x="646" y="86" width="67" height="37" rx="5"/>
+    </g>
+    <g font-size="16" text-anchor="middle"><text x="451.5" y="110">2</text><text x="527.5" y="110">3</text><text x="603.5" y="110">4</text><text x="679.5" y="110">5</text></g>
+    <text x="25" y="151" font-size="15" fill="#546577">One finishes, a worker takes the next job.</text>
+    <path d="M25 172H735" stroke="#c6d0da"/>
+    <text x="25" y="203" font-size="16" font-weight="bold">Concurrency limit = 0 (fork/join)</text>
+    <text x="25" y="244" font-size="15" fill="#176557">Running</text>
+    <g fill="#e0efea" stroke="#a8cfc7">
+      <rect x="154" y="220" width="75" height="37" rx="5"/><rect x="240" y="220" width="75" height="37" rx="5"/><rect x="326" y="220" width="75" height="37" rx="5"/><rect x="412" y="220" width="75" height="37" rx="5"/><rect x="498" y="220" width="75" height="37" rx="5"/><rect x="584" y="220" width="75" height="37" rx="5"/>
+    </g>
+    <g font-size="16" text-anchor="middle"><text x="191.5" y="244">0</text><text x="277.5" y="244">1</text><text x="363.5" y="244">2</text><text x="449.5" y="244">3</text><text x="535.5" y="244">4</text><text x="621.5" y="244">5</text></g>
+    <text x="25" y="284" font-size="15" fill="#546577">All six can start before any finish. Wait for every outcome.</text>
+  </g>
+</svg>
