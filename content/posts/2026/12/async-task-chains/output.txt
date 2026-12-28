@@ -1,0 +1,66 @@
+"12": callbacks=parse,validate,save, parent error=false, final error=false
+"oops": callbacks=parse, parent error=true, final error=true
+"0": callbacks=parse,validate, parent error=false, final error=true
+While left blocked: root state completed, root Done open, right not started
+After release: left failed, right ran, root succeeded
+Register after root.Wait: predecessor already completed
+"12": callbacks=parse,validate,save, parent error=false, final error=false
+"oops": callbacks=parse, parent error=true, final error=true
+"0": callbacks=parse,validate, parent error=false, final error=true
+While left blocked: root state completed, root Done open, right not started
+After release: left failed, right ran, root succeeded
+Register after root.Wait: predecessor already completed
+"12": callbacks=parse,validate,save, parent error=false, final error=false
+"oops": callbacks=parse, parent error=true, final error=true
+"0": callbacks=parse,validate, parent error=false, final error=true
+While left blocked: root state completed, root Done open, right not started
+After release: left failed, right ran, root succeeded
+Register after root.Wait: predecessor already completed
+"12": callbacks=parse,validate,save, parent error=false, final error=false
+"oops": callbacks=parse, parent error=true, final error=true
+"0": callbacks=parse,validate, parent error=false, final error=true
+While left blocked: root state completed, root Done open, right not started
+After release: left failed, right ran, root succeeded
+Register after root.Wait: predecessor already completed
+"12": callbacks=parse,validate,save, parent error=false, final error=false
+"oops": callbacks=parse, parent error=true, final error=true
+"0": callbacks=parse,validate, parent error=false, final error=true
+While left blocked: root state completed, root Done open, right not started
+After release: left failed, right ran, root succeeded
+Register after root.Wait: predecessor already completed
+"12": callbacks=parse,validate,save, parent error=false, final error=false
+"oops": callbacks=parse, parent error=true, final error=true
+"0": callbacks=parse,validate, parent error=false, final error=true
+While left blocked: root state completed, root Done open, right not started
+After release: left failed, right ran, root succeeded
+Register after root.Wait: predecessor already completed
+"12": callbacks=parse,validate,save, parent error=false, final error=false
+"oops": callbacks=parse, parent error=true, final error=true
+"0": callbacks=parse,validate, parent error=false, final error=true
+While left blocked: root state completed, root Done open, right not started
+After release: left failed, right ran, root succeeded
+Register after root.Wait: predecessor already completed
+"12": callbacks=parse,validate,save, parent error=false, final error=false
+"oops": callbacks=parse, parent error=true, final error=true
+"0": callbacks=parse,validate, parent error=false, final error=true
+While left blocked: root state completed, root Done open, right not started
+After release: left failed, right ran, root succeeded
+Register after root.Wait: predecessor already completed
+"12": callbacks=parse,validate,save, parent error=false, final error=false
+"oops": callbacks=parse, parent error=true, final error=true
+"0": callbacks=parse,validate, parent error=false, final error=true
+While left blocked: root state completed, root Done open, right not started
+After release: left failed, right ran, root succeeded
+Register after root.Wait: predecessor already completed
+"12": callbacks=parse,validate,save, parent error=false, final error=false
+"oops": callbacks=parse, parent error=true, final error=true
+"0": callbacks=parse,validate, parent error=false, final error=true
+While left blocked: root state completed, root Done open, right not started
+After release: left failed, right ran, root succeeded
+Register after root.Wait: predecessor already completed
+"12": callbacks=parse,validate,save, parent error=false, final error=false
+"oops": callbacks=parse, parent error=true, final error=true
+"0": callbacks=parse,validate, parent error=false, final error=true
+While left blocked: root state completed, root Done open, right not started
+After release: left failed, right ran, root succeeded
+Register after root.Wait: predecessor already completed

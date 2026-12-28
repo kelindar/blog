@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="348" viewBox="0 0 780 348" role="img" aria-labelledby="title desc">
+  <title id="title">A chain of dependent tasks</title>
+  <desc id="desc">When parsing and validation succeed, the save callback runs. When validation fails, the save callback is skipped and receives the validation error instead.</desc>
+  <defs>
+    <marker id="green" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#18796e"/></marker>
+    <marker id="red" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#a45b43"/></marker>
+  </defs>
+  <rect width="780" height="348" rx="12" fill="#f4f7f9"/>
+  <g font-family="system-ui, sans-serif" fill="#253341">
+    <text x="390" y="35" text-anchor="middle" font-size="20" font-weight="700">A chain of dependent tasks</text>
+
+    <text x="44" y="69" font-size="16" fill="#18796e" font-weight="700">Input "12"</text>
+    <rect x="44" y="83" width="186" height="84" rx="7" fill="#e8eef7" stroke="#9bb1c4"/>
+    <rect x="298" y="83" width="186" height="84" rx="7" fill="#e3f2ee" stroke="#8ebaaf"/>
+    <rect x="550" y="83" width="186" height="84" rx="7" fill="#e3f2ee" stroke="#8ebaaf"/>
+    <g font-size="17" font-weight="600" text-anchor="middle"><text x="137" y="112">Parse</text><text x="391" y="112">Validate</text><text x="643" y="112">Save</text></g>
+    <g font-size="15" text-anchor="middle" fill="#526170"><text x="137" y="141">returns 12</text><text x="391" y="141">returns 12</text><text x="643" y="141">returns receipt</text></g>
+    <g stroke="#18796e" stroke-width="2" fill="none" marker-end="url(#green)"><path d="M230 125H294"/><path d="M484 125H546"/></g>
+
+    <text x="44" y="211" font-size="16" fill="#a45b43" font-weight="700">Input "0"</text>
+    <rect x="44" y="225" width="186" height="84" rx="7" fill="#e8eef7" stroke="#9bb1c4"/>
+    <rect x="298" y="225" width="186" height="84" rx="7" fill="#f9e8e1" stroke="#cba092"/>
+    <rect x="550" y="225" width="186" height="84" rx="7" fill="#f4f5f6" stroke="#a8b1b9" stroke-dasharray="5 4"/>
+    <g font-size="17" font-weight="600" text-anchor="middle"><text x="137" y="254">Parse</text><text x="391" y="254">Validate</text><text x="643" y="254">Save skipped</text></g>
+    <g font-size="15" text-anchor="middle" fill="#526170"><text x="137" y="283">returns 0</text><text x="391" y="283">returns error</text><text x="643" y="283">same error</text></g>
+    <path d="M230 267H294" stroke="#18796e" stroke-width="2" fill="none" marker-end="url(#green)"/>
+    <path d="M484 267H546" stroke="#a45b43" stroke-width="2.2" stroke-dasharray="5 4" fill="none" marker-end="url(#red)"/>
+  </g>
+</svg>
