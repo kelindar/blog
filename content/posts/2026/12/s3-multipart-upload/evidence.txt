@@ -1,0 +1,33 @@
+Reproduction details
+
+Go 1.27.5 (Linux amd64), github.com/kelindar/s3 v0.4.5.
+Source revision: ff444c3a068b26008fa34122afca0405630d3b8f
+https://github.com/kelindar/s3/tree/ff444c3a068b26008fa34122afca0405630d3b8f
+
+Relevant source: bucket.go (WriteFrom), uploader.go (MinPartSize,
+calculatePartSize, UploadFrom, Close and Abort).
+
+Copy example.go into an empty directory; use Go 1.27.5:
+
+    go mod init example.com/s3-multipart
+    go get github.com/kelindar/s3@v0.4.5
+    go mod tidy
+    go run .
+
+The tested checkout uses a local module replacement to the exact release above.
+All data and keys are fixtures, uploaded to a mock server bound to localhost.
+No real account or provider is contacted. The source is deliberately in
+memory for the fixture so we can verify the resulting bytes exactly.
+The library supports an os.File as io.ReaderAt for disk-backed sources.
+Part sizes are from the HTTP request bodies, sorted by part number because
+parallel arrival order is not deterministic. The example checks the expected
+request categories, sizes, object existence, object contents and that no
+unfinished multipart uploads remain. No memory or latency benchmark claimed.
+
+Observed output:
+small: source=4194304 declared=4194304 error=<nil> object=true active_uploads=0
+  requests=1 put=1 start=0 parts=[] complete=0 abort=0
+large: source=11534336 declared=11534336 error=<nil> object=true active_uploads=0
+  requests=5 put=0 start=1 parts=[5242880 5242880 1048576] complete=1 abort=0
+short: source=10485760 declared=11534336 error=unexpected EOF object=false active_uploads=0
+  requests=4 put=0 start=1 parts=[5242880 5242880] complete=0 abort=1

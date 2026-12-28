@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="352" viewBox="0 0 780 352" role="img" aria-labelledby="title desc">
+<title id="title">Single and multipart upload requests</title>
+<desc id="desc">A four mebibyte upload needs one PUT. An eleven mebibyte upload starts a session, sends part one and two with five mebibytes each, then a one mebibyte tail, finally completes the upload. If the tail is missing, abort replaces completion.</desc>
+<rect width="780" height="352" rx="12" fill="#f3f6f8"/>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#567085"/></marker>
+</defs>
+<g font-family="DejaVu Sans, sans-serif" fill="#20354a" text-anchor="middle">
+<text x="390" y="32" font-size="20" font-weight="700">One object, two different upload paths</text>
+<text x="30" y="77" font-size="16" font-weight="600" text-anchor="start">4 MiB</text>
+<rect x="23" y="91" width="734" height="43" rx="7" fill="#d4edeb" stroke="#97c2be"/>
+<text x="390" y="118" font-size="15" font-weight="600">PUT object (4 MiB)</text>
+<text x="30" y="171" font-size="16" font-weight="600" text-anchor="start">11 MiB</text>
+<g stroke="#567085" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+<path d="M131 222 H154"/><path d="M421 222 H444"/><path d="M566 222 H589"/>
+</g>
+<rect x="23" y="188" width="108" height="68" rx="6" fill="#e6edf5" stroke="#acbfce"/>
+<rect x="155" y="188" width="121" height="68" rx="6" fill="#d4edeb" stroke="#97c2be"/>
+<rect x="300" y="188" width="121" height="68" rx="6" fill="#d4edeb" stroke="#97c2be"/>
+<rect x="445" y="188" width="121" height="68" rx="6" fill="#d4edeb" stroke="#97c2be"/>
+<rect x="590" y="188" width="167" height="68" rx="6" fill="#e6edf5" stroke="#acbfce"/>
+<g font-size="14" font-weight="600">
+<text x="77" y="211">Start</text><text x="215" y="211">Part 1</text><text x="360" y="211">Part 2</text><text x="505" y="211">Part 3</text><text x="673" y="211">Complete</text>
+</g>
+<g font-size="12.5" fill="#475c70">
+<text x="77" y="237">POST</text><text x="215" y="237">PUT 5 MiB</text><text x="360" y="237">PUT 5 MiB</text><text x="505" y="237">PUT 1 MiB</text><text x="673" y="237">POST</text>
+</g>
+<path d="M155 266 V275 H421 V266" stroke="#187971" stroke-width="1.7" fill="none"/>
+<text x="288" y="295" font-size="13" fill="#187971">Full parts can overlap in time</text>
+<path d="M505 256 V278 H590" stroke="#8a4952" stroke-width="1.6" fill="none" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<rect x="592" y="264" width="165" height="35" rx="6" fill="#f6e4e5" stroke="#c59098"/>
+<text x="674" y="286" font-size="13" fill="#783d48" font-weight="600">Abort if tail missing</text>
+<text x="390" y="330" font-size="14" fill="#475c70">Five requests on the successful multipart path (one logical file write).</text>
+</g>
+</svg>
