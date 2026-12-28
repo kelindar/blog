@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 308" role="img" aria-labelledby="title desc">
+  <title id="title">Keep the row until the file is gone</title>
+  <desc id="desc">Three stages show active metadata and file, deleting metadata and file, then deleting metadata with no file before the final row removal. The deleting row allows recovery at both failure points.</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#52707d"/></marker></defs>
+  <rect width="760" height="308" rx="12" fill="#f3f6f8"/>
+  <g font-family="system-ui, sans-serif" fill="#203848">
+    <text x="24" y="33" font-size="21" font-weight="700">Keep the row until the file is gone</text>
+    <g transform="translate(24 58)">
+      <rect width="207" height="178" rx="8" fill="white" stroke="#bacbd4"/>
+      <text x="14" y="27" font-size="16" font-weight="700">Before</text>
+      <text x="14" y="51" font-size="13" fill="#52707d">Database row</text>
+      <rect x="14" y="61" width="179" height="34" rx="5" fill="#e3f4ed" stroke="#81b7a3"/>
+      <text x="26" y="83" font-size="15" font-weight="700" fill="#295a4d">active</text>
+      <text x="14" y="123" font-size="13" fill="#52707d">Object</text>
+      <rect x="14" y="132" width="179" height="32" rx="5" fill="#f0f5fa" stroke="#adc2d1"/>
+      <text x="26" y="153" font-size="15">attachment</text>
+    </g>
+    <path d="M237 145H270" stroke="#52707d" stroke-width="2" marker-end="url(#arrow)"/>
+    <g transform="translate(276 58)">
+      <rect width="207" height="178" rx="8" fill="white" stroke="#bacbd4"/>
+      <text x="14" y="27" font-size="16" font-weight="700">1. Mark deleting</text>
+      <text x="14" y="51" font-size="13" fill="#52707d">Database row</text>
+      <rect x="14" y="61" width="179" height="34" rx="5" fill="#fceacf" stroke="#d5a15b"/>
+      <text x="26" y="83" font-size="15" font-weight="700" fill="#8b5c23">deleting</text>
+      <text x="14" y="123" font-size="13" fill="#52707d">Object</text>
+      <rect x="14" y="132" width="179" height="32" rx="5" fill="#f0f5fa" stroke="#adc2d1"/>
+      <text x="26" y="153" font-size="15">attachment</text>
+    </g>
+    <path d="M489 145H522" stroke="#52707d" stroke-width="2" marker-end="url(#arrow)"/>
+    <g transform="translate(528 58)">
+      <rect width="208" height="178" rx="8" fill="white" stroke="#bacbd4"/>
+      <text x="14" y="27" font-size="16" font-weight="700">2. Remove object</text>
+      <text x="14" y="51" font-size="13" fill="#52707d">Database row</text>
+      <rect x="14" y="61" width="180" height="34" rx="5" fill="#fceacf" stroke="#d5a15b"/>
+      <text x="26" y="83" font-size="15" font-weight="700" fill="#8b5c23">deleting</text>
+      <text x="14" y="123" font-size="13" fill="#52707d">Object</text>
+      <rect x="14" y="132" width="180" height="32" rx="5" stroke="#a7b3ba" stroke-dasharray="5 4" fill="#f7f9fa"/>
+      <text x="26" y="153" font-size="15" fill="#647985">absent</text>
+    </g>
+    <path d="M379 240V253H632V240" fill="none" stroke="#b17836" stroke-width="1.7"/>
+    <text x="506" y="274" text-anchor="middle" font-weight="700" font-size="15" fill="#8b5c23">Recoverable after interruption</text>
+    <text x="506" y="294" text-anchor="middle" font-size="13" fill="#52707d">3. Remove the row only when object deletion succeeds</text>
+  </g>
+</svg>

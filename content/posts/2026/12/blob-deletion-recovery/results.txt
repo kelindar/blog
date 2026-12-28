@@ -1,0 +1,16 @@
+=== RUN   TestBlogBlobRecovery
+=== RUN   TestBlogBlobRecovery/file_unavailable
+    blog_blob_recovery_test.go:90: before deletion: active row, file present
+    blog_blob_recovery_test.go:110: after failure: deleting row, file present=true, read rejected
+    blog_blob_recovery_test.go:121: after reopening SQLite: deleting row remains
+    blog_blob_recovery_test.go:136: after recovery twice: row absent, file absent, 1 unrelated blob still readable
+=== RUN   TestBlogBlobRecovery/metadata_delete_failed
+    blog_blob_recovery_test.go:90: before deletion: active row, file present
+    blog_blob_recovery_test.go:110: after failure: deleting row, file present=false, read rejected
+    blog_blob_recovery_test.go:121: after reopening SQLite: deleting row remains
+    blog_blob_recovery_test.go:136: after recovery twice: row absent, file absent, 1 unrelated blob still readable
+--- PASS: TestBlogBlobRecovery (0.08s)
+    --- PASS: TestBlogBlobRecovery/file_unavailable (0.04s)
+    --- PASS: TestBlogBlobRecovery/metadata_delete_failed (0.04s)
+PASS
+ok  	github.com/kelindar/storage	0.097s
