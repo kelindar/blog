@@ -1,0 +1,16 @@
+Search OpenAI provider, source commit 1bf24aa76e8069f4d71ff5bc9b2aea560eb5c579 (root v0.6.0), nested module v0.0.0-20261227090114-1bf24aa76e80.
+
+From this directory, with Go 1.27.5:
+GOMAXPROCS=1 go run -mod=readonly .
+
+Observed output:
+go version go1.27.5 linux/amd64
+All 6 permutations: correct input order, 6 HTTP requests
+duplicate index: error, no vectors, one request
+missing item: error, no vectors, one request
+missing index: error, no vectors, one request
+wrong dimension: error, no vectors, one request
+null coordinate: error, no vectors, one request
+Empty batch: zero results, zero requests
+
+This uses a fake RoundTripper with synthetic three-dimensional vectors and no network calls, API key, or model. It asserts input order, HTTP method/path, request count and nil results for malformed responses. It measures request counts, not latency, cost or real-provider contract compliance.
