@@ -12,6 +12,8 @@ minify:
   minifyOutput: true
 
 params:
+  author: "Roman Atachiants"
+  description: "Notes on Go, databases, performance and open source."
   showReadingTime: true
   showShareButtons: true
   comments: true
@@ -43,6 +45,7 @@ params:
   profileMode:
     enabled: true
     title: "Roman Atachiants" # optional default will be site title
+    subtitle: "Notes on Go, databases, performance and open source."
     imageUrl: /roman.jpg
     imageTitle: "Roman Atachiants"
     imageWidth: 200
