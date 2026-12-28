@@ -1,0 +1,16 @@
+Source: github.com/kelindar/llmux v0.5.0, commit 3614a77ca9b3b90642d44aa3751c2972a6f6bc06
+Go: 1.27.5 linux/amd64
+Download example.go, go.mod and go.sum into one directory.
+Run: go run .
+Output:
+GET /v1/models: lower, upper
+/chat/completions upper: HTTP 200, "HELLO"
+/chat/completions lower: HTTP 200, "hello"
+/chat/completions missing: HTTP 404
+/messages upper: HTTP 200, "HELLO"
+/messages lower: HTTP 200, "hello"
+/messages missing: HTTP 404
+agent invocations: upper=2 lower=2 missing=0
+
+go test ./... : compiled successfully [no test files]; the self-checking example exits nonzero on mismatches.
+The HTTP handler is called with net/http/httptest; no listener or upstream model API is needed. This serial fixture does not test catalogue concurrency, authentication, streaming, or protocol completeness.

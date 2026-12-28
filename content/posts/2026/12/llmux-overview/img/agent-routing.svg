@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="310" viewBox="0 0 660 310" role="img" aria-label="Two API protocols reach llmux which uses the model field to choose uppercase or lowercase application agents">
+<rect width="660" height="310" rx="12" fill="#f2f6f8"/>
+<g font-family="sans-serif" fill="#203748" text-anchor="middle">
+<text x="330" y="34" font-size="21" font-weight="bold">One catalogue, different client protocols</text>
+<rect x="22" y="74" width="176" height="70" rx="8" fill="#e1eaf4" stroke="#597a97"/><text x="110" y="102" font-size="15" font-weight="bold">Chat Completions</text><text x="110" y="125" font-size="14">model: upper</text>
+<rect x="22" y="190" width="176" height="70" rx="8" fill="#e1eaf4" stroke="#597a97"/><text x="110" y="219" font-size="15" font-weight="bold">Messages</text><text x="110" y="242" font-size="14">model: lower</text>
+<rect x="246" y="113" width="168" height="112" rx="8" fill="#e0f1ec" stroke="#4c8c7d"/><text x="330" y="143" font-size="18" font-weight="bold">llmux</text><text x="330" y="167" font-size="14">Decode request</text><text x="330" y="188" font-size="14">Catalogue.Load</text><text x="330" y="209" font-size="14">Encode response</text>
+<rect x="462" y="74" width="176" height="70" rx="8" fill="#fff0d9" stroke="#b78d48"/><text x="550" y="102" font-size="16" font-weight="bold">upper agent</text><text x="550" y="125" font-size="14">HELLO</text>
+<rect x="462" y="190" width="176" height="70" rx="8" fill="#fff0d9" stroke="#b78d48"/><text x="550" y="219" font-size="16" font-weight="bold">lower agent</text><text x="550" y="242" font-size="14">hello</text>
+<path d="M198 109H222V143H240l-8 -5m8 5l-8 5 M198 225H222V195H240l-8 -5m8 5l-8 5 M414 143H438V109H456l-8 -5m8 5l-8 5 M414 195H438V225H456l-8 -5m8 5l-8 5" fill="none" stroke="#386b84" stroke-width="2"/>
+<text x="330" y="286" font-size="14">Both agents run in the Go application.</text>
+</g></svg>
