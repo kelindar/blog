@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="366" viewBox="0 0 780 366">
+<rect width="780" height="366" rx="16" fill="#f2f5f7"/>
+<g font-family="Arial,sans-serif" fill="#253746">
+<text x="390" y="34" font-size="21" font-weight="bold" text-anchor="middle">From a log of changes to a checkpoint</text>
+<text x="31" y="65" font-size="15" font-weight="bold">12 uploaded segments</text>
+<rect x="31" y="79" width="54" height="49" rx="6" fill="#dceaf6" stroke="#b5c6d0"/><text x="58" y="109" text-anchor="middle" font-size="18">1</text><rect x="91" y="79" width="54" height="49" rx="6" fill="#dceaf6" stroke="#b5c6d0"/><text x="118" y="109" text-anchor="middle" font-size="18">2</text><rect x="151" y="79" width="54" height="49" rx="6" fill="#dceaf6" stroke="#b5c6d0"/><text x="178" y="109" text-anchor="middle" font-size="18">3</text><rect x="211" y="79" width="54" height="49" rx="6" fill="#dceaf6" stroke="#b5c6d0"/><text x="238" y="109" text-anchor="middle" font-size="18">4</text><rect x="271" y="79" width="54" height="49" rx="6" fill="#dceaf6" stroke="#b5c6d0"/><text x="298" y="109" text-anchor="middle" font-size="18">5</text><rect x="331" y="79" width="54" height="49" rx="6" fill="#dceaf6" stroke="#b5c6d0"/><text x="358" y="109" text-anchor="middle" font-size="18">6</text><rect x="391" y="79" width="54" height="49" rx="6" fill="#dceaf6" stroke="#b5c6d0"/><text x="418" y="109" text-anchor="middle" font-size="18">7</text><rect x="451" y="79" width="54" height="49" rx="6" fill="#dceaf6" stroke="#b5c6d0"/><text x="478" y="109" text-anchor="middle" font-size="18">8</text><rect x="511" y="79" width="54" height="49" rx="6" fill="#dceaf6" stroke="#b5c6d0"/><text x="538" y="109" text-anchor="middle" font-size="18">9</text><rect x="571" y="79" width="54" height="49" rx="6" fill="#dceaf6" stroke="#b5c6d0"/><text x="598" y="109" text-anchor="middle" font-size="18">10</text><rect x="631" y="79" width="54" height="49" rx="6" fill="#dceaf6" stroke="#b5c6d0"/><text x="658" y="109" text-anchor="middle" font-size="18">11</text><rect x="691" y="79" width="54" height="49" rx="6" fill="#dceaf6" stroke="#b5c6d0"/><text x="718" y="109" text-anchor="middle" font-size="18">12</text>
+<path d="M390 138 V166 m-6-7 6 8 6-8" fill="none" stroke="#486a85" stroke-width="2"/>
+<rect x="159" y="177" width="462" height="75" rx="8" fill="#d8efec" stroke="#9ac5bd"/>
+<text x="390" y="203" font-size="18" font-weight="bold" text-anchor="middle">Publish checkpoint: value = 12</text>
+<text x="390" y="229" font-size="15" text-anchor="middle">Covered segments can be removed if not retained.</text>
+<path d="M390 255 V276 m-6-7 6 8 6-8" fill="none" stroke="#486a85" stroke-width="2"/>
+<rect x="159" y="286" width="280" height="52" rx="8" fill="#d8efec" stroke="#9ac5bd"/><text x="299" y="317" font-size="17" font-weight="bold" text-anchor="middle">Checkpoint: 12</text>
+<text x="458" y="318" text-anchor="middle" font-size="22">+</text>
+<rect x="477" y="286" width="144" height="52" rx="8" fill="#dceaf6" stroke="#b5c6d0"/><text x="549" y="317" text-anchor="middle" font-size="17" font-weight="bold">New tail: 13</text>
+<text x="390" y="355" text-anchor="middle" font-size="14" fill="#526878">Fresh reader loads checkpoint + new segment, yielding 13.</text>
+</g></svg>

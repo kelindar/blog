@@ -1,0 +1,29 @@
+Go 1.27.5 linux/amd64; GOMAXPROCS=2
+Table source: https://github.com/kelindar/table/tree/838de1fe8a719246384f0077f0f8559d2a1f294e
+Checkpoint building/publication: https://github.com/kelindar/table/blob/838de1fe8a719246384f0077f0f8559d2a1f294e/checkpoint.go
+Final compaction: https://github.com/kelindar/table/blob/838de1fe8a719246384f0077f0f8559d2a1f294e/store.go
+Publication failure regression: https://github.com/kelindar/table/blob/838de1fe8a719246384f0077f0f8559d2a1f294e/compaction_test.go
+
+Reproduce with example_test.go downloaded from the article:
+  git clone https://github.com/kelindar/table.git
+  cd table
+  git checkout 838de1fe8a719246384f0077f0f8559d2a1f294e
+  cp /path/to/example_test.go blog_checkpoint_test.go
+  GOMAXPROCS=2 go test -run '^(TestBlogCheckpoint|TestCheckpointPublishCrash)$' -count=1 -v .
+
+The example counts objects directly in the local mock S3 server under the
+table's segments/ and checkpoints/ prefixes, excluding schema/current pointer.
+Three independent store views verify the latest visible row and row count.
+No live S3, no elapsed-time or request-rate claims.
+The upstream crash regression injects a failed checkpoint pointer replacement
+and verifies the old pointer and latest row remain readable.
+
+=== RUN   TestCheckpointPublishCrash
+--- PASS: TestCheckpointPublishCrash (0.28s)
+=== RUN   TestBlogCheckpoint
+    blog_checkpoint_test.go:64: before checkpoint: 12 segments, 0 checkpoint objects, value 12
+    blog_checkpoint_test.go:73: after checkpoint: 0 segments, 1 checkpoint objects, value 12
+    blog_checkpoint_test.go:80: checkpoint plus tail: 1 segment, 1 checkpoint object, value 13
+--- PASS: TestBlogCheckpoint (0.05s)
+PASS
+ok   github.com/kelindar/table  0.374s
