@@ -19,17 +19,22 @@ It never scans the archive or automatically publishes a new blog post.
 }
 ```
 
-The workflow verifies the live canonical URL and linked local assets, then checks
-the authenticated account and searches its existing articles before creating or updating
-a draft. It adds a plain AI drafting disclosure and the structured DEV disclosure when supported, and keeps the blog's URL canonical.
+For a draft, the workflow checks that the selected article is live, renders its
+linked local SVG images to sibling PNGs at 2x resolution using Inkscape, and commits
+only changed PNGs. It leaves the original Markdown and SVGs untouched. The
+rendering job has no DEV key. The syndication job waits until the deployed PNGs
+match those exact bytes, then substitutes PNG URLs only in DEV image Markdown.
+It checks the authenticated account and existing articles before saving a draft.
+The short AI drafting disclosure is added only to the DEV copy, alongside the
+structured DEV disclosure when supported. The blog's URL remains canonical.
 The API uses [Forem's current request and authenticated-list formats](https://github.com/forem/forem/blob/5a4a0396db7736b76b88175615eb209d2ea6f9cd/spec/requests/api/v1/docs/articles_spec.rb#L43-L79): tags as an array, and the optional structured disclosure `some_ai`.
 It prints the DEV article ID, URL, and preview SHA in the job log.
 
 Open the draft in the DEV dashboard and check the entire rendered article, including
-SVG diagrams, links, code, tables, tags, canonical URL and disclosure. Only after
+PNG diagrams, links, code, tables, tags, canonical URL and disclosure. Only after
 the preview and article have been approved, change `action` to `publish` and include
 `preview_id` (the DEV article ID as an integer) and `preview_sha` from the draft run.
-Publishing requires the matching draft, source payload and approved preview hash.
+Publishing requires the matching draft, source payload and approved preview hash, including the original SVG and generated PNG bytes. It does not render or commit images during publication.
 The workflow refuses to alter or unpublish a published DEV article.
 
 Set `action` to `none` to disable the manifest. A missing manifest is a no-op.
@@ -37,10 +42,11 @@ The workflow runs only when the manifest changes on main, or when manually dispa
 on main. A retry first checks for the canonical URL again; inspect the dashboard if a
 write cannot be verified.
 
-Local checks (no DEV key required):
+Local checks (no DEV key required; rendering needs Inkscape installed):
 
 ```sh
 python -m pip install PyYAML==6.0.3
 python -m unittest discover -s scripts -p test_dev_syndication.py
+python scripts/dev_syndication.py --render-diagrams
 python scripts/dev_syndication.py --dry-run
 ```
