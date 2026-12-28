@@ -1,0 +1,39 @@
+Column numeric presence fixture
+Source: https://github.com/kelindar/column
+Revision: 68d8e23333dd32b260ea65ca45a1a586bcade994
+Toolchain: go version go1.27.5 linux/amd64
+
+Reproduce:
+  git clone https://github.com/kelindar/column
+  cd column
+  git checkout 68d8e23333dd32b260ea65ca45a1a586bcade994
+  cp /path/to/example_test.go blog_missing_test.go
+  go test -run '^TestBlogMissingNumbers$' -v -count=1 .
+
+Relevant implementation:
+  column.go (chunks[T].Grow, chunks[T].Index)
+  column_numeric.go (numericColumn.load, filterNumbers, rdNumber.Avg)
+  column_numbers.go (makeInt64s)
+  txn.go (With, Without, WithInt)
+  txn_lock.go (initialize, rangeReadPair)
+
+The byte counts are calculated from the configured 16,384-slot chunk size:
+  int64 data: 16,384 * 8 = 131,072 bytes
+  fill bitmap: 16,384 / 8 = 2,048 bytes
+  ratio: 2,048 / 131,072 = 1.5625%
+No heap allocation measurement is implied.
+
+Actual test output:
+=== RUN   TestBlogMissingNumbers
+    blog_missing_test.go:45: sensor A: value=0 present=true
+    blog_missing_test.go:45: sensor B: value=10 present=true
+    blog_missing_test.go:45: sensor C: value=20 present=true
+    blog_missing_test.go:45: sensor D: value=0 present=false
+    blog_missing_test.go:45: sensor E: value=0 present=false
+    blog_missing_test.go:55: all rows=5, unfiltered average=6
+    blog_missing_test.go:65: present rows=3, present average=10
+    blog_missing_test.go:73: missing rows=2
+    blog_missing_test.go:85: explicit zeros=1, predicate calls=3
+--- PASS: TestBlogMissingNumbers (0.00s)
+PASS
+ok  	github.com/kelindar/column	0.015s
