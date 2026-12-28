@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="322" viewBox="0 0 800 322" role="img">
+  <title>Numeric column with a presence bitmap</title>
+  <rect width="800" height="322" rx="14" fill="#f2f6f8"/>
+  <g font-family="Arial, sans-serif" fill="#23394b">
+    <text x="400" y="34" font-size="22" font-weight="700" text-anchor="middle">Five sensors, three measurements</text>
+    <g font-size="16" text-anchor="end" font-weight="700">
+      <text x="158" y="105">Sensor</text><text x="158" y="161">int64 slot</text><text x="158" y="218">Presence bit</text>
+    </g>
+    <g stroke="#aebfca" stroke-width="1.5">
+      <rect x="176" y="78" width="108" height="44" rx="5" fill="white"/><rect x="294" y="78" width="108" height="44" rx="5" fill="white"/><rect x="412" y="78" width="108" height="44" rx="5" fill="white"/><rect x="530" y="78" width="108" height="44" rx="5" fill="white"/><rect x="648" y="78" width="108" height="44" rx="5" fill="white"/>
+      <rect x="176" y="134" width="108" height="44" rx="5" fill="#d8eeed"/><rect x="294" y="134" width="108" height="44" rx="5" fill="#d8eeed"/><rect x="412" y="134" width="108" height="44" rx="5" fill="#d8eeed"/><rect x="530" y="134" width="108" height="44" rx="5" fill="#e6ebee"/><rect x="648" y="134" width="108" height="44" rx="5" fill="#e6ebee"/>
+      <rect x="176" y="190" width="108" height="44" rx="5" fill="#cde8e5"/><rect x="294" y="190" width="108" height="44" rx="5" fill="#cde8e5"/><rect x="412" y="190" width="108" height="44" rx="5" fill="#cde8e5"/><rect x="530" y="190" width="108" height="44" rx="5" fill="#e6ebee"/><rect x="648" y="190" width="108" height="44" rx="5" fill="#e6ebee"/>
+    </g>
+    <g font-size="19" font-weight="700" text-anchor="middle">
+      <text x="230" y="106">A</text><text x="348" y="106">B</text><text x="466" y="106">C</text><text x="584" y="106">D</text><text x="702" y="106">E</text>
+      <text x="230" y="163">0</text><text x="348" y="163">10</text><text x="466" y="163">20</text><text x="584" y="163" fill="#77858f">0</text><text x="702" y="163" fill="#77858f">0</text>
+      <text x="230" y="219">1</text><text x="348" y="219">1</text><text x="466" y="219">1</text><text x="584" y="219">0</text><text x="702" y="219">0</text>
+    </g>
+    <path d="M176 248v9h344v-9M530 248v9h226v-9" fill="none" stroke="#7896a7" stroke-width="2"/>
+    <text x="348" y="282" font-size="18" text-anchor="middle" fill="#21756d">Reported values (including zero)</text><text x="643" y="282" font-size="18" text-anchor="middle">Missing values</text>
+  </g>
+</svg>
