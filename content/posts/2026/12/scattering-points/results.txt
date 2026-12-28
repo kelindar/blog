@@ -1,0 +1,43 @@
+Point scatter example
+=====================
+
+Library source: github.com/kelindar/noise at 57f5af2ebf9e794cd6239e6ef8e07a6bb7f73240
+Fixture: seed=42, width=192, height=128, gap=8.
+Sparse points: iterating Sparse2 until exhaustion.
+Random points: noise.IntN(seed, width, 2*i) and noise.IntN(seed, height, 2*i+1)
+for i=0 through the number of sparse points minus one.
+We compare every distinct pair, count squared distances strictly below gap^2
+and report the square root of the smallest squared distance.
+
+The independent JavaScript reference reproduces the current source's 64-bit
+hash, float32 rounding, occupancy grid, candidate traversal and clipping.
+It ran in a V8 isolate and produced the points.json file used in the plot.
+No timing is inferred from the reference.
+
+Sparse: 117 points, smallest squared distance 81 (9 pixels),
+        0 pairs below 8 pixels.
+Random: 117 points, smallest squared distance 2 (about 1.4 pixels), 49 pairs below 8 pixels.
+
+Run the reference:
+  node reference.js > reference-output.json
+
+Go verification: example.go calls the actual library and asserts the same
+figures, then emits the same JSON schema. Execute it in a temporary module:
+  go mod init sparse-example
+  go get github.com/kelindar/noise@57f5af2ebf9e794cd6239e6ef8e07a6bb7f73240
+  go run example.go > go-output.json
+
+Compare JSON data:
+  python3 -c 'import json; assert json.load(open("reference-output.json")) == json.load(open("go-output.json"))'
+
+The minimum Go version in noise is 1.27.0. The Go example was executed with
+Go 1.27.5 on Linux amd64. The parsed JSON output matched points.json exactly,
+including all 117 coordinates in each set and all distance statistics.
+No fresh timing measurement was made.
+
+Existing benchmark (not a new measurement):
+The source README reports 25.9 microseconds per operation and 1 allocation
+for "sparse 2D" on Intel Core i7-13700K. bench/main.go loops over all output
+from noise.Sparse2(seed+uint32(i), 100, 100, 5). The bench runner uses duration
+10ms and 100 samples. The README doesn't state Go toolchain or run date.
+The timing is for the whole iterator, not rendering and not an individual point.
