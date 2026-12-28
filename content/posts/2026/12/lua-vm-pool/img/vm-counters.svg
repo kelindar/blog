@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="338" viewBox="0 0 780 338">
+  <rect x="0" y="0" width="780" height="338" rx="12" fill="#f2f6f8"/>
+  <g font-family="Arial, sans-serif" fill="#263746">
+    <text x="390" y="37" font-size="23" font-weight="bold" text-anchor="middle">One script, two independent counters</text>
+    <text x="390" y="65" font-size="16" text-anchor="middle" fill="#556675">Four sequential calls, two reusable VMs</text>
+    <g fill="#ffffff" stroke="#a7c0cb" stroke-width="1.5">
+      <rect x="28" y="100" width="724" height="86" rx="10"/>
+      <rect x="28" y="202" width="724" height="86" rx="10"/>
+    </g>
+    <g font-size="18" font-weight="bold">
+      <text x="46" y="124">VM A</text><text x="46" y="226">VM B</text>
+    </g>
+    <g font-size="14" fill="#546b78">
+      <text x="46" y="148">local counter</text><text x="46" y="250">local counter</text>
+      <text x="46" y="170">starts at 0</text><text x="46" y="272">starts at 0</text>
+    </g>
+    <g fill="#d6eae6" stroke="#81b6aa">
+      <rect x="194" y="118" width="116" height="50" rx="6"/>
+      <rect x="452" y="118" width="116" height="50" rx="6"/>
+      <rect x="324" y="220" width="116" height="50" rx="6"/>
+      <rect x="582" y="220" width="116" height="50" rx="6"/>
+    </g>
+    <g text-anchor="middle" font-size="15">
+      <text x="252" y="137">Call 1</text><text x="252" y="157" font-weight="bold">0 → 1</text>
+      <text x="382" y="239">Call 2</text><text x="382" y="259" font-weight="bold">0 → 1</text>
+      <text x="510" y="137">Call 3</text><text x="510" y="157" font-weight="bold">1 → 2</text>
+      <text x="640" y="239">Call 4</text><text x="640" y="259" font-weight="bold">1 → 2</text>
+    </g>
+    <g stroke="#647d8a" stroke-width="2" fill="none">
+      <path d="M311 143 H450"/><path d="M449 143 l-9 -5 m9 5 l-9 5"/>
+      <path d="M441 245 H580"/><path d="M579 245 l-9 -5 m9 5 l-9 5"/>
+    </g>
+    <text x="390" y="322" font-size="17" text-anchor="middle" font-weight="bold">Results in call order: 1, 1, 2, 2</text>
+  </g>
+</svg>

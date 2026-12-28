@@ -1,0 +1,21 @@
+Lua VM pool example
+-------------------
+Library: github.com/kelindar/lua v1.6.0
+Release source: 77ef202ca31df8682fbeb172cfb6fe46a343c018
+Compiler used: Go 1.27.5 linux/amd64
+Fixture: a Lua function closes over a state-local counter.
+The runs are serial; this checks state isolation and update behavior, not speed.
+No external services are used.
+
+To reproduce, download example.go into an empty directory:
+  go mod init example.com/lua-pool
+  go get github.com/kelindar/lua@v1.6.0
+  go run example.go
+
+Alternatively, use this article bundle's go.mod and go.sum and run go run .
+The program exits with a failure if any expected sequence differs.
+Actual output:
+1 VM(s), 4 runs: [1 2 3 4]
+2 VM(s), 4 runs: [1 1 2 2]
+invalid update, 2 runs: [3 3]
+valid update, 2 runs: [1 1]
