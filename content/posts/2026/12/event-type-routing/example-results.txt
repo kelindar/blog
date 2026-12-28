@@ -1,0 +1,31 @@
+Go 1.27.5, Linux/amd64
+github.com/kelindar/event v1.5.2 (a21322c4ad486f377823561cc6d85574c5ca7d57).
+Verified against the exact public tagged source with a local module replacement.
+
+Reproduce in a clean directory by copying example.go and running:
+
+  go mod init example
+  go get github.com/kelindar/event@v1.5.2
+  go run .
+
+Five consecutive successful runs (counts, not throughput or latency):
+topic 10: 11 12
+topic 20: 21 22
+different Go type, same topic 10: panic
+new topic 10 subscriber: 13
+topic 10: 11 12
+topic 20: 21 22
+different Go type, same topic 10: panic
+new topic 10 subscriber: 13
+topic 10: 11 12
+topic 20: 21 22
+different Go type, same topic 10: panic
+new topic 10 subscriber: 13
+topic 10: 11 12
+topic 20: 21 22
+different Go type, same topic 10: panic
+new topic 10 subscriber: 13
+topic 10: 11 12
+topic 20: 21 22
+different Go type, same topic 10: panic
+new topic 10 subscriber: 13
