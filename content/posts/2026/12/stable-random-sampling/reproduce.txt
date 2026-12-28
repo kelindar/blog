@@ -1,0 +1,40 @@
+Reproduce the synthetic rollout example
+=======================================
+Source: github.com/kelindar/noise, revision 57f5af2ebf9e794cd6239e6ef8e07a6bb7f73240
+API: noise.IntN(seed, 100, userID)
+Fixture: integer user IDs 0 through 9,999, thresholds 10 and 20, seeds 42 and 43.
+
+The independent integer reference in bucket-check.js was executed with
+Node v24.24.0. It reproduces the unsigned 64-bit arithmetic
+of xxhash64 and the remainder operation in noise.IntN. No timing is inferred
+from this run.
+
+Command: node bucket-check.js
+Output:
+10%, seed 42: 1022
+20%, seed 42: 2002 total, 1022 kept
+20%, seed 43: 2002 total, 214 kept
+0 28 41
+1 41 72
+2 75 89
+3 89 28
+
+The Go program example.go calls the actual library and asserts the same
+counts. Verified with Go 1.27.5 on Linux amd64 against noise v0.1.2.
+The reference calculation explicitly follows Go's left-associative + and ^
+operators: the hash starts with (id ^ constant) + seed.
+
+In a temporary Go module, copy example.go and run:
+  go mod init rollout-example
+  go get github.com/kelindar/noise@57f5af2ebf9e794cd6239e6ef8e07a6bb7f73240
+  go run example.go
+
+The library declares Go 1.27.0 as its minimum.
+
+Existing performance measurement (not a new benchmark):
+The source README reports 3.8 ns/call, zero allocations/call, for "int n"
+on an Intel Core i7-13700K. The corresponding workload in bench/main.go invokes
+noise.IntN(42, 100, uint64(i)) over sequential operation indexes. The bench
+runner is configured with 10 ms duration and 100 samples. The README does not
+give the Go toolchain version or benchmark run date. This is only the cost of
+the local bucket computation, not the application, user lookup, or network I/O.

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="322" viewBox="0 0 820 322" role="img" aria-labelledby="title desc">
+<title id="title">Widen the same set of buckets</title>
+<desc id="desc">Keep buckets zero through nine when increasing the threshold from 10 to 20. Add buckets ten through nineteen.</desc>
+<defs><pattern id="p" x="48" width="7.2" height="35" patternUnits="userSpaceOnUse"><path d="M 0 0 V35" stroke="#f6f7f9" stroke-width="1.3"/></pattern></defs>
+<rect width="820" height="322" rx="12" fill="#f6f7f9"/>
+<g font-family="system-ui, sans-serif" fill="#243447">
+<text x="48" y="45" font-size="26" font-weight="700">Keep the seed, move the threshold</text>
+<text x="48" y="88" font-size="21" font-weight="600">10% rollout</text>
+<rect x="48" y="102" width="720" height="35" fill="#d6dce4"/>
+<rect x="48" y="102" width="72" height="35" fill="#2563a6"/>
+<rect x="48" y="102" width="720" height="35" fill="url(#p)"/>
+<g font-size="17" text-anchor="middle"><text x="48" y="158">0</text><text x="120" y="158">10</text><text x="192" y="158">20</text><text x="768" y="158">100</text></g>
+<text x="48" y="200" font-size="21" font-weight="600">20% rollout</text>
+<rect x="48" y="212" width="720" height="35" fill="#d6dce4"/>
+<rect x="48" y="212" width="72" height="35" fill="#2563a6"/>
+<rect x="120" y="212" width="72" height="35" fill="#3b9c71"/>
+<rect x="48" y="212" width="720" height="35" fill="url(#p)"/>
+<g font-size="17" text-anchor="middle"><text x="48" y="269">0</text><text x="120" y="269">10</text><text x="192" y="269">20</text><text x="768" y="269">100</text></g>
+<rect x="48" y="287" width="18" height="18" rx="2" fill="#2563a6"/><text x="76" y="302" font-size="17">Already included</text>
+<rect x="292" y="287" width="18" height="18" rx="2" fill="#3b9c71"/><text x="320" y="302" font-size="17">Newly included</text>
+<rect x="538" y="287" width="18" height="18" rx="2" fill="#d6dce4"/><text x="566" y="302" font-size="17">Not included</text>
+</g>
+</svg>
