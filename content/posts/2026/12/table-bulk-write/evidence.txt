@@ -1,0 +1,41 @@
+Table SQL bulk-write example
+Source: https://github.com/kelindar/table/tree/0511dc57684efd13a4657d2320d531d9568fdea2
+Go 1.27.5, Linux amd64. Mock S3, no AWS account or credentials required.
+This is a deterministic semantics test, not a latency benchmark.
+One invalid column statement is rejected with zero visible rows. The next
+statement has three tuples; the second has a negative price, so its row
+check fails. The first receipt is confirmed; C is not admitted. A full
+retry with B's price corrected leaves four rows. Close and reopen from
+the original mock S3 prefix, then query the counts by title.
+
+Reproduce:
+1. Clone https://github.com/kelindar/table.git and checkout
+   0511dc57684efd13a4657d2320d531d9568fdea2 in the clone.
+2. Copy this bundle's example/blog_bulk_test.go into the sql/ directory.
+3. From the root run with Go 1.27 or later:
+   go test -count=3 -v -run '^TestBlogBulkWrite$' ./sql
+   go test -run '^TestBulkWrites$' ./sql
+The test also verifies that BeginTx is unsupported and errors.Is
+preserve the underlying row constraint error (via require.ErrorIs).
+
+Raw output (all three repetitions):
+=== RUN   TestBlogBulkWrite
+    blog_bulk_test.go:39: failed insert: bulk write failed (confirmed rows: 1): table: invalid value: field "price"
+    blog_bulk_test.go:62: after blind retry with fixed B: 4 rows (A duplicated)
+    blog_bulk_test.go:77: reopened: A=2 B=1 C=1
+--- PASS: TestBlogBulkWrite (0.04s)
+=== RUN   TestBlogBulkWrite
+    blog_bulk_test.go:39: failed insert: bulk write failed (confirmed rows: 1): table: invalid value: field "price"
+    blog_bulk_test.go:62: after blind retry with fixed B: 4 rows (A duplicated)
+    blog_bulk_test.go:77: reopened: A=2 B=1 C=1
+--- PASS: TestBlogBulkWrite (0.03s)
+=== RUN   TestBlogBulkWrite
+    blog_bulk_test.go:39: failed insert: bulk write failed (confirmed rows: 1): table: invalid value: field "price"
+    blog_bulk_test.go:62: after blind retry with fixed B: 4 rows (A duplicated)
+    blog_bulk_test.go:77: reopened: A=2 B=1 C=1
+--- PASS: TestBlogBulkWrite (0.03s)
+PASS
+ok  	github.com/kelindar/table/sql	0.113s
+
+Existing bulk write regression:
+ok  	github.com/kelindar/table/sql	0.769s
