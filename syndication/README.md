@@ -20,8 +20,8 @@ It never scans the archive or automatically publishes a new blog post.
 ```
 
 For a draft, the workflow checks that the selected article is live, renders its
-linked local SVG images to sibling PNGs at 2x resolution using Inkscape, and commits
-only changed PNGs. It leaves the original Markdown and SVGs untouched. The
+linked local SVG images to sibling `*.dev.png` files at 2x resolution using Inkscape, and commits
+only changed DEV PNGs. Ordinary PNG files are never overwritten. It leaves the original Markdown and SVGs untouched. The
 rendering job has no DEV key. The syndication job waits until the deployed PNGs
 match those exact bytes, then substitutes PNG URLs only in DEV image Markdown.
 It checks the authenticated account and existing articles before saving a draft.
