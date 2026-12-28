@@ -197,10 +197,16 @@ def reconcile(call, username, article, action, preview_id=None, preview_sha=None
         return matches[0] if matches else None
 
     def same(row):
-        return (row.get("canonical_url", "").rstrip("/") == article["canonical_url"].rstrip("/")
+        # /articles/me/all emits the Markdown body and tag_list as an array.
+        # The create/update detail's string tag_list is not used here.
+        canonical = row.get("canonical_url")
+        body = row.get("body_markdown")
+        tags = row.get("tag_list")
+        return (isinstance(canonical, str) and canonical.rstrip("/") == article["canonical_url"].rstrip("/")
                 and row.get("title") == article["title"]
-                and row.get("body_markdown", "").rstrip("\n") == article["body_markdown"].rstrip("\n")
-                and set(row.get("tag_list", [])) == set(article["tags"]))
+                and isinstance(body, str) and body.rstrip("\n") == article["body_markdown"].rstrip("\n")
+                and isinstance(tags, list) and all(isinstance(tag, str) for tag in tags)
+                and set(tags) == set(article["tags"]))
 
     existing = current()
     if action == "publish":
