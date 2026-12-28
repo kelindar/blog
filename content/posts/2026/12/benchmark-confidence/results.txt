@@ -1,0 +1,20 @@
+Synthetic timing comparison using the actual Bench implementation (no wall-clock performance claim).
+Source revision: be9765ba1dcb835cc6b4d2cb30accf94ae143985
+Reproduce:
+  git clone https://github.com/kelindar/bench.git
+  cd bench
+  git checkout be9765ba1dcb835cc6b4d2cb30accf94ae143985
+  cp /path/to/article_confidence_test.go .
+  go test -run "^TestArticleConfidence$" -v -count=1 .
+
+Go toolchain and raw test output:
+go version go1.27.5 linux/amd64
+=== RUN   TestArticleConfidence
+    article_confidence_test.go:36: stable 94    n=8+8 medians=100.0/94.0 ratio=0.9400 CI=[0.9361, 0.9439] blocks=1/1 verdict=faster
+    article_confidence_test.go:36: noisy 94     n=8+8 medians=100.0/94.0 ratio=0.9400 CI=[0.7455, 1.2444] blocks=1/1 verdict=uncertain
+    article_confidence_test.go:36: stable 98    n=8+8 medians=100.0/98.0 ratio=0.9800 CI=[0.9760, 0.9840] blocks=1/1 verdict=similar
+    article_confidence_test.go:36: stable 108   n=8+8 medians=100.0/108.0 ratio=1.0800 CI=[1.0758, 1.0842] blocks=1/1 verdict=slower
+    article_confidence_test.go:36: two samples  n=2+2 medians=100.0/81.0 ratio=0.8100 CI=[0.0000, +Inf] blocks=1/1 verdict=uncertain
+--- PASS: TestArticleConfidence (0.33s)
+PASS
+ok  	github.com/kelindar/bench	0.344s
