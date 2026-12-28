@@ -1,0 +1,36 @@
+Reproduction details
+
+Go 1.27.5 (Linux amd64), github.com/kelindar/iostream v1.4.0.
+Test source revision: 67719eb0e4e9d776391a09e05dd0deaa698b5eb5 (main).
+Release tag v1.4.0: 355b0f84cc7ac871dfbda5e2f599c1c0a2f3b9ca.
+The only changes between the release and test revisions are README/logo assets;
+the Go source is identical.
+https://github.com/kelindar/iostream/tree/67719eb0e4e9d776391a09e05dd0deaa698b5eb5
+
+Relevant source: writer.go (WriteUint16, WriteUint32), reader.go
+(ReadUint16, ReadUint32, Read), source.go (newSource, sliceSource.Slice,
+streamSource.Slice, streamSource.Read).
+
+Copy example.go to an empty directory; use Go 1.27.5:
+
+    go mod init example.com/iostream-fields
+    go get github.com/kelindar/iostream@v1.4.0
+    go mod tidy
+    go run .
+
+The tested checkout uses a local module replacement to the exact main
+revision above. The fixture wraps a bytes.Reader with an io.Reader that
+returns at most one byte per read. It deliberately does not implement
+io.ByteReader, so the library's generic buffered stream path is exercised.
+The bytes.Buffer control exercises the optimized in-memory slice path.
+The truncated test drops just the final byte of the six-byte record.
+No real socket, timing, network throughput or hardware performance claim.
+The example checks byte order, exact decoded values, expected errors and
+offsets, successful read count and raw read size before printing.
+
+Observed output:
+wire: 34 12 d4 c3 b2 a1 (6 bytes)
+complete stream: kind=0x1234 id=0xa1b2c3d4 offset=6 source_reads=6
+short stream: kind=0x1234 error=unexpected EOF offset=5
+short bytes.Buffer: kind=0x1234 error=EOF offset=2
+raw Read into four bytes: n=1 error=<nil> offset=1

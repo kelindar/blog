@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="335" viewBox="0 0 780 335" role="img" aria-labelledby="title desc">
+<title id="title">A six-byte binary record read in single-byte chunks</title>
+<desc id="desc">The wire has two bytes 34 12 for uint16 1234, then four bytes d4 c3 b2 a1 for uint32 a1b2c3d4. With a missing final byte the typed read fails after consuming only five bytes from the fragmented stream.</desc>
+<rect width="780" height="335" rx="12" fill="#f3f6f8"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#20354a" text-anchor="middle">
+<text x="390" y="33" font-size="20" font-weight="700">Record on the wire: 6 bytes</text>
+<text x="205" y="67" font-size="15" font-weight="600">uint16: 0x1234</text>
+<text x="506" y="67" font-size="15" font-weight="600">uint32: 0xa1b2c3d4</text>
+<path d="M105 77 V83 H306 V77 M306 77 V83 H708 V77" stroke="#567085" stroke-width="1.5" fill="none"/>
+<g stroke-width="1.4">
+<rect x="105" y="100" width="92" height="58" rx="6" fill="#d4edeb" stroke="#97c2be"/>
+<rect x="205" y="100" width="92" height="58" rx="6" fill="#d4edeb" stroke="#97c2be"/>
+<rect x="315" y="100" width="92" height="58" rx="6" fill="#dce7f2" stroke="#acbfce"/>
+<rect x="415" y="100" width="92" height="58" rx="6" fill="#dce7f2" stroke="#acbfce"/>
+<rect x="515" y="100" width="92" height="58" rx="6" fill="#dce7f2" stroke="#acbfce"/>
+<rect x="615" y="100" width="92" height="58" rx="6" fill="#dce7f2" stroke="#acbfce"/>
+</g>
+<g font-family="DejaVu Sans Mono, monospace" font-size="21" font-weight="700">
+<text x="151" y="137">34</text><text x="251" y="137">12</text><text x="361" y="137">d4</text><text x="461" y="137">c3</text><text x="561" y="137">b2</text><text x="661" y="137">a1</text>
+</g>
+<g font-size="13" fill="#475c70"><text x="151" y="181">Read 1</text><text x="251" y="181">Read 2</text><text x="361" y="181">Read 3</text><text x="461" y="181">Read 4</text><text x="561" y="181">Read 5</text><text x="661" y="181">Read 6</text></g>
+<path d="M105 197 V207 H297 V197 M315 197 V207 H707 V197" fill="none" stroke="#567085" stroke-width="1.5"/>
+<text x="201" y="231" font-size="14" font-weight="600" fill="#187971">ReadUint16 returns</text>
+<text x="511" y="231" font-size="14" font-weight="600" fill="#187971">ReadUint32 returns</text>
+<rect x="35" y="257" width="710" height="51" rx="7" fill="#f6e4e5" stroke="#c59098"/>
+<text x="390" y="279" font-size="15" font-weight="600" fill="#783d48">If a1 never arrives, the last field is incomplete.</text>
+<text x="390" y="298" font-size="13" fill="#783d48">After five bytes, the typed stream reader returns unexpected EOF.</text>
+</g>
+</svg>
