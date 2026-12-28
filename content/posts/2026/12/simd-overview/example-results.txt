@@ -1,0 +1,31 @@
+Verified with Go 1.27.5 on Linux/amd64, AMD EPYC 7763. Exact public
+github.com/kelindar/simd v1.2.0 source (15bded05f2450aa595f2d3d8bb30424b6da3d7ad,
+also current main). The initial Go module proxy download timed out, so
+the tests used a local module replacement pointing at that exact checkout.
+
+Reproduce in an empty directory with example.go:
+
+    go mod init example
+    go get github.com/kelindar/simd@v1.2.0
+    go run .
+    go run -tags noasm .
+
+Native output:
+int32 add: 257/257 equal, first=-100 last=668
+float32 multiply: 257/257 equal, first=0 last=128
+
+Forced scalar output:
+int32 add: 257/257 equal, first=-100 last=668
+float32 multiply: 257/257 equal, first=0 last=128
+
+Both examples compare every result against a Go scalar loop; all 514 comparisons
+in each build passed. The integer inputs are small enough to avoid overflow;
+the floating-point inputs are binary-representable finite values. This does
+not test special NaNs, infinities, arbitrary rounding or reduction ordering.
+The host exposes AVX2 and FMA; both build commands ran on Linux/amd64 only,
+so no runtime measurements on arm64 were performed.
+
+I also tried a separate timing of addition over 4096 int32 values. The
+results changed substantially between runs while other work was active
+on this shared machine, so I did not include a speedup or timing claim in
+the article.
