@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="352" viewBox="0 0 780 352">
+  <rect width="780" height="352" rx="12" fill="#f2f6f8"/>
+  <g font-family="Arial,sans-serif" fill="#263746">
+    <text x="390" y="31" font-size="23" font-weight="bold" text-anchor="middle">The agent emits the same four events</text>
+    <g fill="#fff" stroke="#9db4c1" stroke-width="1.4">
+      <rect x="24" y="67" width="170" height="71" rx="8"/>
+      <rect x="211" y="67" width="170" height="71" rx="8"/>
+      <rect x="398" y="67" width="170" height="71" rx="8"/>
+      <rect x="585" y="67" width="170" height="71" rx="8"/>
+    </g>
+    <g font-size="16" text-anchor="middle" font-weight="bold">
+      <text x="109" y="94">Start</text>
+      <text x="296" y="94">Argument delta</text>
+      <text x="483" y="94">Argument delta</text>
+      <text x="670" y="94">Done</text>
+    </g>
+    <g font-size="14" text-anchor="middle" font-family="monospace" fill="#456071">
+      <text x="109" y="118">call_1: lookup</text>
+      <text x="296" y="118">{&quot;title&quot;:</text>
+      <text x="483" y="118">&quot;Dune&quot;}</text>
+      <text x="670" y="118">call_1</text>
+    </g>
+    <g fill="none" stroke="#7592a0" stroke-width="2">
+      <path d="M109 138 V154 H670 V138"/>
+      <path d="M296 138 V154 M483 138 V154 M390 154 V179"/>
+    </g>
+    <rect x="169" y="179" width="442" height="55" rx="7" fill="#d4e9e5" stroke="#81b6aa"/>
+    <text x="390" y="201" font-size="17" font-weight="bold" text-anchor="middle">llmux encoders</text>
+    <text x="390" y="221" font-size="14" text-anchor="middle">Each keeps the identity and argument fragments</text>
+    <g stroke="#648391" stroke-width="2" fill="none">
+      <path d="M390 234 V249 M140 269 V249 H640 V269"/>
+      <path d="M390 249 V269"/>
+      <path d="M135 263 l5 6 5 -6 M385 263 l5 6 5 -6 M635 263 l5 6 5 -6"/>
+    </g>
+    <g fill="#fff" stroke="#a3bbc6">
+      <rect x="24" y="269" width="232" height="62" rx="8"/>
+      <rect x="274" y="269" width="232" height="62" rx="8"/>
+      <rect x="524" y="269" width="232" height="62" rx="8"/>
+    </g>
+    <g text-anchor="middle">
+      <g font-size="16" font-weight="bold">
+        <text x="140" y="294">Chat Completions</text>
+        <text x="390" y="294">Responses</text>
+        <text x="640" y="294">Anthropic Messages</text>
+      </g>
+      <g font-family="monospace" font-size="14" fill="#456071">
+        <text x="140" y="315">tool_calls</text>
+        <text x="390" y="315">function_call</text>
+        <text x="640" y="315">tool_use</text>
+      </g>
+    </g>
+  </g>
+</svg>

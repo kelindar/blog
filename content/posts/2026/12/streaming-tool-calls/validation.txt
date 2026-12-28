@@ -1,0 +1,84 @@
+Streaming a tool call through three different APIs
+------------------------------------------------
+Library: github.com/kelindar/llmux v0.5.0
+Release source: 3614a77ca9b3b90642d44aa3751c2972a6f6bc06
+Go 1.27.5 linux/amd64
+Fixture: one local AgentFunc emits ToolStart, two ToolDelta fragments and ToolDone.
+An httptest.ResponseRecorder receives three HTTP handler responses.
+No TCP transport, model inference, tool execution, credentials, or paid APIs.
+Number of SSE records includes one terminal [DONE] record where emitted, not
+HTTP/TCP packets. The two non-empty argument fragments are counted separately.
+This verifies protocol encoding, not timing or general SDK compatibility.
+The program exits with failure unless each reconstructed id, tool, fragment count,
+arguments and terminal marker match the fixture. It also decodes the JSON object.
+
+To reproduce, download example.go into an empty directory with Go 1.27 or later:
+  go mod init example.com/stream-tools
+  go get github.com/kelindar/llmux@v0.5.0
+  go run example.go
+
+Alternatively copy the article bundle's go.mod and go.sum and run go run .
+Below is the actual output; generated response IDs and timestamps differ across runs.
+/chat/completions: 5 SSE data records; 2 argument fragments; call_1 lookup; finish=tool_calls; arguments={"title":"Dune"}
+data: {"id":"dcp357eg37dggvm62su0","object":"chat.completion.chunk","created":1798451869,"model":"catalog","choices":[{"index":0,"delta":{"role":"assistant","tool_calls":[{"index":0,"id":"call_1","type":"function","function":{"name":"lookup","arguments":""}}]},"finish_reason":null}]}
+
+data: {"id":"dcp357eg37dggvm62su0","object":"chat.completion.chunk","created":1798451869,"model":"catalog","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"{\"title\":"}}]},"finish_reason":null}]}
+
+data: {"id":"dcp357eg37dggvm62su0","object":"chat.completion.chunk","created":1798451869,"model":"catalog","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"\"Dune\"}"}}]},"finish_reason":null}]}
+
+data: {"id":"dcp357eg37dggvm62su0","object":"chat.completion.chunk","created":1798451869,"model":"catalog","choices":[{"index":0,"delta":{},"finish_reason":"tool_calls"}]}
+
+data: [DONE]
+
+
+/responses: 9 SSE data records; 2 argument fragments; call_1 lookup; finish=[DONE]; arguments={"title":"Dune"}
+event: response.created
+data: {"type":"response.created","sequence_number":0,"response":{"id":"dcp357eg37dggvm62sv0","object":"response","created_at":1798451869,"status":"in_progress","error":null,"incomplete_details":null,"instructions":null,"model":"catalog","output":[],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":null,"summary":null},"store":false,"temperature":null,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","name":"lookup","description":"","parameters":{"type":"object"},"strict":false}],"top_p":null,"metadata":{},"max_output_tokens":null}}
+
+event: response.in_progress
+data: {"type":"response.in_progress","sequence_number":1,"response":{"id":"dcp357eg37dggvm62sv0","object":"response","created_at":1798451869,"status":"in_progress","error":null,"incomplete_details":null,"instructions":null,"model":"catalog","output":[],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":null,"summary":null},"store":false,"temperature":null,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","name":"lookup","description":"","parameters":{"type":"object"},"strict":false}],"top_p":null,"metadata":{},"max_output_tokens":null}}
+
+event: response.output_item.added
+data: {"type":"response.output_item.added","sequence_number":2,"output_index":0,"item":{"id":"dcp357eg37dggvm62svg","type":"function_call","status":"in_progress","call_id":"call_1","name":"lookup","arguments":""}}
+
+event: response.function_call_arguments.delta
+data: {"type":"response.function_call_arguments.delta","sequence_number":3,"item_id":"dcp357eg37dggvm62svg","output_index":0,"delta":"{\"title\":"}
+
+event: response.function_call_arguments.delta
+data: {"type":"response.function_call_arguments.delta","sequence_number":4,"item_id":"dcp357eg37dggvm62svg","output_index":0,"delta":"\"Dune\"}"}
+
+event: response.function_call_arguments.done
+data: {"type":"response.function_call_arguments.done","sequence_number":5,"item_id":"dcp357eg37dggvm62svg","output_index":0,"arguments":"{\"title\":\"Dune\"}"}
+
+event: response.output_item.done
+data: {"type":"response.output_item.done","sequence_number":6,"output_index":0,"item":{"id":"dcp357eg37dggvm62svg","type":"function_call","status":"completed","call_id":"call_1","name":"lookup","arguments":"{\"title\":\"Dune\"}"}}
+
+event: response.completed
+data: {"type":"response.completed","sequence_number":7,"response":{"id":"dcp357eg37dggvm62sv0","object":"response","created_at":1798451869,"status":"completed","error":null,"incomplete_details":null,"instructions":null,"model":"catalog","output":[{"id":"dcp357eg37dggvm62svg","type":"function_call","status":"completed","call_id":"call_1","name":"lookup","arguments":"{\"title\":\"Dune\"}"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":null,"summary":null},"store":false,"temperature":null,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","name":"lookup","description":"","parameters":{"type":"object"},"strict":false}],"top_p":null,"metadata":{},"max_output_tokens":null,"completed_at":1798451869}}
+
+data: [DONE]
+
+
+/messages: 7 SSE data records; 2 argument fragments; call_1 lookup; finish=tool_use; arguments={"title":"Dune"}
+event: message_start
+data: {"type":"message_start","message":{"id":"dcp357eg37dggvm62t00","type":"message","role":"assistant","model":"catalog","content":[],"stop_reason":null,"stop_sequence":null,"usage":{}}}
+
+event: content_block_start
+data: {"type":"content_block_start","index":0,"content_block":{"type":"tool_use","id":"call_1","name":"lookup","input":{}}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"{\"title\":"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"\"Dune\"}"}}
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":0}
+
+event: message_delta
+data: {"type":"message_delta","delta":{"stop_reason":"tool_use","stop_sequence":null},"usage":{}}
+
+event: message_stop
+data: {"type":"message_stop"}
+
+
