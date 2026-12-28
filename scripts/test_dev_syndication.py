@@ -48,12 +48,12 @@ class PrepareTest(unittest.TestCase):
         article, urls = dev.prepare(SOURCE, PATH, ["go"], NOW, sources)
         base = "https://kelindar.dev/posts/2026/12/example/"
         self.assertEqual(article["canonical_url"], base)
-        for path in ("example.go", "img/local.svg", "img/local.png", "evidence.txt"):
+        for path in ("example.go", "img/local.svg", "img/local.dev.png", "evidence.txt"):
             self.assertIn(base + path, article["body_markdown"])
             self.assertIn(base + path, urls)
-        self.assertIn(f"![diagram]({base}img/local.png)", article["body_markdown"])
+        self.assertIn(f"![diagram]({base}img/local.dev.png)", article["body_markdown"])
         self.assertIn(f"[SVG source]({base}img/local.svg)", article["body_markdown"])
-        self.assertEqual(sources, {base + "img/local.png": base + "img/local.svg"})
+        self.assertEqual(sources, {base + "img/local.dev.png": base + "img/local.svg"})
         self.assertIn("https://kelindar.dev/posts/2021/06/column/", urls)
         self.assertIn("https://github.com/kelindar/table", article["body_markdown"])
         self.assertIn('literal := "[x](not-a-link)"', article["body_markdown"])
@@ -92,7 +92,7 @@ class PrepareTest(unittest.TestCase):
                 return png()
             return f'<link rel="canonical" href="{article["canonical_url"]}"><meta property="og:title" content="{article["title"]}">'.encode()
 
-        png_url = article["canonical_url"] + "img/local.png"
+        png_url = article["canonical_url"] + "img/local.dev.png"
         dev.verify_live(article, urls, fetch, {png_url: (SVG, png())})
         for invalid in (b"<html>404</html>", png(255), png()[:-4]):
             with self.assertRaises(ValueError):
@@ -110,8 +110,9 @@ class DiagramTest(unittest.TestCase):
         article, _ = dev.prepare(SOURCE, PATH, ["go"], NOW, sources)
         bundle = Path(PATH).parent
         svg_path = bundle / "img/local.svg"
-        png_path = bundle / "img/local.png"
-        files = {svg_path: SVG}
+        png_path = bundle / "img/local.dev.png"
+        ordinary = bundle / "img/local.png"
+        files = {svg_path: SVG, ordinary: b"existing blog image"}
         out = io.StringIO()
         with patch.object(dev.Path, "read_bytes", lambda path: files[path]), \
              patch.object(dev.Path, "exists", lambda path: path in files), \
@@ -120,8 +121,9 @@ class DiagramTest(unittest.TestCase):
             assets = dev.diagram_assets(bundle, article["canonical_url"], sources, render=True)
             self.assertEqual(out.getvalue(), str(png_path) + "\n")
             self.assertEqual(files[svg_path], SVG)
+            self.assertEqual(files[ordinary], b"existing blog image")
             self.assertEqual(files[png_path], png())
-            self.assertEqual(assets[article["canonical_url"] + "img/local.png"], (SVG, png()))
+            self.assertEqual(assets[article["canonical_url"] + "img/local.dev.png"], (SVG, png()))
             out.truncate(0)
             out.seek(0)
             dev.diagram_assets(bundle, article["canonical_url"], sources, render=True)
@@ -134,7 +136,7 @@ class DiagramTest(unittest.TestCase):
         self.assertEqual(dev.svg_dimensions(SVG), (2, 2))
         self.assertEqual(dev.png_dimensions(png()), (2, 2))
         article, _ = dev.prepare(SOURCE, PATH, ["go"], NOW)
-        url = article["canonical_url"] + "img/local.png"
+        url = article["canonical_url"] + "img/local.dev.png"
         sha = dev.payload_sha(article, {url: (SVG, png())})
         self.assertNotEqual(sha, dev.payload_sha(article, {url: (SVG + b" ", png())}))
         self.assertNotEqual(sha, dev.payload_sha(article, {url: (SVG, png(255))}))
@@ -244,7 +246,7 @@ class ReconcileTest(unittest.TestCase):
     def test_changed_diagram_cannot_publish_old_preview(self):
         fake = Fake()
         row, _ = self.draft(fake)
-        url = self.article["canonical_url"] + "img/local.png"
+        url = self.article["canonical_url"] + "img/local.dev.png"
         sha = dev.payload_sha(self.article, {url: (SVG, png())})
         with self.assertRaises(ValueError):
             dev.reconcile(fake, "roman", self.article, "publish", row["id"], sha,
