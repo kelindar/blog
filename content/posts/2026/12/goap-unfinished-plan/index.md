@@ -8,6 +8,7 @@ comments: true
 draft: true
 cover:
   image: img/partial-plan.svg
+  alt: "A 120-action plan stops after 100 actions, with 20 shipping steps remaining."
 excerpt: "A plan without an error hasn't necessarily reached its goal. Here's a small example of what happens when an action planner hits its depth limit."
 ---
 
@@ -58,7 +59,7 @@ for _, action := range plan {
 ok, err := actual.Match(goal)
 ```
 
-For brevity, this example panics if an action fails validation. In an application we would return the error. After replaying the plan, `actual.Match(goal)` tells us if this plan really gets us where we want to go. The [complete example](example.go) checks every action and validates the final result, and the [output](reproduce.txt) shows the three cases above.
+For brevity, this example panics if an action fails validation. In an application we would return the error. After replaying the plan, `actual.Match(goal)` tells us if this plan really gets us where we want to go. The [complete example](example.go) checks every action and validates the final result, and the [output](reproduce.txt) shows the four cases above.
 
 This is also useful when the goal is a condition rather than an exact set of values. If our goal is `shipped>29`, for instance, we only need to satisfy that condition. We don't need the final state to equal the goal object.
 
