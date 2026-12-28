@@ -1,0 +1,11 @@
+Source: github.com/kelindar/llmux v0.5.0 commit 3614a77ca9b3b90642d44aa3751c2972a6f6bc06
+Go: 1.27.5 linux/amd64
+Download example.go, go.mod and go.sum into one directory; run go run .
+Observed output:
+turn 1: I see 1 messages; saved user=1 assistant=1
+turn 2: I see 3 messages; saved user=1 assistant=1
+turn 3: I see 5 messages; saved user=1 assistant=1
+reopened store: 3 files, 6 stored messages, 3 agent calls
+
+go test ./... compiled successfully [no test files]; go run verifies each saved turn, response and final reconstructed message count.
+Requests are in-process httptest calls, deterministic mock agent. The example reconstructs a handler/store for each request but does not launch new processes, test crashes, sync files to durable media or implement authorization, idempotency, or multi-user/concurrent storage. Snapshot comparison is arithmetic for one user and one assistant message per turn, not a benchmark.

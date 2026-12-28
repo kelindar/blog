@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="280" viewBox="0 0 660 280" role="img" aria-label="Three linked records each containing one user message and one assistant reply">
+<rect width="660" height="280" rx="12" fill="#f2f6f8"/>
+<g font-family="sans-serif" text-anchor="middle" fill="#203748">
+<text x="330" y="35" font-size="21" font-weight="bold">Three turns, six stored messages</text>
+<g stroke="#597a97" fill="white"><rect x="32" y="67" width="174" height="143" rx="8"/><rect x="243" y="67" width="174" height="143" rx="8"/><rect x="454" y="67" width="174" height="143" rx="8"/></g>
+<g font-size="17" font-weight="bold"><text x="119" y="93">Response 1</text><text x="330" y="93">Response 2</text><text x="541" y="93">Response 3</text></g>
+<g fill="#e1eaf4"><rect x="44" y="107" width="150" height="34" rx="4"/><rect x="255" y="107" width="150" height="34" rx="4"/><rect x="466" y="107" width="150" height="34" rx="4"/></g>
+<g fill="#e0f1ec"><rect x="44" y="148" width="150" height="34" rx="4"/><rect x="255" y="148" width="150" height="34" rx="4"/><rect x="466" y="148" width="150" height="34" rx="4"/></g>
+<g font-size="15"><text x="119" y="129">User message 1</text><text x="330" y="129">User message 2</text><text x="541" y="129">User message 3</text><text x="119" y="170">Assistant reply 1</text><text x="330" y="170">Assistant reply 2</text><text x="541" y="170">Assistant reply 3</text><text x="119" y="199">No parent</text><text x="330" y="199">Parent: 1</text><text x="541" y="199">Parent: 2</text></g>
+<path d="M243 190H212l9 -5m-9 5l9 5 M454 190H423l9 -5m-9 5l9 5" stroke="#386b84" stroke-width="2" fill="none"/>
+<text x="330" y="246" font-size="16">Follow parent IDs to load earlier messages.</text>
+</g></svg>
