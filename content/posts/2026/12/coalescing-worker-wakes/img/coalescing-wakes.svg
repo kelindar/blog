@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 345" role="img" aria-labelledby="title">
+<title id="title">One callback runs and one wake-up waits</title>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#64748b"/></marker></defs>
+<rect width="760" height="345" rx="14" fill="#f0f3f6"/>
+<g font-family="Arial,sans-serif" fill="#263445">
+<text x="380" y="36" font-size="22" text-anchor="middle" font-weight="bold">A burst of configuration changes</text>
+<rect x="30" y="70" width="220" height="75" rx="8" fill="#fff" stroke="#bac6d5"/>
+<text x="140" y="97" font-size="17" text-anchor="middle" font-weight="bold">100 new updates</text>
+<text x="140" y="124" font-size="16" text-anchor="middle">Versions 2 to 101</text>
+<path d="M250 108H282" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+<rect x="286" y="70" width="210" height="75" rx="8" fill="#f4e5d5" stroke="#d4b597"/>
+<text x="391" y="97" font-size="17" text-anchor="middle" font-weight="bold">Pending wake-up</text>
+<text x="391" y="124" font-size="16" text-anchor="middle">One slot, now full</text>
+<rect x="528" y="70" width="202" height="75" rx="8" fill="#e0efea" stroke="#a8cfc7"/>
+<text x="629" y="97" font-size="17" text-anchor="middle" font-weight="bold">Desired state</text>
+<text x="629" y="124" font-size="16" text-anchor="middle">Version 101</text>
+<path d="M30 174H730" stroke="#c6d0da"/>
+<text x="30" y="202" font-size="16" fill="#546577">Callback timeline</text>
+<rect x="30" y="220" width="349" height="64" rx="7" fill="#fff" stroke="#bac6d5"/>
+<text x="204.5" y="245" font-size="17" font-weight="bold" text-anchor="middle">Refresh #1</text>
+<text x="204.5" y="268" font-size="15" text-anchor="middle">Reads version 1, then finishes</text>
+<path d="M379 252H415" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+<path d="M391 145V185H570V217" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#a)"/>
+<rect x="419" y="220" width="311" height="64" rx="7" fill="#e0efea" stroke="#a8cfc7"/>
+<text x="574.5" y="245" font-size="17" font-weight="bold" text-anchor="middle">Refresh #2</text>
+<text x="574.5" y="268" font-size="15" text-anchor="middle">Reads version 101</text>
+<text x="380" y="318" font-size="16" fill="#546577" text-anchor="middle">101 wake-ups result in just two callbacks in this burst.</text>
+</g></svg>
