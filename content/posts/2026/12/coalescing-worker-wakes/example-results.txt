@@ -1,0 +1,26 @@
+Verified with Go 1.27.5 on Linux/amd64 (AMD EPYC 7763), github.com/kelindar/async v1.6.0,
+source checkout at 30daab84e442de73b3c0450f40660a10ccde6475.
+
+To reproduce in an empty directory with example.go:
+    go mod init example
+    go get github.com/kelindar/async@v1.6.0
+    go run .
+
+No timed delays are used. The first action waits on a release channel while
+the producer stores versions 2..101 and pulses after each update. The producer
+then releases the first action, waits for the second action's observation,
+cancels the worker, and waits for it to stop. Assertions verify exact run
+count and observed values. This is a controlled burst, not a speed benchmark.
+
+Output from eleven runs:
+wake requests=101 runs=2 observed versions=1,101
+wake requests=101 runs=2 observed versions=1,101
+wake requests=101 runs=2 observed versions=1,101
+wake requests=101 runs=2 observed versions=1,101
+wake requests=101 runs=2 observed versions=1,101
+wake requests=101 runs=2 observed versions=1,101
+wake requests=101 runs=2 observed versions=1,101
+wake requests=101 runs=2 observed versions=1,101
+wake requests=101 runs=2 observed versions=1,101
+wake requests=101 runs=2 observed versions=1,101
+wake requests=101 runs=2 observed versions=1,101
