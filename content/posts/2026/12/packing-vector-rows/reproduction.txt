@@ -1,0 +1,19 @@
+# Reproduction
+
+Go 1.27.5, Linux amd64. Package github.com/kelindar/floats v0.3.3, exact source commit 0960d705ca76586eb75f1f059d38f50309f34746. Public API only; no model/API calls.
+
+In an empty directory, save example.go and run:
+
+    go mod init example
+    go get github.com/kelindar/floats@v0.3.3
+    GOMAXPROCS=2 go run example.go
+
+Observed output:
+
+1024 rows, 768 dimensions, 816 bytes per row
+both layouts: 835584 encoded bytes, identical bytes and scores
+separate allocations: 1025
+packed allocations: 2
+borrowed view observed the updated bytes
+
+The example uses 1,024 rows with 768 uniformly distributed synthetic float32 components from a fixed PCG seed (17, 29), and the first original row as its float32 query. It checks byte equality of each separately allocated and packed Q8 row, and exact equality of the arrays produced by DotBatch. Both layouts have 835584 encoded payload bytes, counting Q8 values and scales only. Allocations are measured with testing.AllocsPerRun(5), after its built-in warm-up. Document input and score arrays are made before measuring. The counts include constructing row-view slices and encoded storage; they do not measure heap residency, allocator overhead, garbage collection time, or search latency. The final assertion checks that a borrowed view observes a subsequent Encode into its backing bytes.
