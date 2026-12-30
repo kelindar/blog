@@ -1,11 +1,11 @@
 ---
 title: What Happens to a Write When a Process Dies?
-date: 2026-12-28T13:46:00+04:00
+date: 2026-12-30T10:00:00+04:00
 author: "Roman Atachiants"
 categories: [Engineering]
 tags: [Go, Databases, S3, Durability]
 comments: true
-draft: true
+draft: false
 cover:
   image: img/crash-window.svg
 excerpt: "An admitted write, a locally synced log, and an S3 receipt are three different things. A small crash experiment makes the distinction quite clear."
