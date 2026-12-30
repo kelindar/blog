@@ -1,10 +1,12 @@
 {
-  "action": "draft",
+  "action": "publish",
   "article": "content/posts/2026/12/table-wal-recovery/index.md",
   "username": "kelindar",
   "tags": [
     "go",
     "database",
     "s3"
-  ]
+  ],
+  "preview_id": 5416438,
+  "preview_sha": "67ae5bfa3fc53037c6e5bdf5767ffd4e25027aa65f7e70cbe0ccf50df3ac00fa"
 }
