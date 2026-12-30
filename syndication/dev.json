@@ -1,3 +1,10 @@
 {
-  "action": "none"
+  "action": "draft",
+  "article": "content/posts/2026/12/table-wal-recovery/index.md",
+  "username": "kelindar",
+  "tags": [
+    "go",
+    "database",
+    "s3"
+  ]
 }
