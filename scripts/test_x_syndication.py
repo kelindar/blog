@@ -185,6 +185,16 @@ class ReconcileTest(unittest.TestCase):
         self.assertEqual(x.reconcile(fail, "org", CHANNEL, CANONICAL, COPY, h, save, Mock(),
                                      replace=old_url, upload=fail), "https://x.com/kel_/status/456")
 
+    def test_old_deleted_receipt_may_have_generic_url_or_invalid_metadata(self):
+        old = "https://x.com/kel_/status/123"
+        prior = x.digest(COPY)
+        self.assertTrue(x.is_replaced(dict(POST, externalLink="https://twitter.com/i/web/status/123",
+                                          schedulingType=None), old, prior))
+        self.assertTrue(x.is_replaced(dict(POST, externalLink="https://x.com/undefined", schedulingType=None),
+                                      old, prior))
+        self.assertFalse(x.is_replaced(dict(POST, externalLink="https://x.com/kel_/status/456"), old, prior))
+        self.assertFalse(x.is_replaced(dict(POST, externalLink="https://x.com/undefined", text="different"), old, prior))
+
     def test_replacement_wrong_receipt_or_lost_response_fails_closed(self):
         old_url = "https://x.com/kel_/status/123"
         h = {CANONICAL: {"channel": x.digest(CHANNEL), "copy": "old-copy", "status": "sent", "url": old_url}}
