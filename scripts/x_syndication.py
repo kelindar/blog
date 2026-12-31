@@ -1,4 +1,5 @@
 """Share one selected, live blog article through the owner's Buffer channel."""
+import base64
 import hashlib
 import json
 import os
@@ -20,7 +21,7 @@ API = "https://api.buffer.com"
 MANIFEST = Path("syndication/x.json")
 HISTORY = Path("syndication/x-history.json")
 HANDLE = "kel_"
-POST_FIELDS = "id channelId text status externalLink schedulingType"
+POST_FIELDS = "id channelId text status externalLink schedulingType assets { id mimeType }"
 
 
 def digest(value):
@@ -28,7 +29,13 @@ def digest(value):
 
 
 def prepare(config, source, now):
-    require(set(config) == {"action", "article", "source_sha256", "text"}, "Invalid X manifest")
+    fields = {"action", "article", "source_sha256", "text"}
+    if config.get("action") == "replace":
+        fields.add("replaces")
+        require(isinstance(config.get("replaces"), str)
+                and re.fullmatch(r"https://x\.com/" + HANDLE + r"/status/\d+", config["replaces"], re.I),
+                "Specify the exact deleted X permalink")
+    require(set(config) == fields, "Invalid X manifest")
     path = config["article"]
     require(ARTICLE_PATH.fullmatch(path), "Select one dated article")
     require(digest(source) == config["source_sha256"], "Selected article changed; verify the reviewed source")
@@ -158,43 +165,89 @@ def permalink(row):
     return "https://x.com" + link.path.rstrip("/")
 
 
-def create(call, channel, text):
+def create(call, channel, text, asset=None):
     result = call("mutation Create($input: CreatePostInput!) { createPost(input: $input) { "
                   "... on PostActionSuccess { post { " + POST_FIELDS + " } } ... on MutationError { message } } }",
                   {"input": {"channelId": channel, "text": text, "mode": "shareNow",
-                             "schedulingType": "automatic", "assets": [], "needsApproval": False,
+                             "schedulingType": "automatic", "assets": [{"image": {"id": asset}}] if asset else [], "needsApproval": False,
                              "saveToDraft": False, "aiAssisted": True}})["createPost"]
     require(isinstance(result.get("post"), dict) and result["post"].get("id"), "Buffer did not accept the post")
     return result["post"]
+
+
+def upload_cover(key, org, path):
+    png = path.read_bytes()
+    png_dimensions(png)
+    require(len(png) <= 5 * 1024 * 1024, "X attachment exceeds 5 MB")
+    def encode(value):
+        return base64.b64encode(value.encode()).decode()
+    metadata = "filename " + encode(path.name) + ",organizationId " + encode(org)
+    request = Request("https://uploads.buffer.com/uploads", method="POST", data=png,
+                      headers={"Authorization": f"Bearer {key}", "Tus-Resumable": "1.0.0",
+                               "Content-Type": "application/offset+octet-stream",
+                               "Upload-Length": str(len(png)), "Upload-Metadata": metadata})
+    try:
+        with build_opener(NoRedirect).open(request, timeout=60) as response:
+            require(response.status == 201, "Unexpected Buffer upload status")
+            asset = json.load(response)
+    except HTTPError as exc:
+        raise ValueError(f"Buffer image upload HTTP {exc.code}; verify assets:write scope") from None
+    require(asset.get("status") == "ready" and asset.get("type") == "image" and asset.get("id"),
+            "Buffer image asset is not ready")
+    return asset["id"]
+
+
+def is_replaced(row, previous):
+    if not previous or row.get("status") != "sent" or not row.get("externalLink"):
+        return False
+    try:
+        return permalink(row).lower() == previous.lower()
+    except ValueError:
+        return False
 
 
 def get_post(call, post_id):
     return call("query { post(input: { id: " + json.dumps(post_id) + " }) { " + POST_FIELDS + " } }")["post"]
 
 
-def reconcile(call, org, channel, canonical, text, history, save, before_send, sleep=time.sleep):
+def reconcile(call, org, channel, canonical, text, history, save, before_send, sleep=time.sleep,
+              replace=None, upload=None):
     record = history.get(canonical)
     channel_hash = digest(channel)
     if record:
         require(record["channel"] == channel_hash, "Channel changed; inspect existing X receipt")
-        if record["status"] == "sent":
-            return record["url"]
-        require(record["status"] == "pending", "Unknown X receipt status")
+    if replace:
+        require(record and upload, "Replacement requires a recorded deleted post and image")
+        if record.get("replaces") == replace:
+            if record["status"] == "sent":
+                return record["url"]
+        else:
+            require(record["status"] == "sent" and record["url"] == replace and not record.get("replaces"),
+                    "Replacement must name the exact previous sent receipt")
+            record = None
+    elif record and record["status"] == "sent":
+        return record["url"]
+    if record:
+        require(record["status"] == "pending" and record.get("replaces") == replace,
+                "Prior X attempt is unresolved; preserve its manifest")
         require(record["copy"] == digest(text), "Pending X attempt uses different copy; reconcile manually")
 
-    matches = [r for r in posts(call, org, channel)
-               if has_url(r["text"], canonical) or (record and record.get("receipt") == digest(r["id"]))]
+    matches = [r for r in posts(call, org, channel) if not is_replaced(r, replace)
+               and (has_url(r["text"], canonical) or (record and record.get("receipt") == digest(r["id"])))]
     require(len(matches) <= 1, "Multiple Buffer posts for this article; inspect manually")
     if matches:
         row = matches[0]
         require(row["status"] != "draft", "An existing Buffer draft needs manual review")
     else:
         require(not record, "Prior X attempt is unresolved. Check Buffer/X before any retry.")
+        asset = upload() if replace else None
         record = {"channel": channel_hash, "copy": digest(text), "status": "pending"}
+        if replace:
+            record["replaces"] = replace
         history[canonical] = record
         save(history)  # The receipt must be durable before the irreversible create.
         before_send()
-        row = create(call, channel, text)
+        row = create(call, channel, text, asset)
     require(row["channelId"] == channel and row.get("id"), "Unexpected Buffer receipt")
     if record and record.get("receipt") != digest(row["id"]):
         record["receipt"] = digest(row["id"])
@@ -202,7 +255,12 @@ def reconcile(call, org, channel, canonical, text, history, save, before_send, s
     for _ in range(12):
         if row["status"] == "sent" and row.get("externalLink"):
             url = permalink(row)
+            if replace:
+                require(any(a.get("mimeType", "").startswith("image/") for a in row.get("assets", [])),
+                        "The replacement is sent but its raster attachment is unverified")
             history[canonical] = {"channel": channel_hash, "copy": digest(text), "status": "sent", "url": url}
+            if replace:
+                history[canonical]["replaces"] = replace
             save(history)
             return url
         require(row["status"] in ("scheduled", "sending", "sent"), "Buffer did not publish; inspect manually")
@@ -237,7 +295,7 @@ def main():
     action = config["action"]
     if action == "none":
         return
-    require(action in ("check", "publish"), "Unknown action")
+    require(action in ("check", "publish", "replace"), "Unknown action")
     key = os.environ.get("BUFFER_API_KEY")
     require(key, "Set BUFFER_API_KEY in repository Actions secrets")
     current_main()
@@ -252,7 +310,9 @@ def main():
     article, text = prepare(config, Path(path).read_bytes().decode("utf-8"), datetime.now(timezone.utc))
     verify_card(article, Path(path))
     history = json.loads(HISTORY.read_text())
-    url = reconcile(call, org, channel, article["canonical_url"], text, history, persist, current_main)
+    url = reconcile(call, org, channel, article["canonical_url"], text, history, persist, current_main,
+                    replace=config.get("replaces"),
+                    upload=lambda: upload_cover(key, org, Path(path).parent / article["cover"]))
     print("Verified X post:", url)
 
 

@@ -160,6 +160,48 @@ class ReconcileTest(unittest.TestCase):
             run(never_sent, h, Mock())
         self.assertEqual(h[CANONICAL]["status"], "pending")
 
+    def test_confirmed_deleted_receipt_can_be_replaced_once_with_image(self):
+        old_url = "https://x.com/kel_/status/123"
+        new = dict(POST, id="new-post", externalLink="https://x.com/kel_/status/456",
+                   assets=[{"id": "image", "mimeType": "image/png"}])
+        h = {CANONICAL: {"channel": x.digest(CHANNEL), "copy": "old-copy", "status": "sent", "url": old_url}}
+        snapshots = []
+        def save(history):
+            snapshots.append(json.loads(json.dumps(history)))
+        def call(query, variables=None):
+            if "posts(" in query:
+                return page([POST])
+            self.assertEqual(snapshots[-1][CANONICAL]["replaces"], old_url)
+            self.assertEqual(snapshots[-1][CANONICAL]["status"], "pending")
+            self.assertEqual(variables["input"]["assets"], [{"image": {"id": "image"}}])
+            return {"createPost": {"post": new}}
+        upload = Mock(return_value="image")
+        self.assertEqual(x.reconcile(call, "org", CHANNEL, CANONICAL, COPY, h, save, Mock(),
+                                     replace=old_url, upload=upload, sleep=lambda _: None),
+                         "https://x.com/kel_/status/456")
+        self.assertEqual(h[CANONICAL]["replaces"], old_url)
+        upload.assert_called_once()
+        fail = Mock(side_effect=AssertionError("must not create again"))
+        self.assertEqual(x.reconcile(fail, "org", CHANNEL, CANONICAL, COPY, h, save, Mock(),
+                                     replace=old_url, upload=fail), "https://x.com/kel_/status/456")
+
+    def test_replacement_wrong_receipt_or_lost_response_fails_closed(self):
+        old_url = "https://x.com/kel_/status/123"
+        h = {CANONICAL: {"channel": x.digest(CHANNEL), "copy": "old-copy", "status": "sent", "url": old_url}}
+        with self.assertRaisesRegex(ValueError, "exact previous"):
+            x.reconcile(Mock(), "org", CHANNEL, CANONICAL, COPY, h, Mock(), Mock(),
+                        replace="https://x.com/kel_/status/999", upload=Mock())
+        lost = Mock(side_effect=[page([POST]), TimeoutError("lost response")])
+        with self.assertRaises(TimeoutError):
+            x.reconcile(lost, "org", CHANNEL, CANONICAL, COPY, h, Mock(), Mock(),
+                        replace=old_url, upload=Mock(return_value="image"))
+        self.assertEqual(h[CANONICAL]["status"], "pending")
+        stale = Mock(return_value=page([POST]))
+        with self.assertRaisesRegex(ValueError, "unresolved"):
+            x.reconcile(stale, "org", CHANNEL, CANONICAL, COPY, h, Mock(), Mock(),
+                        replace=old_url, upload=Mock(side_effect=AssertionError("must not upload")))
+        self.assertEqual(stale.call_count, 1)
+
     def test_wrong_link_and_multiple_matches(self):
         for rows in ([dict(POST, externalLink="https://x.com/other/status/1")], [POST, POST]):
             with self.assertRaises(ValueError):
