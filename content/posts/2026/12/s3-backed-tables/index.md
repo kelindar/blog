@@ -7,7 +7,8 @@ tags: [Go, Databases, S3, Distributed Systems]
 comments: true
 draft: false
 cover:
-  image: img/local-reads.svg
+  image: img/local-reads.dev.png
+  relative: true
 excerpt: "What if we kept a database in memory and used S3 to share changes between processes? A look at local reads, merging edits and the difference between a visible write and a durable one."
 ---
 

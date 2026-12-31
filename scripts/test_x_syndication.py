@@ -1,11 +1,13 @@
 import json
+import tempfile
 import unittest
+from pathlib import Path
 from datetime import datetime, timezone
 from unittest.mock import Mock, patch
 
 import x_syndication as x
 
-SOURCE = "---\ntitle: Example\ndate: 2026-12-31\ndraft: false\n---\nEvidence.\n"
+SOURCE = "---\ntitle: Example\ndate: 2026-12-31\ndraft: false\ncover:\n  image: img/cover.dev.png\n  relative: true\n---\nEvidence.\n"
 PATH = "content/posts/2026/12/example/index.md"
 CANONICAL = "https://kelindar.dev/posts/2026/12/example/"
 COPY = "How I tested a new memory system. " + CANONICAL
@@ -40,7 +42,7 @@ class PrepareTest(unittest.TestCase):
 
     def test_prepare(self):
         article, text = self.prepare()
-        self.assertEqual(article, {"title": "Example", "canonical_url": CANONICAL})
+        self.assertEqual(article, {"title": "Example", "canonical_url": CANONICAL, "cover": "img/cover.dev.png"})
         self.assertEqual(text, COPY)
 
     def test_reject_draft_future_hash_path_and_copy(self):
@@ -51,6 +53,30 @@ class PrepareTest(unittest.TestCase):
                       {"text": "@someone"}, {"text": "a" * 256}):
             with self.assertRaises(ValueError):
                 self.prepare(**extra)
+
+    def test_cover_must_be_bundle_relative_png(self):
+        for source in (SOURCE.replace("cover.dev.png", "cover.svg"),
+                       SOURCE.replace("relative: true", "relative: false"),
+                       SOURCE.replace("img/cover.dev.png", "../cover.png")):
+            with self.assertRaises(ValueError):
+                self.prepare(source)
+
+    def test_card_matches_live_png(self):
+        article, _ = self.prepare()
+        url = CANONICAL + article["cover"]
+        html = f'<link rel="canonical" href="{CANONICAL}"><meta property="og:title" content="Example"><meta property="og:image" content="{url}"><meta name="twitter:image" content="{url}">'
+        # Minimal signature, IHDR dimensions and IEND checked by the shared validator.
+        png = bytes.fromhex("89504e470d0a1a0a0000000d4948445200000001000000010000000049454e44ae426082")
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "index.md"
+            asset = p.parent / article["cover"]
+            asset.parent.mkdir()
+            asset.write_bytes(png)
+            x.verify_card(article, p, lambda u: html.encode() if u == CANONICAL else png)
+            with self.assertRaises(ValueError):
+                x.verify_card(article, p, lambda u: html.replace(url, "https://kelindar.dev/cover.svg").encode())
+            with self.assertRaises(ValueError):
+                x.verify_card(article, p, lambda u: html.encode() if u == CANONICAL else b"bad")
 
     def test_url_matches_only_canonical(self):
         self.assertTrue(x.has_url(COPY + "?utm_source=x", CANONICAL))

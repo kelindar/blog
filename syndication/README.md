@@ -77,8 +77,12 @@ backfills older posts. Blog and DEV publication do not depend on it.
 }
 ```
 
-The workflow checks the exact source, date, canonical and live title before
-sending. It appends the canonical URL, not another social platform's link.
+Before publishing the blog post, render its approved SVG cover using the
+same `render_diagram` helper as DEV syndication (or reuse its existing
+`*.dev.png` raster). Set `cover.image` to the bundle-relative PNG and
+`cover.relative: true`. Keep the inline SVGs. The X workflow checks the
+exact source, date, canonical, live title, Twitter/Open Graph cover URLs,
+and deployed PNG bytes before sending. It appends the canonical URL, not another social platform's link.
 Write at most 255 ASCII characters of commentary without mentions or extra
 links (X counts the appended link as 23 characters). Verify the first actual
 X permalink and preview. X builds its link preview by crawling the blog.
