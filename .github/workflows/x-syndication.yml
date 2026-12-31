@@ -1,0 +1,46 @@
+name: X syndication
+
+on:
+  push:
+    branches: [main]
+    paths: [syndication/x.json]
+  pull_request:
+    paths:
+      - .github/workflows/x-syndication.yml
+      - scripts/x_syndication.py
+      - scripts/test_x_syndication.py
+      - scripts/dev_syndication.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: x-syndication
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python -m pip install --disable-pip-version-check PyYAML==6.0.3
+      - run: python -m unittest discover -s scripts -p 'test_*syndication.py'
+  share:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+      - run: python -m pip install --disable-pip-version-check PyYAML==6.0.3
+      - run: python scripts/x_syndication.py
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
