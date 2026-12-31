@@ -7,7 +7,8 @@ tags: [Go, Databases, S3, Durability]
 comments: true
 draft: false
 cover:
-  image: img/crash-window.svg
+  image: img/crash-window.dev.png
+  relative: true
 excerpt: "An admitted write, a locally synced log, and an S3 receipt are three different things. A small crash experiment makes the distinction quite clear."
 ---
 

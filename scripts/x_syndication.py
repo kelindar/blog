@@ -13,7 +13,8 @@ from urllib.request import Request, build_opener
 
 import yaml
 
-from dev_syndication import ARTICLE_PATH, BLOG, NoRedirect, require, timestamp, verify_live
+from dev_syndication import (ARTICLE_PATH, BLOG, NoRedirect, PageMetadata, png_dimensions,
+                             read_url, require, timestamp)
 
 API = "https://api.buffer.com"
 MANIFEST = Path("syndication/x.json")
@@ -47,8 +48,42 @@ def prepare(config, source, now):
     require(isinstance(copy, str) and re.fullmatch(r"[ -~]{1,255}", copy) and copy == copy.strip(),
             "Use 1–255 ASCII characters of commentary")
     require(not re.search(r"https?://|www\.|@", copy, re.I), "Use commentary without extra links or mentions")
-    return {"title": title, "canonical_url": canonical}, copy + " " + canonical
+    cover = meta.get("cover") or {}
+    image = cover.get("image", "")
+    require(cover.get("relative") is True and isinstance(image, str)
+            and re.fullmatch(r"(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_.-]+\.png", image),
+            "Use a bundle-relative raster PNG cover before sharing")
+    return {"title": title, "canonical_url": canonical, "cover": image}, copy + " " + canonical
 
+
+
+class CardMetadata(PageMetadata):
+    def __init__(self):
+        super().__init__()
+        self.cards = {"twitter:image": [], "og:image": []}
+
+    def handle_starttag(self, tag, attrs):
+        super().handle_starttag(tag, attrs)
+        if tag == "meta":
+            attrs = dict(attrs)
+            key = attrs.get("name") or attrs.get("property")
+            if key in self.cards:
+                self.cards[key].append(attrs.get("content"))
+
+
+def verify_card(article, source_path, fetch=read_url):
+    canonical = article["canonical_url"]
+    card_url = canonical + article["cover"]
+    bundle = source_path.parent.resolve()
+    asset = bundle / article["cover"]
+    require(asset.resolve().is_relative_to(bundle) and not asset.is_symlink(), "Invalid card asset")
+    png = asset.read_bytes()
+    png_dimensions(png)
+    page = CardMetadata()
+    page.feed(fetch(canonical).decode("utf-8"))
+    require(page.canonical == [canonical] and page.title == [article["title"]], "Live article not verified")
+    require(all(images == [card_url] for images in page.cards.values()), "Live X/Open Graph raster metadata differs")
+    require(fetch(card_url) == png, "Deployed card PNG differs")
 
 def graphql(key, query, variables=None):
     request = Request(API, method="POST", data=json.dumps({"query": query, "variables": variables or {}}).encode(),
@@ -215,7 +250,7 @@ def main():
     require(ARTICLE_PATH.fullmatch(path) and Path(path).resolve().is_relative_to(Path.cwd() / "content/posts"),
             "Invalid article path")
     article, text = prepare(config, Path(path).read_bytes().decode("utf-8"), datetime.now(timezone.utc))
-    verify_live(article, set())
+    verify_card(article, Path(path))
     history = json.loads(HISTORY.read_text())
     url = reconcile(call, org, channel, article["canonical_url"], text, history, persist, current_main)
     print("Verified X post:", url)
