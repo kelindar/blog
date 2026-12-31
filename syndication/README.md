@@ -100,3 +100,19 @@ recorded; no API key or internal account identifiers are committed.
 Set `{"action":"none"}` to disable. The workflow runs on main when the X
 manifest changes, or manually on main. The test job uses no Buffer secret.
 Local checks: `python -m unittest discover -s scripts -p 'test_*syndication.py'`.
+
+## LinkedIn syndication via Buffer
+
+This is an independent workflow for Roman Atachiants' personal LinkedIn
+profile, with a separate manifest and duplicate guard from X. It uses the
+same `BUFFER_API_KEY` (including `assets:write` for uploading the existing
+PNG), live card verification, and durable publication receipts.
+
+Use `{"action":"check"}` in `syndication/linkedin.json` to verify the
+connected personal profile without creating a post. For a selected,
+reviewed, live article, the `publish` manifest has the same fields as X.
+The LinkedIn caption can be up to 1,000 ASCII characters with paragraph
+breaks. The approved article's verified raster cover is attached as an
+image, and the canonical URL is appended. No historical or bulk posting.
+Confirm the article, caption, and cover before enabling the first post.
+Check the LinkedIn receipt and reset the manifest to `none` after success.
