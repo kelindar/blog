@@ -15,7 +15,7 @@ from urllib.request import Request, build_opener
 import yaml
 
 from dev_syndication import (ARTICLE_PATH, BLOG, NoRedirect, PageMetadata, png_dimensions,
-                             read_url, require, timestamp)
+                             read_url, require, same_png, timestamp)
 
 API = "https://api.buffer.com"
 MANIFEST = Path("syndication/x.json")
@@ -62,7 +62,7 @@ def prepare(config, source, now, copy_limit=255):
     require(cover.get("relative") is True and isinstance(image, str)
             and re.fullmatch(r"(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_.-]+\.png", image),
             "Use a bundle-relative raster PNG cover before sharing")
-    return {"title": title, "canonical_url": canonical, "cover": image}, copy + " " + canonical
+    return {"title": title, "canonical_url": canonical, "cover": image}, copy + (" " if copy_limit == 255 else "\n\n") + canonical
 
 
 
@@ -92,7 +92,7 @@ def verify_card(article, source_path, fetch=read_url):
     page.feed(fetch(canonical).decode("utf-8"))
     require(page.canonical == [canonical] and page.title == [article["title"]], "Live article not verified")
     require(all(images == [card_url] for images in page.cards.values()), "Live X/Open Graph raster metadata differs")
-    require(fetch(card_url) == png, "Deployed card PNG differs")
+    require(same_png(png, fetch(card_url)), "Deployed card PNG differs")
 
 def graphql(key, query, variables=None):
     request = Request(API, method="POST", data=json.dumps({"query": query, "variables": variables or {}}).encode(),
