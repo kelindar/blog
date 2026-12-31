@@ -1,6 +1,3 @@
 {
-  "action": "publish",
-  "article": "content/posts/2026/12/s3-backed-tables/index.md",
-  "source_sha256": "f2b6b61cfcdcb0f9283eb9b29221f346be58a3288cc8af7869b107dfa1f5902f",
-  "text": "I built Table to keep queries in memory and sync changes through S3. In a local test, reading 1,000 rows by ID made zero S3 requests. The tradeoff is that replicas can be stale."
+  "action": "none"
 }
