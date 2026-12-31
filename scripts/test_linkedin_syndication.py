@@ -34,9 +34,27 @@ class LinkedInTest(unittest.TestCase):
         cfg = {"action": "publish", "article": PATH, "source_sha256": x.digest(SOURCE), "text": caption}
         article, text = x.prepare(cfg, SOURCE, datetime(2026, 12, 31, 12, tzinfo=timezone.utc),
                                   copy_limit=1000)
-        self.assertEqual(text, caption + " " + CANONICAL)
+        self.assertEqual(text, caption + "\n\n" + CANONICAL)
         with self.assertRaises(ValueError):
             x.prepare(cfg, SOURCE, datetime(2026, 12, 31, 12, tzinfo=timezone.utc))
+
+    def test_lossless_png_recompression_only(self):
+        from io import BytesIO
+        from PIL import Image
+        def png(data, level=6):
+            img=Image.new("RGBA", (2, 1))
+            img.putdata(data)
+            buf=BytesIO()
+            img.save(buf, format="PNG", compress_level=level)
+            return buf.getvalue()
+        from dev_syndication import same_png
+        a=png([(1, 2, 3, 255), (0, 0, 0, 0)])
+        b=png([(1, 2, 3, 255), (255, 1, 7, 0)], 9)
+        c=png([(1, 2, 4, 255), (0, 0, 0, 0)])
+        self.assertNotEqual(a,b)
+        self.assertTrue(same_png(a,b))
+        self.assertFalse(same_png(a,c))
+        self.assertFalse(same_png(a,b"bad"))
 
     def test_linkedin_post_permalink(self):
         row = {"status": "sent", "schedulingType": "automatic",

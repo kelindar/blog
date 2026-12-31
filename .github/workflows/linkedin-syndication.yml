@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - run: python -m pip install --disable-pip-version-check PyYAML==6.0.3
+      - run: python -m pip install --disable-pip-version-check PyYAML==6.0.3 Pillow==13.0.0
       - run: python -m unittest discover -s scripts -p 'test_*syndication.py'
   share:
     needs: test
@@ -40,7 +40,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: ${{ github.sha }}
-      - run: python -m pip install --disable-pip-version-check PyYAML==6.0.3
+      - run: python -m pip install --disable-pip-version-check PyYAML==6.0.3 Pillow==13.0.0
       - run: python scripts/linkedin_syndication.py
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}

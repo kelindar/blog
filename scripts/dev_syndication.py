@@ -1,6 +1,7 @@
 """Syndicate one reviewed, live blog article. Never scan or bulk-publish posts."""
 import argparse
 import hashlib
+import io
 import json
 import os
 import re
@@ -183,6 +184,31 @@ def png_dimensions(data):
     return width, height
 
 
+def same_png(expected, deployed):
+    if expected == deployed:
+        return True
+    # CDN lossless optimization may change compression and invisible RGB values.
+    # This must not accept a resized, visibly different, or color-profile-altered image.
+    from PIL import Image
+    try:
+        if png_dimensions(expected) != png_dimensions(deployed):
+            return False
+        with Image.open(io.BytesIO(expected)) as a, Image.open(io.BytesIO(deployed)) as b:
+            if any(a.info.get(k) != b.info.get(k) for k in ("icc_profile", "gamma", "srgb", "chromaticity")):
+                return False
+            a, b = a.convert("RGBA"), b.convert("RGBA")
+        if a.getchannel("A").tobytes() != b.getchannel("A").tobytes():
+            return False
+        # Compare the appearance on both extremes; transparent RGB differences are invisible.
+        for color in ("black", "white"):
+            background = Image.new("RGBA", a.size, color)
+            if Image.alpha_composite(background, a).tobytes() != Image.alpha_composite(background, b).tobytes():
+                return False
+        return True
+    except (ValueError, OSError):
+        return False
+
+
 def svg_dimensions(data):
     root = ET.fromstring(data)
     require(root.tag == "{http://www.w3.org/2000/svg}svg", "Not an SVG")
@@ -240,7 +266,7 @@ def verify_live(article, local_urls, fetch=read_url, assets=None):
         if urlsplit(url).path.lower().endswith(".png"):
             png_dimensions(data)
         if assets and url in assets:
-            require(data == assets[url][1], f"Deployed PNG differs: {url}")
+            require(same_png(assets[url][1], data), f"Deployed PNG differs: {url}")
 
 
 def wait_for_live(article, local_urls, assets):
