@@ -51,3 +51,48 @@ python -m unittest discover -s scripts -p test_dev_syndication.py
 python scripts/dev_syndication.py --render-diagrams
 python scripts/dev_syndication.py --dry-run
 ```
+
+## X syndication via Buffer
+
+The separate X workflow shares one selected, reviewed, live article to
+[@kel_](https://x.com/kel_). It never scans RSS, sends messages, replies, or
+backfills older posts. Blog and DEV publication do not depend on it.
+
+1. Connect the X account in [Buffer](https://publish.buffer.com/settings/channels).
+   Generate a dedicated [API key](https://publish.buffer.com/settings/api) with
+   account/channel/post reads and post creation, and set `BUFFER_API_KEY` in
+   the repository's [Actions secrets](https://github.com/kelindar/blog/settings/secrets/actions).
+   Choose a one-year expiry and renew the secret before expiration.
+2. Use `{"action":"check"}` in `syndication/x.json` for read-only connection
+   verification. No post is created. Confirm the selected channel before the
+   first pilot.
+3. Once a newly approved article is live, set the manifest to:
+
+```json
+{
+  "action": "publish",
+  "article": "content/posts/2027/01/example/index.md",
+  "source_sha256": "SHA256_OF_THE_PUBLISHED_ARTICLE_FILE",
+  "text": "A short technical takeaway taken from the article."
+}
+```
+
+The workflow checks the exact source, date, canonical and live title before
+sending. It appends the canonical URL, not another social platform's link.
+Write at most 255 ASCII characters of commentary without mentions or extra
+links (X counts the appended link as 23 characters). Verify the first actual
+X permalink and preview. X builds its link preview by crawling the blog.
+
+The workflow records a pending receipt in `syndication/x-history.json` on main
+**before** creating a Buffer post. Buffer's create response is not proof that
+the post is live; the workflow waits for sent status and the X permalink.
+If a response is lost, rerun the same manifest to reconcile existing posts,
+not to create another. An unresolved receipt stops the workflow; inspect
+Buffer and X before making any manual correction. Never clear history just to
+retry a post, and do not republish the same canonical with different copy.
+Only the hashed channel/receipt, copy hash, canonical and public X link are
+recorded; no API key or internal account identifiers are committed.
+
+Set `{"action":"none"}` to disable. The workflow runs on main when the X
+manifest changes, or manually on main. The test job uses no Buffer secret.
+Local checks: `python -m unittest discover -s scripts -p 'test_*syndication.py'`.
