@@ -1,7 +1,7 @@
 {
-  "action": "replace",
-  "article": "content/posts/2026/12/s3-backed-tables/index.md",
-  "source_sha256": "eb8acdc824e9bcc11d2040dd3131a56a91af44015f2c02b762e83f68ebeb77d7",
-  "text": "I've been exploring how to build a distributed, embeddable database that uses CRDTs instead of consensus and runs entirely off S3. No separate server, but you have to be okay with a bit of staleness.",
-  "replaces": "https://x.com/Kel_/status/2138580229652120053"
+    "action": "replace",
+    "article": "content/posts/2026/12/s3-backed-tables/index.md",
+    "source_sha256": "eb8acdc824e9bcc11d2040dd3131a56a91af44015f2c02b762e83f68ebeb77d7",
+    "text": "I've been exploring how to build a distributed, embeddable database that uses CRDTs instead of consensus and runs entirely off S3. No separate server, but you have to be okay with a bit of staleness.",
+    "replaces": "https://x.com/Kel_/status/2138580229652120053"
 }
