@@ -28,7 +28,7 @@ def digest(value):
     return hashlib.sha256(value.encode()).hexdigest()
 
 
-def prepare(config, source, now):
+def prepare(config, source, now, copy_limit=255):
     fields = {"action", "article", "source_sha256", "text"}
     if config.get("action") == "replace":
         fields.add("replaces")
@@ -52,8 +52,10 @@ def prepare(config, source, now):
     canonical = BLOG + path.removeprefix("content/").removesuffix("index.md")
     copy = config["text"]
     # shortcut: English ASCII copy only; use twitter-text if multilingual posts are needed.
-    require(isinstance(copy, str) and re.fullmatch(r"[ -~]{1,255}", copy) and copy == copy.strip(),
-            "Use 1–255 ASCII characters of commentary")
+    allowed = r"[ -~]" if copy_limit == 255 else r"[ -~\n]"
+    require(isinstance(copy, str) and 1 <= len(copy) <= copy_limit
+            and re.fullmatch(allowed + "+", copy) and copy == copy.strip(),
+            f"Use 1–{copy_limit} ASCII characters of commentary")
     require(not re.search(r"https?://|www\.|@", copy, re.I), "Use commentary without extra links or mentions")
     cover = meta.get("cover") or {}
     image = cover.get("image", "")
@@ -219,7 +221,7 @@ def get_post(call, post_id):
 
 
 def reconcile(call, org, channel, canonical, text, history, save, before_send, sleep=time.sleep,
-              replace=None, upload=None):
+              replace=None, upload=None, send_image=False, post_permalink=permalink):
     record = history.get(canonical)
     previous_copy = None
     channel_hash = digest(channel)
@@ -251,7 +253,7 @@ def reconcile(call, org, channel, canonical, text, history, save, before_send, s
         require(row["status"] != "draft", "An existing Buffer draft needs manual review")
     else:
         require(not record, "Prior X attempt is unresolved. Check Buffer/X before any retry.")
-        asset = upload() if replace else None
+        asset = upload() if replace or send_image else None
         record = {"channel": channel_hash, "copy": digest(text), "status": "pending"}
         if replace:
             record["replaces"] = replace
@@ -266,10 +268,10 @@ def reconcile(call, org, channel, canonical, text, history, save, before_send, s
         save(history)
     for _ in range(12):
         if row["status"] == "sent" and row.get("externalLink"):
-            url = permalink(row)
-            if replace:
+            url = post_permalink(row)
+            if replace or send_image:
                 require(any(a.get("mimeType", "").startswith("image/") for a in row.get("assets", [])),
-                        "The replacement is sent but its raster attachment is unverified")
+                        "The post is sent but its raster attachment is unverified")
             history[canonical] = {"channel": channel_hash, "copy": digest(text), "status": "sent", "url": url}
             if replace:
                 history[canonical]["replaces"] = replace
@@ -292,13 +294,13 @@ def current_main():
             "Main changed; rerun the current X manifest")
 
 
-def persist(history):
+def persist(history, path=HISTORY):
     current_main()
-    HISTORY.write_text(json.dumps(history, sort_keys=True, indent=2) + "\n")
-    git("add", "--", str(HISTORY))
+    path.write_text(json.dumps(history, sort_keys=True, indent=2) + "\n")
+    git("add", "--", str(path))
     git("-c", "user.name=github-actions[bot]", "-c",
         "user.email=41898282+github-actions[bot]@users.noreply.github.com",
-        "commit", "-m", "Record X syndication attempt")
+        "commit", "-m", f"Record {path.stem} syndication attempt")
     git("push", "origin", "HEAD:refs/heads/main")
 
 
