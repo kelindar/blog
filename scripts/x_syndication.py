@@ -197,13 +197,21 @@ def upload_cover(key, org, path):
     return asset["id"]
 
 
-def is_replaced(row, previous):
-    if not previous or row.get("status") != "sent" or not row.get("externalLink"):
+def is_replaced(row, previous, previous_copy=None):
+    if not previous or row.get("status") != "sent":
         return False
+    link = urlsplit(row.get("externalLink") or "")
+    post_id = urlsplit(previous).path.rsplit("/", 1)[-1]
+    if (link.hostname in ("x.com", "twitter.com", "www.x.com", "www.twitter.com")
+            and re.search(r"/status/" + re.escape(post_id) + r"/?$", link.path)):
+        return True
+    # Buffer may retain a deleted sent record without a usable external URL.
+    # Only accept the exact prior payload on this verified channel as fallback.
     try:
-        return permalink(row).lower() == previous.lower()
+        permalink(row)
     except ValueError:
-        return False
+        return bool(previous_copy and digest(row.get("text", "")) == previous_copy)
+    return False
 
 
 def get_post(call, post_id):
@@ -213,17 +221,20 @@ def get_post(call, post_id):
 def reconcile(call, org, channel, canonical, text, history, save, before_send, sleep=time.sleep,
               replace=None, upload=None):
     record = history.get(canonical)
+    previous_copy = None
     channel_hash = digest(channel)
     if record:
         require(record["channel"] == channel_hash, "Channel changed; inspect existing X receipt")
     if replace:
         require(record and upload, "Replacement requires a recorded deleted post and image")
         if record.get("replaces") == replace:
+            previous_copy = record.get("replaced_copy")
             if record["status"] == "sent":
                 return record["url"]
         else:
             require(record["status"] == "sent" and record["url"] == replace and not record.get("replaces"),
                     "Replacement must name the exact previous sent receipt")
+            previous_copy = record["copy"]
             record = None
     elif record and record["status"] == "sent":
         return record["url"]
@@ -232,7 +243,7 @@ def reconcile(call, org, channel, canonical, text, history, save, before_send, s
                 "Prior X attempt is unresolved; preserve its manifest")
         require(record["copy"] == digest(text), "Pending X attempt uses different copy; reconcile manually")
 
-    matches = [r for r in posts(call, org, channel) if not is_replaced(r, replace)
+    matches = [r for r in posts(call, org, channel) if not is_replaced(r, replace, previous_copy)
                and (has_url(r["text"], canonical) or (record and record.get("receipt") == digest(r["id"])))]
     require(len(matches) <= 1, "Multiple Buffer posts for this article; inspect manually")
     if matches:
@@ -244,6 +255,7 @@ def reconcile(call, org, channel, canonical, text, history, save, before_send, s
         record = {"channel": channel_hash, "copy": digest(text), "status": "pending"}
         if replace:
             record["replaces"] = replace
+            record["replaced_copy"] = previous_copy
         history[canonical] = record
         save(history)  # The receipt must be durable before the irreversible create.
         before_send()
