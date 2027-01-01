@@ -5,5 +5,10 @@
     "replaces": "https://x.com/Kel_/status/2138580229652120053",
     "status": "sent",
     "url": "https://x.com/Kel_/status/2138583863458701412"
+  },
+  "https://kelindar.dev/posts/2027/01/ai-memory-evidence/": {
+    "channel": "ae1dbb356392c42020ab42791e7232af3e499e85425339b7e13ea4a20013074a",
+    "copy": "536fe5975e86e5be158704f21027d98bdc93fdacea5924daa412baf16992761e",
+    "status": "pending"
   }
 }
