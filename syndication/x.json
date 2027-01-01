@@ -1,3 +1,6 @@
 {
-  "action": "none"
+  "action": "publish",
+  "article": "content/posts/2027/01/ai-memory-evidence/index.md",
+  "source_sha256": "9c0b73f5bdfce285d9831b76497fdb433f7914970ef00232f53ccb0d89af0295",
+  "text": "I've been wondering how much of AI memory really needs LLMs at ingestion. So far Memo gets 90.6% on LongMemEval-S and 66.8% on REALTALK with 8 KiB per read, without any generative calls on writes."
 }
