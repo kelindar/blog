@@ -77,7 +77,7 @@ I've since put all three kinds of data into one bank per account. Memo now retri
 
 The same packing strategy actually hurt results on conversation-only benchmarks, so Memo keeps the original balanced packing there.
 
-I'm using 512-dimensional Qwen3 embeddings and Luna Flex for reading and grading answers. All the results above use embedding-only ingestion. I've been tuning against the same questions and reusing cached model outputs, so these are development results, not an independent comparison with other systems. Still, I found it quite interesting how far I got in the first couple of days.
+I'm using 512-dimensional Qwen3 embeddings and Luna Flex for reading and grading answers. All the results above use embedding-only ingestion. I reran the full conversation benchmarks with the new reader. I've used these datasets to develop Memo, so I'd still like to see how it does on questions I haven't used for tuning. What surprised me was how far I got in just a few days.
 
 In a small local performance test, recording ran at about 10,400 messages per second and retrieval took 1.5 ms (median). This used 419 messages, precomputed embeddings and mock S3, so it excludes model calls and real storage latency.
 
