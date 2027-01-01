@@ -325,7 +325,7 @@ def main():
     verify_card(article, Path(path))
     history = json.loads(HISTORY.read_text())
     url = reconcile(call, org, channel, article["canonical_url"], text, history, persist, current_main,
-                    replace=config.get("replaces"),
+                    replace=config.get("replaces"), send_image=True,
                     upload=lambda: upload_cover(key, org, Path(path).parent / article["cover"]))
     print("Verified X post:", url)
 
