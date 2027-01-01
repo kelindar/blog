@@ -1,4 +1,6 @@
 import json
+import os
+from contextlib import chdir
 import tempfile
 import unittest
 from pathlib import Path
@@ -223,6 +225,28 @@ class ReconcileTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             run(call, h)
 
+
+
+class MainTest(unittest.TestCase):
+    def test_publish_attaches_and_verifies_cover(self):
+        manifest = {"action": "publish", "article": PATH, "source_sha256": x.digest(SOURCE),
+                    "text": "How I tested a new memory system."}
+        post = dict(POST, assets=[{"id": "image", "mimeType": "image/png"}])
+        with tempfile.TemporaryDirectory() as tmp, chdir(tmp):
+            article = Path(PATH)
+            article.parent.mkdir(parents=True)
+            article.write_text(SOURCE)
+            x.MANIFEST.parent.mkdir(parents=True)
+            x.MANIFEST.write_text(json.dumps(manifest))
+            x.HISTORY.write_text("{}")
+            with patch.dict(os.environ, {"BUFFER_API_KEY": "test-key"}), \
+                    patch.object(x, "current_main"), patch.object(x, "verify_card"), \
+                    patch.object(x, "find_channel", return_value=("org", CHANNEL)), \
+                    patch.object(x, "persist"), patch.object(x, "upload_cover", return_value="image") as upload, \
+                    patch.object(x, "graphql", side_effect=[page([]), {"createPost": {"post": post}}]) as api:
+                x.main()
+            upload.assert_called_once_with("test-key", "org", article.parent / "img/cover.dev.png")
+            self.assertEqual(api.call_args.args[2]["input"]["assets"], [{"image": {"id": "image"}}])
 
 if __name__ == "__main__":
     unittest.main()
