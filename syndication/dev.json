@@ -1,12 +1,3 @@
 {
-  "action": "publish",
-  "article": "content/posts/2027/01/ai-memory-evidence/index.md",
-  "tags": [
-    "ai",
-    "machinelearning",
-    "programming"
-  ],
-  "username": "kelindar",
-  "preview_id": 5429853,
-  "preview_sha": "dbb3ed5f5dedf61863995478852cbae3f906d6b4a33982fe620c81896665d7dc"
+  "action": "none"
 }
