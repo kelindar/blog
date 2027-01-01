@@ -56,28 +56,41 @@ In the latest runs, the reader gets one packet of retrieved text, at most 8 KiB 
 
 In an earlier experiment, the reader could get more than one packet and answered 453 of the 500 LongMemEval-S questions correctly (90.6%). The new reader gets 454 right with just one packet. I also ran the benchmarks with 16 and 32 KiB of evidence; the [full results and methodology](https://github.com/kelindar/memo/blob/674b25d172b8d4660b570f286b205eaced4a0ed08f774e98501a2a0902bc823b/bench/README.md#full-results) are available in the repository.
 
-## Beyond conversation questions
+## Memory isn't just conversation history
 
-I've also tried benchmarks for retrieval precision, support questions, much longer histories and different languages. The scores measure different things.
+A support agent needs a slightly different sort of memory. It has to remember what a customer said, but it also needs to know what the product does and whether someone approved an exception for that customer.
 
-| Benchmark | Result | What it measures |
-| --- | ---: | --- |
-| PrecisionMemBench | 74 / 89 (83.1%) | Retrieving the right records without irrelevant ones |
-| SupportBench, single query | 100 / 114 (87.7%) | Answering support questions using documents and customer history |
-| [REALTALK](https://arxiv.org/abs/2502.13270) | 67.4% (728 questions) | Mean judge score on real conversations |
-| BEAM, 1M tokens | 58.8% (700 questions) | Graded answer quality across long conversations |
-| BEAM, 10M tokens | 44.1% (200 questions) | Same idea, much longer histories |
-| [XQuAD](https://github.com/google-deepmind/xquad), cross-language | 14,212 / 14,280 (99.5%) | Finding the right paragraph in the first ten results across 12 language directions |
+For example, suppose someone asks whether they can recover a folder they deleted 46 days ago. The manual says deleted files are kept for 30 days. A support note might say that restoring this particular folder from a backup was already approved. A useful answer needs all three pieces of evidence, not just the manual.
 
-REALTALK and BEAM report average graded scores, rather than the percentage of questions answered correctly. With a larger 32 KiB evidence packet, BEAM 10M goes up to 56.2%. XQuAD measures retrieval rather than answer quality.
+![Illustrative support architecture: customer history, product manuals and approved exceptions enter one S3-backed Table. Hybrid search selects original passages for a reader to reason over.](img/mixed-evidence.svg)
 
-SupportBench mixes customer conversations with product manuals and approved exceptions. An earlier setup got 66 out of 114 right (57.9%) with a generic reader and 95 (83.3%) with additional searches and a specialized reader.
+In Memo, I store all three kinds of data in one bank per account. When a question comes in, the same search retrieves messages and passages from documents. It can include nearby conversation turns or merge overlapping passages from a manual before sending the evidence to the model.
 
-I've since put all three kinds of data into one bank per account. Memo now retrieves nearby conversation turns and merges overlapping passages from the manuals. With a reader that checks approved exceptions against documented defaults, one query got 94 out of 114 right (82.5%), within a single 8,000-token evidence budget. Two extra search rewrites got 93 right, so I've left them off by default. The latest single-query run gets 100 right (87.7%). The retrieval and reader both changed; it wasn't just the single-bank layout that made the difference.
+[SupportBench](https://github.com/hindsightai/hindsight-datasets) tests this sort of question with customer conversations, product documentation and approved exceptions. Here's how my results changed across different versions of the system:
 
-The same packing strategy actually hurt results on conversation-only benchmarks, so Memo keeps the original balanced packing there.
+| Setup | Correct answers |
+| --- | ---: |
+| Generic reader, original question | 66 / 114 (57.9%) |
+| Extra searches, support-specific reader | 95 / 114 (83.3%) |
+| One bank, one query, improved reader | 100 / 114 (87.7%) |
 
-I'm using 512-dimensional Qwen3 embeddings and Luna Flex for reading and grading answers. All the results above use embedding-only ingestion. I've been tuning against the same questions and reusing cached model outputs, so these are development results, not an independent comparison with other systems. Still, I found it quite interesting how far I got in the first couple of days.
+The last run used one query and an 8,000-token evidence limit. I also changed the reader, so I wouldn't attribute the improvement to the single bank alone. What I find interesting is that the original text is still enough to answer most of these questions, without extracting facts at ingestion.
+
+## What happens with much longer histories?
+
+I've also tried [REALTALK](https://arxiv.org/abs/2502.13270), which uses real conversations, and BEAM, which tests memory over histories of up to 10 million tokens.
+
+| Benchmark | 8 KiB | 32 KiB |
+| --- | ---: | ---: |
+| REALTALK (728 questions) | 67.4% | 69.9% |
+| BEAM 1M (700 questions) | 58.8% | 65.3% |
+| BEAM 10M (200 questions) | 44.1% | 56.2% |
+
+These are average graded scores, not percentages of questions answered correctly. On the longest histories, giving the reader four times the evidence budget helped quite a bit. The 8 KiB result tells me there's still work to be done on finding and packing the right passages.
+
+There are two retrieval-only tests in the chart as well. Memo passed 74 of 89 PrecisionMemBench cases, which check whether recall finds relevant records without bringing back unrelated ones. On XQuAD, 99.5% of cross-language searches found the matching paragraph in the first ten results. Neither score measures the quality of an answer.
+
+I'm using 512-dimensional Qwen3 embeddings and Luna Flex for reading and grading answers. All the results above use embedding-only ingestion. I reran the full conversation benchmarks with the new reader. I've used these datasets to develop Memo, so I'd still like to see how it does on questions I haven't used for tuning. What surprised me was how far I got in just a few days.
 
 In a small local performance test, recording ran at about 10,400 messages per second and retrieval took 1.5 ms (median). This used 419 messages, precomputed embeddings and mock S3, so it excludes model calls and real storage latency.
 
