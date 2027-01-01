@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="304" viewBox="0 0 780 304">
+  <rect width="780" height="304" rx="12" fill="#f5f7f9"/>
+  <g font-family="Arial,sans-serif" fill="#203247">
+    <text x="24" y="28" font-size="17" font-weight="bold">Build relationships when the question arrives</text>
+    <text x="24" y="51" font-size="13" fill="#53677c">Question: Where did I decide to move?</text>
+    <g stroke="#a9b9ca" fill="#fff"><rect x="24" y="65" width="320" height="60" rx="6"/><rect x="24" y="137" width="320" height="60" rx="6"/></g>
+    <text x="37" y="84" font-size="12" fill="#53677c">May · original message A</text>
+    <text x="37" y="105" font-size="14">“I'm thinking of moving to Lisbon.”</text>
+    <text x="37" y="156" font-size="12" fill="#53677c">June · original message B</text>
+    <text x="37" y="177" font-size="14">“We've decided on Madrid instead.”</text>
+    <g stroke="#657a8e" stroke-width="1.8" fill="none">
+      <path d="M344 95h42m-7-5 7 5-7 5 M344 167h42m-7-5 7 5-7 5"/>
+    </g>
+    <rect x="391" y="65" width="365" height="132" rx="7" fill="#e6f2ee" stroke="#98c4b5"/>
+    <text x="408" y="86" font-size="13" font-weight="bold">Temporary graph</text>
+    <rect x="407" y="112" width="64" height="40" rx="5" fill="white" stroke="#98c4b5"/>
+    <text x="439" y="136" font-size="14" font-weight="bold" text-anchor="middle">Person</text>
+    <rect x="659" y="98" width="83" height="32" rx="5" fill="#fff" stroke="#a9b9ca"/>
+    <rect x="659" y="158" width="83" height="32" rx="5" fill="#fff" stroke="#98c4b5"/>
+    <text x="700" y="118" font-size="14" text-anchor="middle">Lisbon</text><text x="700" y="178" font-size="14" font-weight="bold" text-anchor="middle">Madrid</text>
+    <g stroke="#657a8e" stroke-width="1.8" fill="none"><path d="M471 126h12V114h172m-7-5 7 5-7 5 M471 138h12v36h172m-7-5 7 5-7 5"/></g>
+    <text x="565" y="106" font-size="12" text-anchor="middle">considered · May (A)</text>
+    <text x="565" y="165" font-size="12" text-anchor="middle">decided · June (B)</text>
+    <path d="M574 197v16m-5-6 5 6 5-6" stroke="#657a8e" stroke-width="1.8" fill="none"/>
+    <rect x="391" y="217" width="365" height="43" rx="6" fill="#fff" stroke="#98c4b5"/>
+    <text x="573" y="236" font-size="14" text-anchor="middle" font-weight="bold">Madrid</text>
+    <text x="573" y="252" font-size="11" text-anchor="middle" fill="#53677c">Supported by original message B</text>
+    <text x="24" y="283" font-size="12" fill="#53677c">Hypothesis to test: construct the graph from evidence rather than store it as authoritative memory.</text>
+  </g>
+</svg>

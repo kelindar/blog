@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="326" viewBox="0 0 780 326">
+  <rect width="780" height="326" rx="12" fill="#f5f7f9"/>
+  <g font-family="Arial,sans-serif" fill="#203247">
+    <text x="24" y="27" font-size="17" font-weight="bold">Same question, two ways to find evidence</text>
+    <rect x="24" y="41" width="732" height="38" rx="6" fill="#fff" stroke="#a9b9ca"/>
+    <text x="390" y="65" text-anchor="middle" font-size="15" font-weight="bold">How should I send the invoices?</text>
+    <g stroke="#657a8e" stroke-width="1.8" fill="none">
+      <path d="M390 79v13H201v10m-5-6 5 6 5-6 M390 92h189v10m-5-6 5 6 5-6"/>
+    </g>
+    <rect x="24" y="106" width="354" height="95" rx="7" fill="#eaf0f8" stroke="#a9b9ca"/>
+    <rect x="402" y="106" width="354" height="95" rx="7" fill="#e6f2ee" stroke="#98c4b5"/>
+    <text x="40" y="128" font-size="14" font-weight="bold">BM25 · keyword match</text>
+    <text x="418" y="128" font-size="14" font-weight="bold">Vector search · meaning match</text>
+    <rect x="40" y="143" width="322" height="42" rx="4" fill="#fff"/>
+    <rect x="418" y="143" width="322" height="42" rx="4" fill="#fff"/>
+    <text x="51" y="161" font-size="12" fill="#53677c">Earlier message</text>
+    <text x="51" y="177" font-size="14">“We need to send the <tspan font-weight="bold">invoices</tspan>.”</text>
+    <text x="429" y="161" font-size="12" fill="#53677c">Later message</text>
+    <text x="429" y="177" font-size="14">“Email the <tspan font-weight="bold">bills as PDFs</tspan>.”</text>
+    <g stroke="#657a8e" stroke-width="1.8" fill="none"><path d="M201 201v14h189v10m-5-6 5 6 5-6 M579 201v14H390"/></g>
+    <rect x="104" y="229" width="572" height="59" rx="7" fill="#fff" stroke="#98c4b5" stroke-width="1.4"/>
+    <text x="390" y="250" font-size="14" font-weight="bold" text-anchor="middle">Combine rankings → retrieve original messages</text>
+    <text x="390" y="271" font-size="13" text-anchor="middle" fill="#387963">Reader answers: email them as PDFs.</text>
+    <text x="24" y="311" font-size="12" fill="#53677c">Illustrative messages and matches, not measured search rankings.</text>
+  </g>
+</svg>
