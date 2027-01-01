@@ -8,10 +8,10 @@ categories: [Opinion]
 tags: [AI, Memory, Engineering]
 excerpt: "What if the work we do at ingestion is better left until we actually have a question?"
 cover:
-  image: img/memo-benchmarks.png
+  image: img/memo-benchmarks-single-packet.png
   relative: true
   hiddenInSingle: false
-  alt: "Memo benchmark results at 8, 16 and 32 KiB evidence budgets per read."
+  alt: "Memo benchmark results with one evidence packet of 8, 16 or 32 KiB."
 ---
 
 I've been building a small memory system called Memo over the past few days. I wanted to see how far I could get without using a generative model to process messages as they come in. Some of the early results made me question how much of the usual memory architecture we still need.
@@ -46,15 +46,15 @@ Memo embeds sentences, groups related ones into chunks and derives a vector for 
 
 I started with two memory benchmarks which ask questions about earlier conversations. Some questions need a single piece of information; others involve combining different sessions, reasoning about dates or noticing that a preference changed.
 
-In these runs the reader gets one packet of retrieved text, at most 8 KiB per question. That's roughly 1,800 tokens on LongMemEval-S and 2,000 on LoCoMo on average, including speaker names and dates.
+In the latest runs, the reader gets one packet of retrieved text, at most 8 KiB per question (roughly 2,000 tokens), including speaker names and dates. The question, instructions and generated notes are separate. The model can reason further about its notes, but only one call sees the original messages.
 
 | Benchmark | Correct answers |
 | --- | ---: |
-| [LongMemEval-S](https://github.com/xiaowu0162/LongMemEval) | 442 / 500 (88.4%) |
-| [LoCoMo](https://github.com/snap-research/LoCoMo), overall (text only) | 1,594 / 1,986 (80.3%) |
-| LoCoMo, excluding adversarial questions | 1,195 / 1,540 (77.6%) |
+| [LongMemEval-S](https://github.com/xiaowu0162/LongMemEval) | 454 / 500 (90.8%) |
+| [LoCoMo](https://github.com/snap-research/LoCoMo), overall (text only) | 1,596 / 1,986 (80.4%) |
+| LoCoMo, excluding adversarial questions | 1,204 / 1,540 (78.2%) |
 
-In a separate earlier experiment, I changed the answer-time routing. It could search again or read nearby messages if it needed more evidence. In that experiment, LongMemEval-S went from 431 correct answers to 450 out of 500 (90%). LoCoMo overall stayed at 1,610 out of 1,986 (81.1%). The 8 KiB limit was per reading, so the more involved questions could use more than 8 KiB in total. The latest run on LongMemEval-S, with the reader checking dates, got 453 out of 500 right (90.6%).
+In an earlier experiment, the reader could get more than one packet and answered 453 of the 500 LongMemEval-S questions correctly (90.6%). The new reader gets 454 right with just one packet. I also ran the benchmarks with 16 and 32 KiB of evidence; the [full results and methodology](https://github.com/kelindar/memo/blob/674b25d172b8d4660b570f286b205eaced4a0ed08f774e98501a2a0902bc823b/bench/README.md#full-results) are available in the repository.
 
 ## Beyond conversation questions
 
@@ -62,17 +62,18 @@ I've also tried benchmarks for retrieval precision, support questions, much long
 
 | Benchmark | Result | What it measures |
 | --- | ---: | --- |
-| PrecisionMemBench | 71 / 89 (79.8%) | Retrieving the right records without irrelevant ones |
-| SupportBench, single query | 96 / 114 (84.2%) | Answering support questions using documents and customer history |
-| BEAM, 1M tokens | 56.5% (700 questions) | Graded answer quality across long conversations |
-| BEAM, 10M tokens | 43.7% (200 questions) | Same idea, much longer histories |
+| PrecisionMemBench | 74 / 89 (83.1%) | Retrieving the right records without irrelevant ones |
+| SupportBench, single query | 100 / 114 (87.7%) | Answering support questions using documents and customer history |
+| [REALTALK](https://arxiv.org/abs/2502.13270) | 67.4% (728 questions) | Mean judge score on real conversations |
+| BEAM, 1M tokens | 58.8% (700 questions) | Graded answer quality across long conversations |
+| BEAM, 10M tokens | 44.1% (200 questions) | Same idea, much longer histories |
 | [XQuAD](https://github.com/google-deepmind/xquad), cross-language | 14,212 / 14,280 (99.5%) | Finding the right paragraph in the first ten results across 12 language directions |
 
-BEAM averages rubric scores; its reader sees about 1,800 evidence tokens per question. XQuAD measures retrieval rather than answer quality.
+REALTALK and BEAM report average graded scores, rather than the percentage of questions answered correctly. With a larger 32 KiB evidence packet, BEAM 10M goes up to 56.2%. XQuAD measures retrieval rather than answer quality.
 
 SupportBench mixes customer conversations with product manuals and approved exceptions. An earlier setup got 66 out of 114 right (57.9%) with a generic reader and 95 (83.3%) with additional searches and a specialized reader.
 
-I've since put all three kinds of data into one bank per account. Memo now retrieves nearby conversation turns and merges overlapping passages from the manuals. With a reader that checks approved exceptions against documented defaults, one query got 94 out of 114 right (82.5%), within a single 8,000-token evidence budget. Two extra search rewrites got 93 right, so I've left them off by default. The latest single-query run gets 96 right (84.2%). The retrieval and reader both changed; it wasn't just the single-bank layout that made the difference.
+I've since put all three kinds of data into one bank per account. Memo now retrieves nearby conversation turns and merges overlapping passages from the manuals. With a reader that checks approved exceptions against documented defaults, one query got 94 out of 114 right (82.5%), within a single 8,000-token evidence budget. Two extra search rewrites got 93 right, so I've left them off by default. The latest single-query run gets 100 right (87.7%). The retrieval and reader both changed; it wasn't just the single-bank layout that made the difference.
 
 The same packing strategy actually hurt results on conversation-only benchmarks, so Memo keeps the original balanced packing there.
 
