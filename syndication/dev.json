@@ -1,3 +1,10 @@
 {
-  "action": "none"
+  "action": "draft",
+  "article": "content/posts/2027/01/ai-memory-evidence/index.md",
+  "tags": [
+    "ai",
+    "machinelearning",
+    "programming"
+  ],
+  "username": "kelindar"
 }
