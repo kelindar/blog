@@ -1,0 +1,65 @@
+Reproduction: merging a delete and a late field update
+=======================================================
+
+Source: https://github.com/kelindar/table
+Revision: 838de1fe8a719246384f0077f0f8559d2a1f294e
+Go 1.27.5 linux/amd64; GOMAXPROCS=2.
+Local mock S3 only; there are no real S3 bucket requests.
+
+Save example_test.go from this article, then:
+
+git clone https://github.com/kelindar/table
+cd table
+git checkout 838de1fe8a719246384f0077f0f8559d2a1f294e
+cp /path/to/example_test.go blog_tombstone_test.go
+GOMAXPROCS=2 go test -count=3 -v -run '^TestBlogTombstone$' .
+
+Actual output:
+
+=== RUN   TestBlogTombstone
+=== RUN   TestBlogTombstone/delete_then_edit
+    blog_tombstone_test.go:112: delete then edit: merged visible rows=0/0, restored visible rows=1/1, price=7.50/7.50
+=== RUN   TestBlogTombstone/edit_then_delete
+    blog_tombstone_test.go:112: edit then delete: merged visible rows=0/0, restored visible rows=1/1, price=7.50/7.50
+--- PASS: TestBlogTombstone (0.07s)
+    --- PASS: TestBlogTombstone/delete_then_edit (0.06s)
+    --- PASS: TestBlogTombstone/edit_then_delete (0.01s)
+=== RUN   TestBlogTombstone
+=== RUN   TestBlogTombstone/delete_then_edit
+    blog_tombstone_test.go:112: delete then edit: merged visible rows=0/0, restored visible rows=1/1, price=7.50/7.50
+=== RUN   TestBlogTombstone/edit_then_delete
+    blog_tombstone_test.go:112: edit then delete: merged visible rows=0/0, restored visible rows=1/1, price=7.50/7.50
+--- PASS: TestBlogTombstone (0.16s)
+    --- PASS: TestBlogTombstone/delete_then_edit (0.03s)
+    --- PASS: TestBlogTombstone/edit_then_delete (0.13s)
+=== RUN   TestBlogTombstone
+=== RUN   TestBlogTombstone/delete_then_edit
+    blog_tombstone_test.go:112: delete then edit: merged visible rows=0/0, restored visible rows=1/1, price=7.50/7.50
+=== RUN   TestBlogTombstone/edit_then_delete
+    blog_tombstone_test.go:112: edit then delete: merged visible rows=0/0, restored visible rows=1/1, price=7.50/7.50
+--- PASS: TestBlogTombstone (0.08s)
+    --- PASS: TestBlogTombstone/delete_then_edit (0.05s)
+    --- PASS: TestBlogTombstone/edit_then_delete (0.04s)
+PASS
+ok  	github.com/kelindar/table	0.339s
+
+
+Both replicas disable periodic refresh and batch upload for practical
+determinism (one-hour intervals). Each mutation is explicitly flushed
+and its receipt waited on. Both replicas read the initial row before
+either conflicting operation. The test deterministically varies issue
+and upload order, then refreshes each replica. It checks both Read and
+visible Count; Stats.Rows includes cached tombstones and is not a visible
+row count. After restoration, both replicas have title "Notebook" and
+price 7.50. A normal edit on a known deleted row is rejected before
+calling its callback. The test uses a fresh context on cleanup.
+
+Source references:
+https://github.com/kelindar/table/blob/838de1fe8a719246384f0077f0f8559d2a1f294e/mutation.go
+https://github.com/kelindar/table/blob/838de1fe8a719246384f0077f0f8559d2a1f294e/internal/row/mutation.go
+https://github.com/kelindar/table/blob/838de1fe8a719246384f0077f0f8559d2a1f294e/internal/codec/checkpoint.go
+https://github.com/kelindar/table/blob/838de1fe8a719246384f0077f0f8559d2a1f294e/table.go
+
+These are local merge semantics tests, not measurements of network
+latency, clock skew or performance. No claims about arbitrary clocks,
+cross-row invariants or permanent erasure are made.
